@@ -17,9 +17,10 @@ Internal target: November 30, 2026, 18:00 Asia/Dhaka. Official deadline: Decembe
 - [ ] Real offline fallback and all synthetic samples tested
 - [ ] Real-model redaction evaluation recorded with date/hardware/browser
 - [x] Public repository and Firebase Hosting deployment approved by entrant
-- [ ] Public deployment completed
+- [x] Public deployment completed (Hosting version 47392086273041d7)
 - [ ] Hosted App Check and full flow verified in a fresh profile
-- [ ] Public GitHub/GitLab publication approved, secrets/history audited and pushed
+- [x] Public GitHub publication approved, source secret-scanned and pushed
+- [ ] Final Git history audit and license detection confirmed
 - [ ] Repository license detected; README contains verified hosted/repository/video links
 - [ ] Public YouTube demo <=3 minutes, English/captions, actual target platform
 - [ ] Devpost description updated to match verified final implementation

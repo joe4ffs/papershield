@@ -1,6 +1,8 @@
 # Judge quickstart
 
-Publication is pending. The final submission must add the verified hosted URL here before submission.
+Live app: https://papershield-hybrid-2026.web.app · Source: https://github.com/joe4ffs/papershield
+
+Use normal Chrome for production App Check. Automated browser profiles may be rejected by reCAPTCHA Enterprise; enforcement remains enabled. Final submission checks are still listed in SUBMISSION_CHECKLIST.md.
 
 1. Open the hosted app in Chrome Desktop. No login is required.
 2. Click **Insurance denial** in the synthetic samples, then **Start privacy review**.

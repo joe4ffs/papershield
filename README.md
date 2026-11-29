@@ -4,7 +4,9 @@
 
 PaperShield is a private document desk for people trying to understand a US medical bill, insurance denial, or rental notice. It turns reviewed, redacted text into an evidence-linked action plan and a letter the user can edit. Its central feature is an inspectable boundary: original documents stay in the browser, and only the document text explicitly approved in **Flight Check** can enter a cloud-capable inference lane.
 
-**Development status:** genuine Firebase AI Logic cloud and on-device calls have succeeded, including a local call with browser networking disabled. App Check and Remote Config were verified in development. The small synthetic redaction evaluation improved from 27/34 to 32/34 labeled identifiers removed with local AI. See [runtime evidence](docs/evidence/local-inference-2026-11-29.json). Combined local-to-cloud workflow, active model-revision alignment, hosted App Check and submission remain verification gates. Public repository and deployment were approved on November 29; publication has not yet completed. See [STATUS.md](STATUS.md) and [submission checklist](docs/SUBMISSION_CHECKLIST.md).
+[**Open PaperShield**](https://papershield-hybrid-2026.web.app) · [Source on GitHub](https://github.com/joe4ffs/papershield)
+
+**Development status:** genuine Firebase AI Logic cloud and on-device calls have succeeded, including a local call with browser networking disabled. App Check and Remote Config were verified in development; the entrant confirmed production App Check in normal Chrome. The small synthetic redaction evaluation improved from 27/34 to 32/34 labeled identifiers removed with local AI. See [runtime evidence](docs/evidence/local-inference-2026-11-29.json). Combined workflow, active model-revision alignment and final hosted cloud verification remain gates. The public app and repository are available; no public video or Devpost submission is claimed. See [STATUS.md](STATUS.md) and [submission checklist](docs/SUBMISSION_CHECKLIST.md).
 
 ## Why hybrid
 

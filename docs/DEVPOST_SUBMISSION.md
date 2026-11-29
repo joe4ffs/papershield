@@ -1,6 +1,6 @@
 # PaperShield — draft submission text
 
-**Publication status:** not submitted. Replace the status statements only after genuine verification. Hosted URL, public repository URL and public YouTube URL are pending.
+**Publication status:** not submitted. [Live app](https://papershield-hybrid-2026.web.app) and [public source](https://github.com/joe4ffs/papershield) are published. Public YouTube video and final checks remain pending.
 
 ## Inspiration / problem
 
