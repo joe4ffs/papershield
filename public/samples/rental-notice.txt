@@ -1,0 +1,24 @@
+SYNTHETIC SAMPLE — NOT REAL
+Maple Example Property Company
+Notice date: November 16, 2026
+
+Tenant: Sam Example
+Reference: RENT-640281
+77 Fictional Lane, Unit 2C
+Sampletown, CA 90210
+Phone: (202) 555-0184
+Email: sam.example@example.com
+
+Dear Sam Example,
+
+Our ledger shows a late fee of $65.00 and a cleaning/repair charge of $220.00, for a total of $285.00. Please pay the stated amount by December 2, 2026. The notice cites lease section 8.2 but does not reproduce its wording.
+
+The cleaning/repair entry has no itemization, service date, invoice, or description of work attached. This notice does not explain how the late fee was calculated. It does not state that eviction proceedings have begun.
+
+For questions, write to property manager Alex Example at 90 Fictional Drive, Sampletown, CA 90210. Request a ledger and supporting invoices if you need clarification. Retain a copy of this notice and compare it with your own lease and payment records.
+
+This fictional notice does not establish whether the charges are valid or permitted in any jurisdiction. Tenant rules vary by location. It contains no legal advice.
+
+Sincerely,
+Jamie Example
+Property Office

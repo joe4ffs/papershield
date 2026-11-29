@@ -1,0 +1,31 @@
+{
+  "recordedAt": "2026-11-29T01:31:53.742Z",
+  "fixtureProvider": false,
+  "runtime": "Firebase AI Logic 13.4.0 through Chrome Prompt API",
+  "browser": "Chrome Desktop 158.0.8127.88",
+  "hardware": { "cpu": "Intel Core i5-13420H", "ramGB": 16, "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU", "vramMB": 6144 },
+  "profile": "Isolated project profile on D:; personal profile untouched",
+  "hardwarePerformanceOverride": false,
+  "warmup": { "nativeSessionCreateMs": 28748, "nativePromptMs": 11306, "sdkSourceValidated": "ON_DEVICE" },
+  "probes": [
+    { "requestedMode": "ONLY_ON_DEVICE", "actualSource": "ON_DEVICE", "browserNetworkingDisabled": false, "durationMsRounded": 4097, "jsonParsed": true },
+    { "requestedMode": "ONLY_ON_DEVICE", "actualSource": "ON_DEVICE", "browserNetworkingDisabled": true, "durationMsRounded": 1186, "jsonParsed": true }
+  ],
+  "evaluation": {
+    "corpus": ["insurance-denial", "medical-bill", "rental-notice"],
+    "measure": "Ground-truth identifier strings absent from redacted output, case-insensitive",
+    "counts": {
+      "ORG": { "patterns": 0, "patternsAndLocalAI": 3, "labeled": 4 },
+      "PERSON": { "patterns": 7, "patternsAndLocalAI": 9, "labeled": 10 },
+      "DOB": { "patterns": 2, "patternsAndLocalAI": 2, "labeled": 2 },
+      "ID": { "patterns": 4, "patternsAndLocalAI": 4, "labeled": 4 },
+      "ADDRESS": { "patterns": 8, "patternsAndLocalAI": 8, "labeled": 8 },
+      "PHONE": { "patterns": 3, "patternsAndLocalAI": 3, "labeled": 3 },
+      "EMAIL": { "patterns": 3, "patternsAndLocalAI": 3, "labeled": 3 }
+    },
+    "total": { "patterns": 27, "patternsAndLocalAI": 32, "labeled": 34 },
+    "incompleteSamples": null,
+    "limitations": "The probe captured the result table but not the incomplete-scan counter or total evaluation duration. This is a small synthetic corpus, not a precision/real-world accuracy benchmark. Latencies are individual calls, not a benchmark."
+  },
+  "modelRevision": "A downloaded component manifest identifies v3Nano, version 2025.06.30.1229. Active model revision and alignment with the rules' Nano 4 wording still require verification; ON_DEVICE execution alone does not prove a marketing model generation."
+}

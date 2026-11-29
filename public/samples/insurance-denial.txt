@@ -1,0 +1,33 @@
+SYNTHETIC SAMPLE — NOT REAL
+Riverbend Example Health Plan
+Claim determination notice — November 12, 2026
+
+Patient: Jordan Example
+DOB: 04/18/1988
+Member ID: RBH-482910
+Claim: CLM-739204
+123 Example Street, Apt 4B
+Sampletown, CA 90210
+Phone: (202) 555-0142
+Email: jordan.example@example.com
+
+Dear Jordan Example,
+
+We reviewed the claim submitted by Orchard Example Imaging for an outpatient MRI performed on October 28, 2026. The claim was denied because prior authorization was not obtained before the service. The denial reason code is PA-01. This code describes the reason for this determination; it is not your member number.
+
+Billed amount: $1,240.00
+Allowed amount: $0.00
+Plan payment: $0.00
+Patient responsibility shown on this notice: $1,240.00
+
+This determination does not by itself establish that you owe the provider the full billed amount. Please compare this notice with any bill you receive. It is not an itemized provider bill. If the provider has an authorization record or information showing authorization was not required, ask the provider to send it for review. We have not determined in this notice whether such a record exists.
+
+You may request a review in writing within 180 days of the date of this notice. Include the claim number, a copy of this notice, and the reason you believe the determination should be reconsidered. Send your written request to the Appeals Department at 800 Fictional Avenue, Sampletown, CA 90210. Keep a copy of your request and any records you provide. This notice does not state a calendar date for the end of the review window.
+
+If you need clarification, ask which plan provision requires authorization for this service and whether the provider can supply the missing information. You may also request copies of records used in this determination. The notice does not include the full plan terms or an authorization history, so those details cannot be verified from this document alone.
+
+Case coordinator Morgan Example can explain the review submission process. This notice is a fictional educational sample and does not establish legal rights, coverage, or a payment obligation.
+
+Sincerely,
+Taylor Example
+Member Services

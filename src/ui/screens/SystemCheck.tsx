@@ -1,0 +1,136 @@
+import { useEffect, useState } from 'react';
+import { Cpu, ShieldCheck, Cloud, Monitor } from 'lucide-react';
+import { deviceStatus, type DeviceStatus } from '../../ai/deviceModel';
+import { initializeDevice, localReady } from '../../ai/localRaw';
+import { configured, checkAppCheck } from '../../firebase/init';
+import { loadRemoteConfig } from '../../firebase/remoteConfig';
+export function SystemCheck() {
+  const [status, setStatus] = useState<DeviceStatus>('unavailable');
+  const [progress, setProgress] = useState<number>();
+  const [appCheck, setAppCheck] = useState(
+    configured ? 'Not checked' : 'Setup needed',
+  );
+  const [error, setError] = useState('');
+  useEffect(() => {
+    void deviceStatus().then(setStatus);
+  }, []);
+  async function enable() {
+    setError('');
+    setProgress(0);
+    try {
+      await initializeDevice(setProgress);
+      setStatus('available');
+    } catch {
+      setError(
+        'Local model could not start. Check Firebase setup, Chrome flag, storage, and device support. Pattern-only review remains available.',
+      );
+    } finally {
+      setProgress(undefined);
+    }
+  }
+  async function check() {
+    setAppCheck('Checking…');
+    try {
+      await checkAppCheck();
+      setAppCheck('Verified');
+      await loadRemoteConfig();
+    } catch {
+      setAppCheck('Verification failed');
+      setError(
+        'App Check could not verify. Register the development token locally or configure the production reCAPTCHA provider. No document was sent.',
+      );
+    }
+  }
+  return (
+    <section className="system" aria-label="System check">
+      <div className="systemTitle">
+        <Cpu size={19} />
+        <strong>Your private workspace</strong>
+      </div>
+      <dl>
+        <div>
+          <dt>
+            <Monitor size={16} /> Browser
+          </dt>
+          <dd>
+            {/Chrome\/(\d+)/.test(navigator.userAgent)
+              ? 'Chrome detected'
+              : 'Local AI needs Chrome Desktop'}
+          </dd>
+        </div>
+        <div>
+          <dt>
+            <Cpu size={16} /> Local model
+          </dt>
+          <dd>
+            {progress !== undefined
+              ? `Preparing ${Math.round(progress * 100)}%`
+              : localReady()
+                ? 'Ready'
+                : status}
+          </dd>
+        </div>
+        <div>
+          <dt>
+            <Cloud size={16} /> Firebase
+          </dt>
+          <dd>
+            {configured ? 'Configured · inference untested' : 'Not configured'}
+          </dd>
+        </div>
+        <div>
+          <dt>
+            <ShieldCheck size={16} /> App Check
+          </dt>
+          <dd>{appCheck}</dd>
+        </div>
+      </dl>
+      <button
+        className="secondary"
+        onClick={() => void enable()}
+        disabled={progress !== undefined || localReady()}
+      >
+        {progress !== undefined
+          ? 'Preparing local model…'
+          : localReady()
+            ? 'Private model enabled'
+            : 'Enable private mode'}
+      </button>
+      <button
+        className="textButton"
+        onClick={() => void check()}
+        disabled={!configured}
+      >
+        Verify connection
+      </button>
+      <p className="small">
+        Local AI is optional for reviewing text. A first download can take
+        several minutes.
+      </p>
+      {error && (
+        <p role="status" className="warning">
+          {error}
+        </p>
+      )}
+      <details>
+        <summary>Setup & compatibility</summary>
+        <p className="small">
+          Chrome Desktop 139+, the multimodal Prompt API flag, and a supported
+          device are needed. Chrome documents 22 GB free profile storage; CPU
+          inference needs 16 GB RAM and 4 cores, or a GPU with more than 4 GB
+          VRAM.
+        </p>
+        <p className="small break">
+          chrome://flags/#prompt-api-for-gemini-nano-multimodal-input
+        </p>
+        <a
+          href="https://developer.chrome.com/docs/ai/get-started"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Chrome setup reference
+        </a>
+      </details>
+    </section>
+  );
+}

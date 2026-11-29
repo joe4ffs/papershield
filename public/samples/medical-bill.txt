@@ -1,0 +1,29 @@
+SYNTHETIC SAMPLE — NOT REAL
+Harbor Example Clinic
+Medical statement — November 15, 2026
+
+Patient: Avery Example
+Guarantor: Casey Example
+Account: ACCT-209184
+DOB: 09/07/1992
+42 Fictional Road
+Sampletown, CA 90210
+Phone: (202) 555-0163
+Email: avery.example@example.com
+
+Service date: October 20, 2026
+CPT 99213 — office visit — $160.00
+CPT 99213 — office visit — $160.00
+Supply charge — $45.00
+Insurance payment — $100.00
+Total patient balance shown: $315.00
+
+The two office visit lines show the same date and code. This statement does not explain whether they represent distinct services. The listed charges total $365.00 before the insurance payment. No adjustment line is shown.
+
+This statement is not an explanation of benefits. Contact Harbor Example Clinic to request an itemized statement, confirmation of the two office visit entries, and an explanation of how the balance was calculated. Billing coordinator Riley Example handles written requests. Keep your bill and insurer's explanation of benefits together when checking the figures.
+
+This statement does not specify a payment deadline, appeal period, interest rate, or collection action. Do not infer one from the statement date. No clinical findings or medical recommendations are included.
+
+Sincerely,
+Quinn Example
+Billing Services

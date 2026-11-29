@@ -1,0 +1,145 @@
+I am participating as a solo developer in Google's **#BuildHybridAI 2026 Hackathon**.
+
+I have already provided you with a Markdown (.md) file containing the complete project idea, architecture, features, and development plan.
+
+**Your primary responsibility is to follow that MD file as the source of truth for building the project. Do not create another development plan or unnecessarily redesign the project.**
+
+However, while implementing the project, you must also ensure that everything complies with the official hackathon rules and submission requirements.
+
+**Official rules:** https://firebasehybridaihackathon.devpost.com/rules
+
+Read and verify the official rules before proceeding. If you cannot access them, explicitly tell me rather than assuming you have verified them.
+
+### Mandatory hackathon requirements
+
+Ensure the project meets all of the following:
+
+1. **Firebase AI Logic:** The application must genuinely integrate Firebase AI Logic, including supported hybrid inference with real on-device and cloud AI execution. The source code must contain actual Firebase AI Logic runtime calls, not just dependency declarations.
+
+2. **Firebase App Check:** Properly integrate and configure Firebase App Check according to the official requirements.
+
+3. **Working application:** Deliver a fully functional, reliable application on at least one eligible platform (Web/Chrome, Android, or iOS). Every feature shown in the demonstration must actually work.
+
+4. **Public GitHub repository:** The project must have a public GitHub or GitLab repository containing the necessary source code, assets, configuration examples, and installation instructions.
+
+5. **Open-source license:** Include an appropriate open-source license, preferably Apache 2.0, and ensure GitHub detects it correctly.
+
+6. **README.md:** Create a professional README containing:
+   - Project overview and problem statement
+   - Features and functionality
+   - Value proposition and target audience
+   - Technology stack
+   - Firebase AI Logic and hybrid inference implementation
+   - Architecture and privacy workflow
+   - Installation and configuration instructions
+   - Testing and deployment instructions
+   - Hardware/browser requirements
+   - Known limitations
+   - Live demo and video links when available
+   - License information
+
+7. **Publicly accessible application:** Ensure judges can access and test the application without payment or unnecessary restrictions throughout the judging period. A hosted web demo is strongly recommended.
+
+8. **Devpost project description:** Prepare a professional description explaining the project's features, functionality, value proposition, technical implementation, and how Firebase AI Logic is used.
+
+9. **Hackathon development disclosure:** Document what was built during the competition, distinguish any pre-existing work, and disclose relevant third-party code or AI coding assistance as required.
+
+10. **YouTube demonstration:** Prepare the materials for a public YouTube video no longer than three minutes, with English narration or subtitles. The video must demonstrate the actual working application.
+
+11. **Devpost submission:** Ensure all required submission information, links, and platform selections are ready before the deadline: **November 30, 2026, at 2:00 PM PST**.
+
+### GitHub repository instructions
+
+Inspect the existing project before doing anything with Git.
+
+- If an appropriate GitHub repository already exists, use it and preserve its history.
+- If no repository exists, initialize Git and prepare a new GitHub repository.
+- Use GitHub CLI if available and authenticated.
+- Ask for my approval before creating a public repository, changing its visibility, or pushing code publicly.
+- Create a proper `.gitignore` and `.env.example`.
+- Never commit private API keys, service account credentials, App Check debug tokens, real sensitive documents, or other secrets.
+- Perform a security scan before pushing.
+- Include all necessary project files and documentation.
+- Make sure the repository can be cloned, installed, and run using the README instructions.
+
+### Additional project requirements
+
+Since this is a privacy-first document intelligence application, **privacy must be enforced by the actual architecture, not merely claimed in the UI.**
+
+Follow the privacy workflow described in my MD file.
+
+In particular:
+
+- Never automatically send raw sensitive documents to cloud AI.
+- Use strictly on-device inference for processing that must remain private.
+- Require explicit user approval before sending redacted text to the cloud.
+- Ensure local identifier mappings remain on the device.
+- Implement real error handling and model-availability checks.
+- Do not silently fall back to cloud inference with unredacted data.
+- Do not fabricate inference results, privacy metrics, or successful tests.
+- Use synthetic documents for demonstrations and testing.
+- Clearly communicate privacy limitations and any risk of missed redactions.
+
+Verify the actual Firebase SDK capabilities before implementing these behaviors.
+
+### Submission preparation
+
+Alongside the application, prepare the following files:
+
+- `README.md`
+- `LICENSE`
+- `.gitignore`
+- `.env.example`
+- `docs/ARCHITECTURE.md`
+- `docs/TESTING.md`
+- `docs/DEVPOST_SUBMISSION.md`
+- `docs/HACKATHON_BUILD_SUMMARY.md`
+- `docs/DEMO_VIDEO_SCRIPT.md`
+- `docs/SUBMISSION_CHECKLIST.md`
+
+The Devpost description should clearly communicate why this project deserves strong consideration under the official judging criteria: technological implementation, design, potential impact, and quality of idea.
+
+Prepare a compelling three-minute demonstration script showing the real application, hybrid inference, privacy architecture, and key user experience.
+
+Do not claim the video has been uploaded or the Devpost submission completed until those actions actually happen.
+
+### Quality expectations
+
+- Follow my supplied project-building MD file closely.
+- Preserve its intended features, architecture, design direction, and scope.
+- Write clean, maintainable, production-quality code.
+- Avoid generic AI-generated UI patterns and unnecessary visual clutter.
+- Ensure all buttons, forms, navigation, and workflows function correctly.
+- Implement responsive design, accessibility, and meaningful error states.
+- Test the actual Firebase integration, including local and cloud inference.
+- Run available builds, type checks, linting, and automated tests.
+- Fix errors instead of hiding them.
+- Never replace real functionality with mock implementations in the production application.
+- Do not add unnecessary features that distract from the project plan.
+- Do not invent benchmarks, user feedback, or technical capabilities.
+
+### Working instructions
+
+Work autonomously on safe local development tasks. Do not repeatedly interrupt me for minor implementation decisions.
+
+Only request my intervention when necessary, such as GitHub authentication, Firebase credentials, paid services, public deployment, repository publication, or final submission approval.
+
+If something in my MD file conflicts with the official hackathon rules, **prioritize the official rules**, explain the conflict, and implement a compliant solution.
+
+Do not create another phase-by-phase project plan. Follow the one I provided.
+
+Keep the repository and submission documentation updated as the project develops.
+
+Before declaring the project complete, verify every mandatory hackathon requirement and report:
+
+- What has been completed and tested
+- What remains incomplete
+- Which requirements need my manual action
+- GitHub repository URL, if published
+- Live application URL, if deployed
+- Locations of submission materials
+- Any remaining blockers to submission
+
+**Your ultimate objective is to build the project exactly as described in my MD file while ensuring it is fully compliant with Google's #BuildHybridAI 2026 Hackathon requirements, professionally documented, publicly reproducible, and ready for a competitive Devpost submission.**
+
+Start by reading my supplied MD file and the official rules, then proceed with implementation.

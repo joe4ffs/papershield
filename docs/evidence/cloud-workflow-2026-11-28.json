@@ -1,0 +1,36 @@
+{
+  "at": "2026-11-28T16:16:57.646Z",
+  "fixtureProvider": false,
+  "localDetection": false,
+  "manualRedactions": 3,
+  "cloudRequests": 1,
+  "identifiersInRequests": 0,
+  "remoteConfig": "Remote Config: Fetched · prompt 1 · model gemini-3.5-flash-lite · cloud kill switch false",
+  "verifiedQuotes": 14,
+  "letterAvailable": 1,
+  "proof": "PASS for recorded checks · 1 approved payload(s), 1 observed AI request(s), 0 blocked attempt(s). This checks detected values and this app’s fetch traffic; it cannot prove anonymity or observe all browser traffic.",
+  "audit": [
+    {
+      "stage": "cloud_analysis",
+      "requestedMode": "prefer_in_cloud",
+      "actualSource": "IN_CLOUD",
+      "durationMs": 4714.9000000059605,
+      "inputChars": 2052,
+      "ok": true,
+      "payloadSha256": "6ef26a2a1a394ecd9069ca09883cd6cd7a62204e0763fe40d674cc6df0c76b2c",
+      "id": "8693ebf4-0b17-4a35-9f63-bce7f6626cb0",
+      "ts": 1795882615856
+    }
+  ],
+  "ledger": [
+    {
+      "ts": 1795882611146,
+      "host": "firebasevertexai.googleapis.com",
+      "path": "/v1beta/projects/papershield-hybrid-2026/models/gemini-3.5-flash-lite:generateContent",
+      "method": "POST",
+      "aiEndpoint": true,
+      "approvedHash": "6ef26a2a1a394ecd9069ca09883cd6cd7a62204e0763fe40d674cc6df0c76b2c",
+      "blocked": false
+    }
+  ]
+}

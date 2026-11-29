@@ -1,0 +1,29 @@
+{
+  "parameters": {
+    "cloud_model_name": {
+      "defaultValue": { "value": "gemini-3.5-flash-lite" },
+      "valueType": "STRING"
+    },
+    "chunk_size_chars": {
+      "defaultValue": { "value": "1800" },
+      "valueType": "NUMBER"
+    },
+    "max_image_edge_px": {
+      "defaultValue": { "value": "1280" },
+      "valueType": "NUMBER"
+    },
+    "kill_switch_cloud": {
+      "defaultValue": { "value": "false" },
+      "valueType": "BOOLEAN"
+    },
+    "prompt_version": {
+      "defaultValue": { "value": "1" },
+      "valueType": "NUMBER"
+    },
+    "max_document_chars": {
+      "defaultValue": { "value": "20000" },
+      "valueType": "NUMBER"
+    }
+  },
+  "conditions": []
+}
