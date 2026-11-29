@@ -10,18 +10,19 @@ export function SystemCheck() {
   const [appCheck, setAppCheck] = useState(
     configured ? 'Not checked' : 'Setup needed',
   );
-  const [error, setError] = useState('');
+  const [localError, setLocalError] = useState('');
+  const [connectionError, setConnectionError] = useState('');
   useEffect(() => {
     void deviceStatus().then(setStatus);
   }, []);
   async function enable() {
-    setError('');
+    setLocalError('');
     setProgress(0);
     try {
       await initializeDevice(setProgress);
       setStatus('available');
     } catch {
-      setError(
+      setLocalError(
         'Local model could not start. Check Firebase setup, Chrome flag, storage, and device support. Pattern-only review remains available.',
       );
     } finally {
@@ -29,6 +30,7 @@ export function SystemCheck() {
     }
   }
   async function check() {
+    setConnectionError('');
     setAppCheck('Checking…');
     try {
       await checkAppCheck();
@@ -36,8 +38,10 @@ export function SystemCheck() {
       await loadRemoteConfig();
     } catch {
       setAppCheck('Verification failed');
-      setError(
-        'App Check could not verify. Register the development token locally or configure the production reCAPTCHA provider. No document was sent.',
+      setConnectionError(
+        import.meta.env.DEV
+          ? 'App Check could not verify. Register the development token locally or check the Firebase provider configuration. No document was sent.'
+          : 'The secure connection could not be verified. Check your connection and try again in a normal browser window. No document was sent.',
       );
     }
   }
@@ -99,7 +103,7 @@ export function SystemCheck() {
       <button
         className="textButton"
         onClick={() => void check()}
-        disabled={!configured}
+        disabled={!configured || appCheck === 'Checking…'}
       >
         Verify connection
       </button>
@@ -107,9 +111,14 @@ export function SystemCheck() {
         Local AI is optional for reviewing text. A first download can take
         several minutes.
       </p>
-      {error && (
+      {localError && (
         <p role="status" className="warning">
-          {error}
+          {localError}
+        </p>
+      )}
+      {connectionError && (
+        <p role="status" className="warning">
+          {connectionError}
         </p>
       )}
       <details>

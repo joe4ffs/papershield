@@ -57,9 +57,12 @@ A downloaded component manifest calls itself `v3Nano` (2025.06.30.1229). This pr
 
 ## Outstanding real integration checks
 
-- Full local-plus-cloud workflow and remaining samples with actual Nano detection.
-- Active model revision alignment; real invalid-output recovery and full offline analysis (a simple offline probe has passed).
-- Production reCAPTCHA/App Check enforcement in a fresh Chrome profile and free-tier quota behavior.
-- Deployed URL, security header compatibility and availability through the judging period.
+November 30 (Dhaka): the complete three-document workflow passed through real Firebase calls. Denial and rental used local classification/detection followed by IN_CLOUD analysis; the medical bill used local classification, detection and lite analysis with browser networking disabled and zero cloud requests. Manual review added one redaction to denial and rental, zero to the bill. Every final outbound payload was checked against its full ground truth before approval; request URL/headers/body checks and Proof self-check passed. [Full sanitized evidence](evidence/hybrid-workflow-2026-11-30.json). An earlier real run failed an identifier-match assertion without saving sufficient diagnostics; its cause was not established. The successful rerun added an explicit final pre-approval check. Do not treat this as proof that automatic detection is complete.
+
+The app was deployed to Firebase Hosting. The entrant confirmed production App Check “Verified” and a Cloud result for the fictional denial in normal Chrome. The automated profile was rejected with HTTP 403, while management API checks confirmed correct domains/provider and ENFORCED status. These hosted outcomes are explicitly human-reported, distinct from the instrumented local-development flows. [Deployment evidence](evidence/hosting-2026-11-30.json). CSP remains report-only because reCAPTCHA emitted an eval policy report.
+
+- Active v4 model verification and evaluation; the earlier successful workflows used Chrome's older Nano component.
+- Real invalid-output recovery and sustained free-tier quota behavior.
+- Enforcing CSP compatibility; keep the deployed app available through the judging period.
 
 Default automation settings initially made Nano unavailable. Removing Playwright's OptimizationHints/component-update/network blockers allowed download in the isolated D: profile. Earlier probes timed out under resource pressure. After serializing heavy tests and adding a real SDK warm-up, local execution succeeded. Document calls remain bounded at 60 seconds; a timeout does not cancel native execution. Availability alone is not proof of execution.

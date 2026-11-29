@@ -14,14 +14,15 @@ Internal target: November 30, 2026, 18:00 Asia/Dhaka. Official deadline: Decembe
 - [x] Real on-device response reports ON_DEVICE, including a networking-disabled probe
 - [ ] Confirm active model revision aligns with the rules' Nano 4 wording
 - [x] Real cloud response reports IN_CLOUD
-- [ ] Real offline fallback and all synthetic samples tested
+- [x] Full real local-only offline analysis and all three synthetic workflows tested
 - [ ] Real-model redaction evaluation recorded with date/hardware/browser
 - [x] Public repository and Firebase Hosting deployment approved by entrant
 - [x] Public deployment completed (Hosting version 47392086273041d7)
-- [ ] Hosted App Check and full flow verified in a fresh profile
+- [x] Hosted App Check and cloud flow confirmed by entrant in normal Chrome (automated fresh profile rejected)
 - [x] Public GitHub publication approved, source secret-scanned and pushed
 - [ ] Final Git history audit and license detection confirmed
-- [ ] Repository license detected; README contains verified hosted/repository/video links
+- [x] Repository Apache-2.0 detected; README contains hosted/repository links
+- [ ] Public video link added and verified
 - [ ] Public YouTube demo <=3 minutes, English/captions, actual target platform
 - [ ] Devpost description updated to match verified final implementation
 - [ ] Entrant eligibility/registration and rights confirmed by entrant

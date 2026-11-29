@@ -1,0 +1,148 @@
+{
+  "at": "2026-11-29T18:02:26.604Z",
+  "fixtureProvider": false,
+  "outcomes": [
+    {
+      "sample": "insurance-denial",
+      "networkingDisabled": false,
+      "manualRedactions": 1,
+      "aiRequests": 1,
+      "identifiersInRequests": 0,
+      "proof": "PASS for recorded checks · 1 approved payload(s), 1 observed AI request(s), 0 blocked attempt(s). This checks detected values and this app’s fetch traffic; it cannot prove anonymity or observe all browser traffic.",
+      "audit": [
+        {
+          "stage": "model_setup",
+          "requestedMode": "ONLY_ON_DEVICE",
+          "actualSource": "ON_DEVICE",
+          "durationMs": 39021.89999997616,
+          "inputChars": 22,
+          "ok": true,
+          "id": "7b86f49b-ddd8-4d20-818c-a4a57e13a85d",
+          "ts": 1795975207500
+        },
+        {
+          "stage": "classify",
+          "requestedMode": "ONLY_ON_DEVICE",
+          "actualSource": "ON_DEVICE",
+          "durationMs": 4287.800000011921,
+          "inputChars": 1772,
+          "ok": true,
+          "id": "757277ef-66be-410c-826c-14289e4cf823",
+          "ts": 1795975215119
+        },
+        {
+          "stage": "detect",
+          "requestedMode": "ONLY_ON_DEVICE",
+          "actualSource": "ON_DEVICE",
+          "durationMs": 13221.5,
+          "inputChars": 2045,
+          "ok": true,
+          "id": "52b7dcf7-aa53-4ec5-b0bc-4a7b963c3b13",
+          "ts": 1795975228345
+        },
+        {
+          "stage": "detect",
+          "requestedMode": "ONLY_ON_DEVICE",
+          "actualSource": "ON_DEVICE",
+          "durationMs": 5320.700000017881,
+          "inputChars": 1211,
+          "ok": true,
+          "id": "4d769dfc-c95e-4f8f-ac19-364357b1f073",
+          "ts": 1795975233669
+        },
+        {
+          "stage": "cloud_analysis",
+          "requestedMode": "prefer_in_cloud",
+          "actualSource": "IN_CLOUD",
+          "durationMs": 5434.5999999940395,
+          "inputChars": 2030,
+          "ok": true,
+          "payloadSha256": "d8b0d0f121757a9c0c9ac1d9ab4d53cf279ed9f05b1558099e8b1671f6bc12e4",
+          "id": "e73080fb-0c03-4bfb-a697-8a5373734a30",
+          "ts": 1795975240027
+        }
+      ]
+    },
+    {
+      "sample": "medical-bill",
+      "networkingDisabled": true,
+      "manualRedactions": 0,
+      "aiRequests": 0,
+      "identifiersInRequests": 0,
+      "proof": "PASS for recorded checks · 1 approved payload(s), 0 observed AI request(s), 0 blocked attempt(s). This checks detected values and this app’s fetch traffic; it cannot prove anonymity or observe all browser traffic.",
+      "audit": [
+        {
+          "stage": "classify",
+          "requestedMode": "ONLY_ON_DEVICE",
+          "actualSource": "ON_DEVICE",
+          "durationMs": 2169,
+          "inputChars": 1569,
+          "ok": true,
+          "id": "769e8931-cf72-43ef-b6bb-d760ac9d94e6",
+          "ts": 1795975243753
+        },
+        {
+          "stage": "detect",
+          "requestedMode": "ONLY_ON_DEVICE",
+          "actualSource": "ON_DEVICE",
+          "durationMs": 22358,
+          "inputChars": 1761,
+          "ok": true,
+          "id": "a035cc8a-26e8-4066-be36-d193de0631c9",
+          "ts": 1795975266111
+        },
+        {
+          "stage": "local_lite_analysis",
+          "requestedMode": "ONLY_ON_DEVICE",
+          "actualSource": "ON_DEVICE",
+          "durationMs": 47039.20000001788,
+          "inputChars": 1596,
+          "ok": true,
+          "id": "99d0f0d9-f7f0-43fe-a470-9dda2486707e",
+          "ts": 1795975313825
+        }
+      ]
+    },
+    {
+      "sample": "rental-notice",
+      "networkingDisabled": false,
+      "manualRedactions": 1,
+      "aiRequests": 1,
+      "identifiersInRequests": 0,
+      "proof": "PASS for recorded checks · 1 approved payload(s), 1 observed AI request(s), 0 blocked attempt(s). This checks detected values and this app’s fetch traffic; it cannot prove anonymity or observe all browser traffic.",
+      "audit": [
+        {
+          "stage": "classify",
+          "requestedMode": "ONLY_ON_DEVICE",
+          "actualSource": "ON_DEVICE",
+          "durationMs": 2748.2000000178814,
+          "inputChars": 1433,
+          "ok": true,
+          "id": "5d92fbba-3eb7-47f7-b181-dacc6e442cdd",
+          "ts": 1795975318169
+        },
+        {
+          "stage": "detect",
+          "requestedMode": "ONLY_ON_DEVICE",
+          "actualSource": "ON_DEVICE",
+          "durationMs": 17495.79999998212,
+          "inputChars": 1625,
+          "ok": true,
+          "id": "08c8bec4-3996-4e81-a4a9-2ecf4a77e04e",
+          "ts": 1795975335665
+        },
+        {
+          "stage": "cloud_analysis",
+          "requestedMode": "prefer_in_cloud",
+          "actualSource": "IN_CLOUD",
+          "durationMs": 4373.699999988079,
+          "inputChars": 1053,
+          "ok": true,
+          "payloadSha256": "61a829365c7de3acd7efe6850c12dc32ff046d2f6fa24bc9f42d97c3475daefd",
+          "id": "89b9a0fd-4d0c-470c-837f-9478b95df4fb",
+          "ts": 1795975341053
+        }
+      ]
+    }
+  ]
+}

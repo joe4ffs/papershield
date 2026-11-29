@@ -10,6 +10,18 @@ export default defineConfig(({ command, mode }) => {
     plugins: [react()],
     server: {
       warmup: { clientFiles: ['./src/main.tsx', './src/ai/mockProvider.ts'] },
+      watch: { ignored: ['**/.local/**'] },
+      fs: {
+        deny: [
+          '.env',
+          '.env.*',
+          '*.{crt,pem,key,p12,pfx,cer,der}',
+          '.npmrc',
+          '.yarnrc.yml',
+          '**/.git/**',
+          '**/.local/**',
+        ],
+      },
     },
     test: {
       environment: 'node',

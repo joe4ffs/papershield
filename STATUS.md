@@ -34,3 +34,13 @@
 - Read docs/PAPERSHIELD_BUILD_PLAN.md and docs/DECISIONS.md. Commands: verify, test:e2e, eval:redaction.
 - Firebase wrapper .local/firebase-run.mjs; XDG_CONFIG_HOME=.local/config. Never print SDK config through generic wrapper, environments, credentials or auth logs. Use .local/configure-firebase.cjs for safe management operations.
 - Source/evidence contains synthetic data only. Never commit .local, .env.local, profiles or tokens. Run check:secrets before commit/push.
+
+## Paused at entrant request — November 30 (Dhaka)
+- Entrant explicitly requested no submission yet and wants to discuss a UI upgrade. Implementation, video recording, deployment updates and submission work are paused.
+- Hosted normal-Chrome cloud result was confirmed by entrant, in addition to App Check Verified.
+- New isolated-profile Gemma 4/v4 flag downloaded component gemma4_component 2026.11.3.1140 (2,375.07 MiB). Real Firebase ONLY_ON_DEVICE probes succeeded (7,839 ms and 5,867 ms; second with networking disabled). Full three-sample hybrid rerun succeeded; current evidence is .local/hybrid-workflow-evidence.json and broker snapshot .local/nano-broker-state.txt. Preserve these before another run. Public older evidence remains distinct.
+- New-backend hybrid run: denial cloud 4,041 ms, two manual redactions; medical bill fully offline local analysis 17,753 ms, one manual redaction, zero AI requests; rental cloud 3,779 ms, one manual redaction. All recorded self-checks passed and no labeled identifiers appeared in tested requests after review.
+- Latest small-corpus new-backend evaluation captured 31/34 combined versus 27/34 patterns (ORG 1/4, PERSON 10/10). Incomplete-scan metadata was not captured; do not overstate quality or conflate with older 32/34 result.
+- Two pending source fixes were applied just before pause: Vite denies/watcher-ignores .local; SystemCheck separates local and attestation errors and prevents duplicate connection checks. These edits are NOT YET tested, committed or deployed.
+- Demo recording helper .local/record-demo.cjs is prepared but not run. FFmpeg 9.1 archive checksum verified and extracted under .local; no video recorded/uploaded. Font license inclusion, final history audit, refreshed docs, final validation and model-generation attribution still need completion.
+- No Devpost submission has occurred. Registration/eligibility question remains unanswered; the entrant asked to pause instead.

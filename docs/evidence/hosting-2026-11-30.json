@@ -1,0 +1,20 @@
+{
+  "url": "https://papershield-hybrid-2026.web.app",
+  "hostingVersion": "47392086273041d7",
+  "repository": "https://github.com/joe4ffs/papershield",
+  "repositoryPublic": true,
+  "githubLicenseDetected": "Apache-2.0",
+  "billingEnabledBeforeDeployment": false,
+  "productionProvider": "reCAPTCHA Enterprise SCORE",
+  "allowedDomains": ["papershield-hybrid-2026.web.app", "papershield-hybrid-2026.firebaseapp.com"],
+  "riskThreshold": 0.5,
+  "aiLogicAppCheckEnforcement": "ENFORCED",
+  "automatedProfile": {"result": "Attestation rejected", "httpStatus": 403, "error": "App attestation failed.", "enforcementDisabled": false},
+  "normalChrome": {
+    "evidenceSource": "Entrant reported results in the conversation; not independently controlled or captured by the agent",
+    "appCheck": "Verified",
+    "syntheticInsuranceDenial": "Cloud result appeared"
+  },
+  "browserControlLimitation": "Both browser and native computer-use runtimes failed with missing kernel assets. No token was copied between browser profiles and no bot-detection bypass was used.",
+  "csp": {"mode": "report-only", "observedViolation": "script-src eval during reCAPTCHA initialization", "enforcedCompatibilityVerified": false}
+}
