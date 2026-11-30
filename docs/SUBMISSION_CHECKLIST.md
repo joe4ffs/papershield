@@ -8,7 +8,7 @@ Internal target: November 30, 2026, 18:00 Asia/Dhaka. Official deadline: Decembe
 - [x] Flight Check, runtime approval boundary, quote checks and privacy audit implemented
 - [x] Synthetic samples and ground truth
 - [x] Initial full unit/build/secret checks and fixture browser suite passed
-- [ ] Latest final verify, browser tests, dark-theme coverage and judge review pass
+- [x] November 30 redesign verify, 10 browser tests and 24 theme/viewport accessibility checks passed; final submission review remains held
 - [x] Firebase activation, Web app config, Gemini Developer API enabled
 - [x] App Check enforced and real development token verified (hosted attestation pending)
 - [x] Real on-device response reports ON_DEVICE, including a networking-disabled probe

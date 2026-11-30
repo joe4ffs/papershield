@@ -5,6 +5,7 @@ import {
   LockKeyhole,
   ShieldCheck,
   ScanLine,
+  ArrowUpRight,
 } from 'lucide-react';
 import { useStore } from '../../state/store';
 import { MAX_DOCUMENT_CHARS, MAX_FILE_BYTES } from '../../config/app';
@@ -76,141 +77,159 @@ export function AddDocument({
   return (
     <>
       <section className={styles.intro}>
-        <p className="eyebrow">YOUR PRIVATE DOCUMENT DESK</p>
-        <h1>
-          Understand the paperwork.
-          <br />
-          <em>Keep your identity.</em>
-        </h1>
-        <p className={styles.lead}>
-          Turn a confusing bill or notice into a clear next step.
-          <br className="desktopOnly" /> You decide exactly what AI gets to see.
-        </p>
-        <div className={styles.promises}>
-          <span>
-            <LockKeyhole size={16} /> Original stays here
-          </span>
-          <span>
-            <ScanLine size={16} /> Review before sending
-          </span>
-          <span>
-            <ShieldCheck size={16} /> Inspect the proof
-          </span>
+        <div>
+          <p className="eyebrow">01 / Private intake</p>
+          <h1>
+            Paperwork, made clear.
+            <br />
+            <em>Personal details, kept here.</em>
+          </h1>
+        </div>
+        <div>
+          <p className={styles.lead}>
+            A bill, a denial, a notice. Find your next step without handing over
+            your original document. You review what leaves this workspace.
+          </p>
+          <div className={styles.promises}>
+            <span>
+              <LockKeyhole size={16} /> Original stays here
+            </span>
+            <span>
+              <ScanLine size={16} /> Review before sending
+            </span>
+            <span>
+              <ShieldCheck size={16} /> Inspect the proof
+            </span>
+          </div>
         </div>
       </section>
       <div className={styles.desk}>
         <section className={styles.input}>
           <div className="sectionHeading">
             <div>
-              <p className="eyebrow">START WITH YOUR DOCUMENT</p>
-              <h2>A little clarity starts here.</h2>
+              <p className="eyebrow">Document workspace</p>
+              <h2>Your document starts here.</h2>
             </div>
             <FileText className="quietIcon" size={28} />
           </div>
-          <label htmlFor="document-text">Paste your document text</label>
-          <textarea
-            id="document-text"
-            disabled={busy || loading}
-            className={styles.textarea}
-            value={state.raw}
-            maxLength={MAX_DOCUMENT_CHARS}
-            onChange={(e) => setText(e.target.value)}
-            placeholder="Paste a medical bill, insurance denial, or rental notice…"
-          />
-          <div className={styles.inputMeta}>
-            <span>{state.raw.length.toLocaleString()} / 20,000 characters</span>
-            <span>Held in this tab only</span>
-          </div>
-          <div
-            className={styles.upload}
-            onDragOver={(e) => e.preventDefault()}
-            onDrop={(e) => {
-              e.preventDefault();
-              void read(e.dataTransfer.files[0]);
-            }}
-          >
-            <Upload size={19} />
-            <div>
-              <button
-                className="textButton"
-                onClick={() => fileRef.current?.click()}
-                disabled={busy || loading}
-              >
-                Choose a file
-              </button>
-              <span> or drop it here</span>
-              <p className="small">Text PDF or TXT · up to 10 MB · 20 pages</p>
+          <div className={styles.inputBody}>
+            <div className={styles.textLabel}>
+              <label htmlFor="document-text">Paste your document text</label>
+              <span>
+                <LockKeyhole size={12} /> Local to this tab
+              </span>
             </div>
-            <input
-              ref={fileRef}
-              type="file"
-              hidden
-              accept=".pdf,.txt"
-              onChange={(e) => {
-                void read(e.target.files?.[0]);
-                e.target.value = '';
-              }}
+            <textarea
+              id="document-text"
+              disabled={busy || loading}
+              className={styles.textarea}
+              value={state.raw}
+              maxLength={MAX_DOCUMENT_CHARS}
+              onChange={(e) => setText(e.target.value)}
+              placeholder="Paste a medical bill, insurance denial, or rental notice…"
             />
-          </div>
-          <div className="fieldRow">
-            <label>
-              Document type
-              <select
-                disabled={busy || loading}
-                value={state.kind}
-                onChange={(e) =>
-                  dispatch({ type: 'patch', patch: { kind: e.target.value } })
-                }
-              >
-                <option value="us_healthcare_billing">
-                  Medical bill / insurance denial
-                </option>
-                <option value="rental_notice">Rental or lease notice</option>
-                <option value="unsupported">Something else</option>
-              </select>
-            </label>
-          </div>
-          {state.kind === 'unsupported' && (
-            <p className="warning">
-              This desk supports billing paperwork and rental notices. Lab
-              reports and medical records are not supported. Choose a supported
-              workflow only if it fits your document.
-            </p>
-          )}
-          {error && (
-            <p role="alert" className="error">
-              {error}
-            </p>
-          )}
-          <div className={styles.startRow}>
-            <p className="small">
-              No account. No saved documents.
-              <br />
-              Clear the tab to start fresh.
-            </p>
-            <button
-              className="primary"
-              disabled={
-                busy ||
-                loading ||
-                !state.raw.trim() ||
-                state.kind === 'unsupported'
-              }
-              onClick={onScan}
+            <div className={styles.inputMeta}>
+              <span>
+                {state.raw.length.toLocaleString()} / 20,000 characters
+              </span>
+              <span>Original / not sent</span>
+            </div>
+            <div
+              className={styles.upload}
+              onDragOver={(e) => e.preventDefault()}
+              onDrop={(e) => {
+                e.preventDefault();
+                void read(e.dataTransfer.files[0]);
+              }}
             >
-              {busy
-                ? 'Reviewing privately…'
-                : loading
-                  ? 'Reading locally…'
-                  : 'Start privacy review'}
-            </button>
+              <Upload size={19} />
+              <div>
+                <button
+                  className="textButton"
+                  onClick={() => fileRef.current?.click()}
+                  disabled={busy || loading}
+                >
+                  Choose a file
+                </button>
+                <span> or drop it here</span>
+                <p className="small">
+                  Text PDF or TXT · up to 10 MB · 20 pages
+                </p>
+              </div>
+              <input
+                ref={fileRef}
+                type="file"
+                hidden
+                accept=".pdf,.txt"
+                onChange={(e) => {
+                  void read(e.target.files?.[0]);
+                  e.target.value = '';
+                }}
+              />
+            </div>
+            <div className="fieldRow">
+              <label>
+                Document type
+                <select
+                  disabled={busy || loading}
+                  value={state.kind}
+                  onChange={(e) =>
+                    dispatch({ type: 'patch', patch: { kind: e.target.value } })
+                  }
+                >
+                  <option value="us_healthcare_billing">
+                    Medical bill / insurance denial
+                  </option>
+                  <option value="rental_notice">Rental or lease notice</option>
+                  <option value="unsupported">Something else</option>
+                </select>
+              </label>
+            </div>
+            {state.kind === 'unsupported' && (
+              <p className="warning">
+                This desk supports billing paperwork and rental notices. Lab
+                reports and medical records are not supported. Choose a
+                supported workflow only if it fits your document.
+              </p>
+            )}
+            {error && (
+              <p role="alert" className="error">
+                {error}
+              </p>
+            )}
+            <div className={styles.startRow}>
+              <p className="small">
+                No account. No saved documents.
+                <br />
+                Clear the tab to start fresh.
+              </p>
+              <button
+                className="primary"
+                disabled={
+                  busy ||
+                  loading ||
+                  !state.raw.trim() ||
+                  state.kind === 'unsupported'
+                }
+                onClick={onScan}
+              >
+                {busy
+                  ? 'Reviewing privately…'
+                  : loading
+                    ? 'Reading locally…'
+                    : 'Start privacy review'}
+                {!busy && !loading && <ArrowUpRight size={16} />}
+              </button>
+            </div>
           </div>
         </section>
         <aside>
           <section className={styles.samples}>
-            <p className="eyebrow">TAKE A LOOK FIRST</p>
+            <p className="eyebrow">The sample collection</p>
             <h3>Try a fictional document</h3>
-            <p className="small">Safe samples. Real privacy controls.</p>
+            <p className="small">
+              Explore the complete workflow with fictional paperwork.
+            </p>
             {[
               [
                 'insurance-denial',

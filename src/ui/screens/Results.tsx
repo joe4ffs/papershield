@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Copy, Download, Quote } from 'lucide-react';
+import { Copy, Download, Quote, FileText, LockKeyhole } from 'lucide-react';
 import { useStore } from '../../state/store';
 import { redact } from '../../privacy/redact';
 import { rehydrate } from '../../privacy/rehydrate';
@@ -55,14 +55,26 @@ export function Results() {
   return (
     <section>
       <div className="pageIntro">
-        <p className="eyebrow">CLARITY, WITH A PAPER TRAIL</p>
-        <div className="sectionHeading">
+        <div>
+          <p className="eyebrow">03 / Your intelligence brief</p>
           <h1>Your next move.</h1>
-          <SourceBadge source={outcome.source} />
         </div>
         <p>
           Check the facts, choose your next step, and make the draft your own.
         </p>
+      </div>
+      <div className={styles.briefMeta}>
+        <span>
+          <FileText size={15} /> Document analysis{' '}
+          <SourceBadge source={outcome.source} />
+        </span>
+        {data && (
+          <nav aria-label="In this brief">
+            <a href="#findings">Findings</a>
+            <a href="#action-plan">Action plan</a>
+            {data.letter && <a href="#draft-letter">Draft letter</a>}
+          </nav>
+        )}
       </div>
       {outcome.lite && (
         <p className="warning">
@@ -88,13 +100,18 @@ export function Results() {
       {data && (
         <>
           <section className={styles.resultSummary}>
-            <p className="eyebrow">THE SHORT VERSION · AI INTERPRETATION</p>
+            <p className="eyebrow">Read this first / AI interpretation</p>
             <p>{display(data.summary)}</p>
           </section>
           <div className={styles.resultsGrid}>
             <div>
-              <section className="resultSection">
-                <h2>What your document says</h2>
+              <section className="resultSection" id="findings">
+                <h2>
+                  <span className="sectionNumber" aria-hidden="true">
+                    01
+                  </span>{' '}
+                  What your document says
+                </h2>
                 {data.findings.length ? (
                   data.findings.map((f, i) => (
                     <article key={i} className="finding">
@@ -107,8 +124,13 @@ export function Results() {
                   <p>No supported findings were returned.</p>
                 )}
               </section>
-              <section className="resultSection">
-                <h2>Your action plan</h2>
+              <section className="resultSection" id="action-plan">
+                <h2>
+                  <span className="sectionNumber" aria-hidden="true">
+                    02
+                  </span>{' '}
+                  Your action plan
+                </h2>
                 {data.actionPlan.length ? (
                   <ol className={styles.actions}>
                     {data.actionPlan.map((a, i) => (
@@ -130,7 +152,12 @@ export function Results() {
                 )}
               </section>
               <section className="resultSection">
-                <h2>Things worth checking</h2>
+                <h2>
+                  <span className="sectionNumber" aria-hidden="true">
+                    03
+                  </span>{' '}
+                  Things worth checking
+                </h2>
                 {data.possibleIssues.length === 0 && (
                   <p>
                     No additional issues were returned. Check the original for
@@ -151,7 +178,7 @@ export function Results() {
             </div>
             <aside>
               <section className={styles.deadlines}>
-                <p className="eyebrow">DATES & DEADLINES</p>
+                <p className="eyebrow">Dates & deadlines</p>
                 {data.deadlines.length ? (
                   data.deadlines.map((d, i) => (
                     <div key={i}>
@@ -210,10 +237,10 @@ export function Results() {
             </aside>
           </div>
           {data.letter && (
-            <section className={styles.letter}>
+            <section className={styles.letter} id="draft-letter">
               <div className="sectionHeading">
                 <div>
-                  <p className="eyebrow">A STARTING POINT, IN YOUR WORDS</p>
+                  <p className="eyebrow">Correspondence / For your review</p>
                   <h2>Your draft letter</h2>
                 </div>
                 <label className="check">
@@ -228,66 +255,84 @@ export function Results() {
                   Restore my details locally
                 </label>
               </div>
-              <label htmlFor="letter">Review and edit before using</label>
-              <textarea
-                id="letter"
-                value={rendered}
-                onChange={(e) => {
-                  setLetter(e.target.value);
-                  setReviewed(false);
-                }}
-              />
-              {validation.unresolved.length > 0 && (
-                <p className="error">
-                  Unknown placeholders: {validation.unresolved.join(', ')}.
-                  Replace them before copying.
-                </p>
-              )}
-              {validation.fill.length > 0 && (
-                <p className="warning">
-                  Complete {validation.fill.length} fill-in field
-                  {validation.fill.length === 1 ? '' : 's'} before copying:{' '}
-                  {validation.fill.join(', ')}
-                </p>
-              )}
-              <label className="check">
-                <input
-                  type="checkbox"
-                  checked={reviewed}
-                  onChange={(e) => setReviewed(e.target.checked)}
-                />
-                I reviewed this letter and checked its claims
-              </label>
-              <div className="buttonRow">
-                <button
-                  className="primary"
-                  disabled={!canCopy}
-                  onClick={() => void copy(rendered)}
-                >
-                  <Copy size={16} />
-                  Copy letter
-                </button>
-                <button
-                  className="secondary"
-                  disabled={!canCopy}
-                  onClick={() => {
-                    const url = URL.createObjectURL(
-                      new Blob([rendered], { type: 'text/plain' }),
-                    );
-                    const a = document.createElement('a');
-                    a.href = url;
-                    a.download = 'reviewed-letter.txt';
-                    a.click();
-                    setTimeout(() => URL.revokeObjectURL(url), 1000);
-                  }}
-                >
-                  <Download size={16} />
-                  Download .txt
-                </button>
+              <div className={styles.letterBody}>
+                <aside className={styles.letterAside}>
+                  <LockKeyhole size={22} strokeWidth={1.5} />
+                  <h3>Your details return here.</h3>
+                  <p>
+                    Known placeholders are restored on this device. Your
+                    identity map is never sent with the cloud request.
+                  </p>
+                  <p>
+                    This is an editable starting point. Check every claim and
+                    complete any fill-in fields before using it.
+                  </p>
+                  <p className="mono">Draft / Not sent</p>
+                </aside>
+                <div>
+                  <label htmlFor="letter">Review and edit before using</label>
+                  <textarea
+                    id="letter"
+                    value={rendered}
+                    onChange={(e) => {
+                      setLetter(e.target.value);
+                      setReviewed(false);
+                    }}
+                  />
+                  {validation.unresolved.length > 0 && (
+                    <p className="error">
+                      Unknown placeholders: {validation.unresolved.join(', ')}.
+                      Replace them before copying.
+                    </p>
+                  )}
+                  {validation.fill.length > 0 && (
+                    <p className="warning">
+                      Complete {validation.fill.length} fill-in field
+                      {validation.fill.length === 1 ? '' : 's'} before copying:{' '}
+                      {validation.fill.join(', ')}
+                    </p>
+                  )}
+                  <label className="check">
+                    <input
+                      type="checkbox"
+                      checked={reviewed}
+                      onChange={(e) => setReviewed(e.target.checked)}
+                    />
+                    I reviewed this letter and checked its claims
+                  </label>
+                  <div className="buttonRow">
+                    <button
+                      className="primary"
+                      disabled={!canCopy}
+                      onClick={() => void copy(rendered)}
+                    >
+                      <Copy size={16} />
+                      Copy letter
+                    </button>
+                    <button
+                      className="secondary"
+                      disabled={!canCopy}
+                      onClick={() => {
+                        const url = URL.createObjectURL(
+                          new Blob([rendered], { type: 'text/plain' }),
+                        );
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = 'reviewed-letter.txt';
+                        a.click();
+                        setTimeout(() => URL.revokeObjectURL(url), 1000);
+                      }}
+                    >
+                      <Download size={16} />
+                      Download .txt
+                    </button>
+                  </div>
+                  <p className="small">
+                    Copied or downloaded content leaves this tab under your
+                    control.
+                  </p>
+                </div>
               </div>
-              <p className="small">
-                Copied or downloaded content leaves this tab under your control.
-              </p>
             </section>
           )}
         </>

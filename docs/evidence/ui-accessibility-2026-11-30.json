@@ -1,0 +1,164 @@
+[
+  {
+    "screen": "workspace",
+    "size": "desktop",
+    "theme": "light",
+    "overflow": false,
+    "violations": []
+  },
+  {
+    "screen": "workspace",
+    "size": "desktop",
+    "theme": "dark",
+    "overflow": false,
+    "violations": []
+  },
+  {
+    "screen": "workspace",
+    "size": "tablet",
+    "theme": "light",
+    "overflow": false,
+    "violations": []
+  },
+  {
+    "screen": "workspace",
+    "size": "tablet",
+    "theme": "dark",
+    "overflow": false,
+    "violations": []
+  },
+  {
+    "screen": "workspace",
+    "size": "mobile",
+    "theme": "light",
+    "overflow": false,
+    "violations": []
+  },
+  {
+    "screen": "workspace",
+    "size": "mobile",
+    "theme": "dark",
+    "overflow": false,
+    "violations": []
+  },
+  {
+    "screen": "flight",
+    "size": "desktop",
+    "theme": "light",
+    "overflow": false,
+    "violations": []
+  },
+  {
+    "screen": "flight",
+    "size": "desktop",
+    "theme": "dark",
+    "overflow": false,
+    "violations": []
+  },
+  {
+    "screen": "flight",
+    "size": "tablet",
+    "theme": "light",
+    "overflow": false,
+    "violations": []
+  },
+  {
+    "screen": "flight",
+    "size": "tablet",
+    "theme": "dark",
+    "overflow": false,
+    "violations": []
+  },
+  {
+    "screen": "flight",
+    "size": "mobile",
+    "theme": "light",
+    "overflow": false,
+    "violations": []
+  },
+  {
+    "screen": "flight",
+    "size": "mobile",
+    "theme": "dark",
+    "overflow": false,
+    "violations": []
+  },
+  {
+    "screen": "brief",
+    "size": "desktop",
+    "theme": "light",
+    "overflow": false,
+    "violations": []
+  },
+  {
+    "screen": "brief",
+    "size": "desktop",
+    "theme": "dark",
+    "overflow": false,
+    "violations": []
+  },
+  {
+    "screen": "brief",
+    "size": "tablet",
+    "theme": "light",
+    "overflow": false,
+    "violations": []
+  },
+  {
+    "screen": "brief",
+    "size": "tablet",
+    "theme": "dark",
+    "overflow": false,
+    "violations": []
+  },
+  {
+    "screen": "brief",
+    "size": "mobile",
+    "theme": "light",
+    "overflow": false,
+    "violations": []
+  },
+  {
+    "screen": "brief",
+    "size": "mobile",
+    "theme": "dark",
+    "overflow": false,
+    "violations": []
+  },
+  {
+    "screen": "proof",
+    "size": "desktop",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "screen": "proof",
+    "size": "desktop",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "screen": "proof",
+    "size": "tablet",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "screen": "proof",
+    "size": "tablet",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "screen": "proof",
+    "size": "mobile",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "screen": "proof",
+    "size": "mobile",
+    "theme": "dark",
+    "violations": []
+  }
+]

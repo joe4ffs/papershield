@@ -1,12 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import {
-  Shield,
-  ShieldCheck,
-  Sun,
-  Moon,
-  RotateCcw,
-  LockKeyhole,
-} from 'lucide-react';
+import { ShieldCheck, Sun, Moon, RotateCcw, LockKeyhole } from 'lucide-react';
 import { APP_NAME } from './config/app';
 import { useStore } from './state/store';
 import { AddDocument } from './ui/screens/AddDocument';
@@ -23,6 +16,8 @@ import { analyze } from './ai/orchestrator';
 import { clearAudit, ledger } from './privacy/audit';
 import { validateDocumentText } from './ingest/validateText';
 import { settings } from './firebase/remoteConfig';
+import { useTheme } from './ui/useTheme';
+import { BrandMark } from './ui/components/BrandMark';
 const Lab =
   import.meta.env.DEV && import.meta.env.MODE !== 'test'
     ? lazy(() => import('./ui/screens/Lab'))
@@ -32,15 +27,12 @@ export default function App() {
   const [proof, setProof] = useState(false);
   const [clear, setClear] = useState(false);
   const [help, setHelp] = useState(false);
-  const [dark, setDark] = useState(false);
+  const { dark, toggle: toggleTheme, useSystem, preference } = useTheme();
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState('');
   const [error, setError] = useState('');
   const main = useRef<HTMLElement>(null);
   const epoch = useRef(0);
-  useEffect(() => {
-    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-  }, [dark]);
   useEffect(() => {
     main.current?.focus();
   }, [state.step]);
@@ -148,21 +140,25 @@ export default function App() {
           }}
         >
           <span className="brandIcon">
-            <Shield size={22} />
+            <BrandMark />
           </span>
           {APP_NAME}
-          <span className="brandSub">PRIVATE DOCUMENT INTELLIGENCE</span>
+          <span className="brandSub">The private document atelier</span>
         </button>
         <div className="headerActions">
-          <button className="proofButton" onClick={() => setProof(true)}>
+          <button
+            className="proofButton"
+            aria-label={`Proof of Privacy ${cloudCalls} observed AI requests`}
+            onClick={() => setProof(true)}
+          >
             <ShieldCheck size={18} />
-            <span>Proof of Privacy</span>
+            <span>Proof of Privacy </span>
             <span className="count">{cloudCalls}</span>
           </button>
           <button
             className="iconButton"
             aria-label={dark ? 'Use light theme' : 'Use dark theme'}
-            onClick={() => setDark(!dark)}
+            onClick={toggleTheme}
           >
             {dark ? <Sun size={19} /> : <Moon size={19} />}
           </button>
@@ -187,7 +183,7 @@ export default function App() {
                 key={id}
                 aria-current={state.step === id ? 'step' : undefined}
               >
-                <span>{i + 1}</span>
+                <span>0{i + 1}</span>
                 {label}
               </li>
             ))}
@@ -314,6 +310,21 @@ export default function App() {
             redaction. App Check and Remote Config exchange service metadata;
             they do not receive your document.
           </p>
+          <hr />
+          <p className="small">
+            Appearance:{' '}
+            {preference === 'system'
+              ? 'follows your device'
+              : `${preference} theme`}
+            . Only this preference is saved; your document is not.
+          </p>
+          <button
+            className="secondary"
+            onClick={useSystem}
+            disabled={preference === 'system'}
+          >
+            Use system appearance
+          </button>
         </Modal>
       )}
     </>

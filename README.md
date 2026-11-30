@@ -6,7 +6,7 @@ PaperShield is a private document desk for people trying to understand a US medi
 
 [**Open PaperShield**](https://papershield-hybrid-2026.web.app) · [Source on GitHub](https://github.com/joe4ffs/papershield)
 
-**Development status:** genuine Firebase AI Logic cloud and on-device calls have succeeded, including a local call with browser networking disabled. App Check and Remote Config were verified in development; the entrant confirmed production App Check in normal Chrome. The small synthetic redaction evaluation improved from 27/34 to 32/34 labeled identifiers removed with local AI. See [runtime evidence](docs/evidence/local-inference-2026-11-29.json). Combined workflow, active model-revision alignment and final hosted cloud verification remain gates. The public app and repository are available; no public video or Devpost submission is claimed. See [STATUS.md](STATUS.md) and [submission checklist](docs/SUBMISSION_CHECKLIST.md).
+**Development status:** genuine Firebase AI Logic local-to-cloud workflows and a complete networking-disabled local analysis have succeeded on the synthetic corpus. The entrant confirmed hosted App Check and a Cloud result in normal Chrome. The November 30 interface uses the Confidential Editorial and Obsidian Vault themes, with preserved approval and privacy controls. Model observations and evaluation limitations are recorded in [testing evidence](docs/TESTING.md). Public video and Devpost submission remain on hold at the entrant's request. See [STATUS.md](STATUS.md) and [submission checklist](docs/SUBMISSION_CHECKLIST.md).
 
 ## Why hybrid
 
@@ -36,6 +36,10 @@ The placeholder map exists only in JavaScript memory. There is no document backe
 
 ## Product experience
 
+[Flight Check — light](docs/images/redesign/flight-check-light.png) · [Obsidian Vault](docs/images/redesign/flight-check-dark.png) · [Intelligence brief](docs/images/redesign/intelligence-brief-light.png) · [Privacy receipt](docs/images/redesign/privacy-receipt-dark.png)
+
+These are actual application captures from a synthetic-document session with genuine Firebase local and cloud inference. [Capture manifest and runtime evidence](docs/images/redesign/manifest.json) distinguish this run from fixture-based layout tests.
+
 [View a genuine cloud-generated action plan](docs/images/cloud-results.png) from the synthetic denial sample. [Sanitized runtime evidence](docs/evidence/cloud-workflow-2026-11-28.json) records its source, approval hash, request count and privacy checks.
 
 - **Flight Check:** original and outbound text side by side; repeated identifier replacement; manual phrase/selection redaction; explicit confirmation for any detected values left visible.
@@ -43,6 +47,8 @@ The placeholder map exists only in JavaScript memory. There is no document backe
 - **Action plan:** findings, stated deadlines, possible issues, suggested next steps, questions and a locally restored letter. Exact quote matches are marked separately from suggestions.
 - **Resilience:** pattern-only review when local AI is unavailable; local explanation when cloud fails and a model is ready; recoverable setup errors when neither lane is available.
 - **Accessible document desk:** keyboard controls, focus management, responsive layout, reduced motion and light/dark themes. Fonts are bundled locally.
+
+The **Confidential Intelligence** visual system pairs parchment/oxblood with obsidian/copper. Instrument Serif marks editorial moments, Manrope carries the interface, and IBM Plex Mono identifies placeholders and metadata. Theme follows the system until chosen; only the appearance preference is saved. Bundled font licenses are in `public/licenses/`.
 
 ## Run locally
 

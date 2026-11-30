@@ -16,8 +16,11 @@ it('restricts model construction and lane imports', () => {
     if (!/ai[\\/]lanes\.ts$/.test(path))
       expect(text).not.toMatch(/getGenerativeModel\(/);
     expect(text).not.toMatch(/console\.(log|info|warn|error|debug)\(/);
-    expect(text).not.toMatch(
-      /(?:localStorage|sessionStorage)\.(?:setItem|getItem)/,
-    );
+    // Appearance is the sole user-requested persistence exception. All document
+    // and inference modules remain prohibited from browser storage access.
+    if (!/ui[\\/]useTheme\.ts$/.test(path))
+      expect(text).not.toMatch(
+        /(?:localStorage|sessionStorage)\.(?:setItem|getItem)/,
+      );
   }
 });

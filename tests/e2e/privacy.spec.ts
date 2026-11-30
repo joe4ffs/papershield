@@ -47,6 +47,11 @@ test('full flow proves outbound boundary and local restoration', async ({
     page.getByRole('heading', { name: 'Your next move.' }),
   ).toBeVisible();
   expect(requests).toHaveLength(1);
+  expect(
+    await page.evaluate(() =>
+      Object.keys(localStorage).filter((key) => key !== 'papershield-theme'),
+    ),
+  ).toEqual([]);
   for (const value of truth)
     expect(requests[0]?.toLowerCase()).not.toContain(value.value.toLowerCase());
   const body = JSON.parse(requests[0]!) as {
@@ -75,6 +80,53 @@ test('full flow proves outbound boundary and local restoration', async ({
   await expect(page.getByRole('dialog').getByRole('status')).toContainText(
     'PASS for recorded checks',
   );
+});
+
+test('appearance follows the system until chosen, persists, and never persists the document', async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page
+    .getByRole('button', { name: 'Use light theme', exact: true })
+    .click();
+  await page
+    .getByLabel('Paste your document text')
+    .fill('SYNTHETIC private document to discard');
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await expect(page.getByLabel('Paste your document text')).toHaveValue('');
+  expect(await page.evaluate(() => ({ ...localStorage }))).toEqual({
+    'papershield-theme': 'light',
+  });
+  await page.getByRole('button', { name: 'How it works', exact: true }).click();
+  await page
+    .getByRole('button', { name: 'Use system appearance', exact: true })
+    .click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+});
+
+test('appearance works when local preference storage is unavailable', async ({
+  page,
+}) => {
+  await page.addInitScript(() =>
+    Object.defineProperty(window, 'localStorage', {
+      get() {
+        throw new DOMException('Disabled', 'SecurityError');
+      },
+    }),
+  );
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page
+    .getByRole('button', { name: 'Use light theme', exact: true })
+    .click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await expect(page.getByLabel('Paste your document text')).toBeVisible();
 });
 test('manual redaction invalidates approval and disabled detection needs confirmation', async ({
   page,

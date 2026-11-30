@@ -1,46 +1,31 @@
-# Progress — November 29, 2026 (Dhaka)
+# PaperShield progress — November 30, 2026 (Dhaka)
 
-## Implemented
-- TypeScript/React document desk: text/PDF input, three synthetic samples, responsive light/dark interface.
-- Pattern and genuine local-AI detection paths, manual Flight Check, approval/disclosure gates, branded immutable payloads, hash and exact-request fetch guard.
-- Firebase AI Logic lanes, evidence-linked results, local fallback, restored editable letter, Proof of Privacy. Test fixtures are excluded from production.
-- Optional image/scanned-PDF, follow-up, sender tagging and residual hints were cut under the plan's deadline ladder.
+## Current request
+Entrant requested the Confidential Intelligence / Private Document Atelier UI transformation after pausing submission. Implementation resumed for this redesign; **do not submit to Devpost or upload a public video until the entrant approves**. Eligibility/registration remains unconfirmed. Existing repository and Hosting publication were explicitly approved.
 
-## Verified
-- November 29: full verify passed with 110 unit tests, typecheck, lint, secret scan and production build, including session-clearing, remote-limit and malformed-request regressions.
-- All eight browser scenarios passed after Vite startup warm-up. Privacy, fallback, reset, accessibility and mobile checks use labeled fixtures, not real-model evidence. Subsequent empty-state copy received build/type/lint verification.
-- Real cloud workflow passed November 28: SDK IN_CLOUD, one AI request, zero labeled synthetic identifiers in URL/headers/body after manual redaction, 14 verified quote links, generated letter, Proof PASS and Remote Config fetched. See docs/evidence/cloud-workflow-2026-11-28.json and docs/images/cloud-results.png.
-- App Check exchange succeeded; invalid attestation was rejected. Hosted Enterprise attestation still needs deployment verification.
-- Pattern-only evaluation removed 27/34 labeled identifiers. This is not a Nano benchmark. Last dependency audit reported zero vulnerabilities.
+## Working product
+- Text/text-PDF intake, three synthetic samples, deterministic patterns plus real local detection, Flight Check with manual review/disclosure gates, immutable approved payloads, exact request guard, evidence-linked cloud results, editable locally restored letter, offline local analysis and Proof of Privacy.
+- All inference uses firebase/ai. No document database, account, analytics, raw-cloud fallback or production mocks. Optional image/scanned-PDF, follow-up, sender tagging and residual hints were cut per the build plan.
+- Firebase AI Logic Gemini Developer API, enforced App Check, Enterprise production provider and Remote Config configured. Root .env.local ignored. Billing disabled at last verification.
+- Public app: https://papershield-hybrid-2026.web.app; public source: https://github.com/joe4ffs/papershield. Entrant reported production App Check Verified and a Cloud result. Automated production profile is rejected; no attestation bypass used.
 
-## Configuration completed
-- Firebase project papershield-hybrid-2026 and registered Web app; root .env.local populated and ignored. Billing verified disabled.
-- Gemini Developer API and AI Logic configured through official APIs, telemetry NONE. App Check API enabled and AI Logic service firebaseml.googleapis.com ENFORCED.
-- Domain-restricted reCAPTCHA Enterprise provider registered for both Hosting domains. Development token handled privately by SDK/authenticated API.
-- Remote Config version 1 published with six parameters; client retrieval verified.
-- Isolated D: profile .local/chrome-nano downloaded approximately 4,072 MB of weights. Chrome reports text/image available. RTX 3050 6 GB, 16 GB system RAM. Personal browser profiles untouched.
+## Redesign and verification
+- Safe baseline commit 10f8fa2, tag ui-baseline-2026-11-30, created after full verification and secret scan.
+- New semantic palettes, original SVG identity, locally bundled Instrument Serif/Manrope/IBM Plex Mono and included font licenses. System-aware, persisted appearance only; documents remain in memory.
+- Document-centered intake; annotated original/outbound Flight Check with visible approval boundary; editorial analysis and correspondence editor; session receipt, actual source timeline and exact payload views.
+- Latest verify passed 110 unit tests, TypeScript, lint, secret scan and production build. All 10 browser tests passed, including theme/storage and existing privacy regressions.
+- 24 layout/accessibility combinations: four major screens, two themes, desktop/tablet/mobile. No serious/critical axe findings remained; page overflow checks passed. Actual rendered screenshots were reviewed. UI fixture screenshots remain labeled and separate from real-model presentation images.
+- Before redesign, Chrome's Gemma 4/v4 flag downloaded gemma4_component 2026.11.3.1140. All three real hybrid workflows passed; the bill was fully offline with zero AI requests. See docs/evidence/hybrid-v4-workflow-2026-11-30.json. Earlier v3 evidence is preserved separately. Do not infer model generation solely from ON_DEVICE.
+- New-backend evaluation captured 31/34 combined versus 27/34 patterns; incomplete-scan metadata omitted. Earlier v3 evaluation was 32/34. Neither is representative accuracy or precision.
+- Genuine post-redesign capture passed: local classification/detection ON_DEVICE, cloud analysis IN_CLOUD (3,896 ms), two manual redactions, no request before approval, one approved AI request, zero labeled identifiers in tested request URL/headers/body, and Proof PASS. 25 actual synthetic screenshots and a sanitized manifest are in docs/images/redesign. Main screenshots visually inspected; fixture review images remain separate.
 
-## Active work and blockers
-- Real Nano probes succeeded November 29 at 07:31 Dhaka: SDK ON_DEVICE, including browser networking disabled. Three-sample evaluation: patterns 27/34, patterns plus local AI 32/34. See docs/evidence/local-inference-2026-11-29.json. Active model revision still needs checking: downloaded manifest says v3Nano while rules specify Nano 4; do not conflate runtime source with generation.
-- Serialize heavy browser/model checks. Do not edit app files during model initialization: HMR interrupts it. Probes: .local/probe-nano.mjs and .local/real-flow.mjs.
-- Finish combined local-to-cloud workflow, full offline analysis, active model check and hosted production testing. Unit/build checks and all eight browser scenarios passed. Session-clearing fix rejects stale asynchronous file results after reset.
-- Public repository https://github.com/joe4ffs/papershield and Hosting https://papershield-hybrid-2026.web.app were approved and published November 29. Commit 7b6dad8, branch main; Hosting version 47392086273041d7. No video/submission yet. Repository-local no-reply author configured.
-- Production automated profile received App Check 403 App attestation failed; provider, domains and enforcement were verified correct. Entrant reported Verified in normal Chrome. Both CUA and native computer-use failed with missing kernel assets, so one final normal-browser cloud-result check was requested; no security bypass or token copying used.
-- Automatic approval review temporarily hit a usage limit and blocked the initial local commit. Over sixteen hours later tool access resumed; secret scan passed again. No bypass used.
-- Earlier browser automation host was unavailable; app QA uses task-owned Playwright profiles. No personal data removed.
-- Internal target November 30, 18:00 Dhaka; official deadline December 1, 04:00 Dhaka. Genuine local execution is proven; active model generation, hosted workflow and submission assets remain gates.
+## Remaining
+- Tested redesign is live on Firebase Hosting version 72957e7756a6aa93. Public HTML matched the tested dist exactly; both palettes, persisted dark preference and font/license assets passed hosted checks. See docs/evidence/ui-hosting-2026-11-30.json. Root HTML has a one-hour cache policy; existing tabs may need Ctrl+Shift+R. No Vercel deployment is configured in this project.
+- Final model-name attribution, full evaluation metadata and final submission documents still need review. Video has not been recorded/uploaded. .local/record-demo.cjs is prepared, FFmpeg installed and checksum verified under .local.
+- Devpost and public video remain held. Internal target November 30 18:00 Dhaka; hard deadline December 1 04:00 Dhaka. Keep Hosting live through December 16.
 
 ## Resume safely
-- Read docs/PAPERSHIELD_BUILD_PLAN.md and docs/DECISIONS.md. Commands: verify, test:e2e, eval:redaction.
-- Firebase wrapper .local/firebase-run.mjs; XDG_CONFIG_HOME=.local/config. Never print SDK config through generic wrapper, environments, credentials or auth logs. Use .local/configure-firebase.cjs for safe management operations.
-- Source/evidence contains synthetic data only. Never commit .local, .env.local, profiles or tokens. Run check:secrets before commit/push.
-
-## Paused at entrant request — November 30 (Dhaka)
-- Entrant explicitly requested no submission yet and wants to discuss a UI upgrade. Implementation, video recording, deployment updates and submission work are paused.
-- Hosted normal-Chrome cloud result was confirmed by entrant, in addition to App Check Verified.
-- New isolated-profile Gemma 4/v4 flag downloaded component gemma4_component 2026.11.3.1140 (2,375.07 MiB). Real Firebase ONLY_ON_DEVICE probes succeeded (7,839 ms and 5,867 ms; second with networking disabled). Full three-sample hybrid rerun succeeded; current evidence is .local/hybrid-workflow-evidence.json and broker snapshot .local/nano-broker-state.txt. Preserve these before another run. Public older evidence remains distinct.
-- New-backend hybrid run: denial cloud 4,041 ms, two manual redactions; medical bill fully offline local analysis 17,753 ms, one manual redaction, zero AI requests; rental cloud 3,779 ms, one manual redaction. All recorded self-checks passed and no labeled identifiers appeared in tested requests after review.
-- Latest small-corpus new-backend evaluation captured 31/34 combined versus 27/34 patterns (ORG 1/4, PERSON 10/10). Incomplete-scan metadata was not captured; do not overstate quality or conflate with older 32/34 result.
-- Two pending source fixes were applied just before pause: Vite denies/watcher-ignores .local; SystemCheck separates local and attestation errors and prevents duplicate connection checks. These edits are NOT YET tested, committed or deployed.
-- Demo recording helper .local/record-demo.cjs is prepared but not run. FFmpeg 9.1 archive checksum verified and extracted under .local; no video recorded/uploaded. Font license inclusion, final history audit, refreshed docs, final validation and model-generation attribution still need completion.
-- No Devpost submission has occurred. Registration/eligibility question remains unanswered; the entrant asked to pause instead.
+- Main Vite dev port 5173, fixture server 5174. Serialize heavy browser/model checks on this 16 GB machine. Dedicated D: Chrome profile only; personal data untouched.
+- Firebase helpers .local/configure-firebase.cjs and .local/firebase-run.mjs; XDG_CONFIG_HOME=.local/config. Never print environments, SDK config, auth stores, debug tokens or credential logs.
+- .local, .env*, profiles and dist stay uncommitted. Run check:secrets before every commit. Development server denies .local and .env access (403 verified).
+- Read docs/PAPERSHIELD_BUILD_PLAN.md, docs/DECISIONS.md and docs/TESTING.md for retained requirements and evidence caveats.

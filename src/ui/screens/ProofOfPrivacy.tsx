@@ -1,5 +1,12 @@
 import { useState } from 'react';
-import { ShieldCheck, Copy } from 'lucide-react';
+import {
+  ShieldCheck,
+  Copy,
+  LockKeyhole,
+  Cloud,
+  ScanLine,
+  FileCheck2,
+} from 'lucide-react';
 import { useStore } from '../../state/store';
 import { audit, ledger } from '../../privacy/audit';
 import { assertNoLeak, sha256 } from '../../privacy/leakCheck';
@@ -7,6 +14,7 @@ import { redact } from '../../privacy/redact';
 import { settings, remoteStatus } from '../../firebase/remoteConfig';
 import { Modal } from '../components/Modal';
 import { SourceBadge } from '../components/SourceBadge';
+import { DocumentText } from '../components/DocumentText';
 export function ProofOfPrivacy({ onClose }: { onClose: () => void }) {
   const { state } = useStore();
   const [tab, setTab] = useState('Overview');
@@ -43,9 +51,17 @@ export function ProofOfPrivacy({ onClose }: { onClose: () => void }) {
   }
   return (
     <Modal title="Proof of Privacy" onClose={onClose} wide>
-      <p>
-        Inspect this session’s evidence. Nothing here is a simulated metric.
-      </p>
+      <div className="receiptIntro">
+        <div>
+          <p className="eyebrow">Session receipt / In memory only</p>
+          <h3>A record of what crossed the boundary.</h3>
+          <p className="small">
+            Actual approvals, inference sources, and observed requests. Nothing
+            here is a privacy score.
+          </p>
+        </div>
+        <FileCheck2 size={42} strokeWidth={1} />
+      </div>
       <nav className="tabs" aria-label="Privacy views">
         {[
           'Overview',
@@ -75,6 +91,35 @@ export function ProofOfPrivacy({ onClose }: { onClose: () => void }) {
               <span>approved payloads</span>
             </div>
           </div>
+          <ol className="privacyRoute" aria-label="This session's privacy path">
+            <li>
+              <LockKeyhole size={18} />
+              <strong>01 · Kept on this device</strong>
+              <span>
+                {state.raw
+                  ? 'Original text and identifier map stay in this tab.'
+                  : 'No document added to this session.'}
+              </span>
+            </li>
+            <li>
+              <ScanLine size={18} />
+              <strong>02 · Reviewed by you</strong>
+              <span>
+                {state.approved.length
+                  ? `${state.approved.length} text version(s) explicitly approved.`
+                  : 'No approved text yet. Flight Check is the approval gate.'}
+              </span>
+            </li>
+            <li>
+              <Cloud size={18} />
+              <strong>03 · Observed departure</strong>
+              <span>
+                {calls.length
+                  ? `${calls.length} AI request(s) recorded. Inspect their source and approval below.`
+                  : 'No AI network request recorded in this session.'}
+              </span>
+            </li>
+          </ol>
           <div className="compare">
             <section>
               <h3>Original · this device</h3>
@@ -85,7 +130,14 @@ export function ProofOfPrivacy({ onClose }: { onClose: () => void }) {
             <section>
               <h3>Redacted · reviewable</h3>
               <pre tabIndex={0} className="wrap">
-                {doc.text || 'No outbound text yet.'}
+                {doc.text ? (
+                  <DocumentText
+                    text={doc.text}
+                    placeholders={doc.map.byPlaceholder}
+                  />
+                ) : (
+                  'No outbound text yet.'
+                )}
               </pre>
             </section>
           </div>
@@ -157,7 +209,10 @@ export function ProofOfPrivacy({ onClose }: { onClose: () => void }) {
                 </p>
                 <p className="mono break">SHA-256 {p.sha256}</p>
                 <pre tabIndex={0} className="wrap">
-                  {p.text}
+                  <DocumentText
+                    text={p.text}
+                    placeholders={doc.map.byPlaceholder}
+                  />
                 </pre>
                 <button
                   className="secondary"
@@ -218,7 +273,13 @@ export function ProofOfPrivacy({ onClose }: { onClose: () => void }) {
           </button>
           <p
             role="status"
-            className={check.startsWith('FAIL') ? 'error' : 'notice'}
+            className={
+              check.startsWith('FAIL')
+                ? 'error'
+                : check.startsWith('PASS')
+                  ? 'notice success'
+                  : 'notice'
+            }
           >
             {check || 'Not run in this session.'}
           </p>

@@ -1,10 +1,17 @@
 import { useMemo, useRef, useState } from 'react';
-import { LockKeyhole, Cloud, Scissors, ShieldCheck } from 'lucide-react';
+import {
+  LockKeyhole,
+  Cloud,
+  Scissors,
+  ShieldCheck,
+  ArrowRight,
+} from 'lucide-react';
 import { useStore } from '../../state/store';
 import { redact } from '../../privacy/redact';
 import { detection } from '../../privacy/patterns';
 import { mergeDetections, selectedSpans } from '../../privacy/merge';
 import { Modal } from '../components/Modal';
+import { DocumentText } from '../components/DocumentText';
 import styles from './Desk.module.css';
 export function FlightCheck({
   onApprove,
@@ -68,13 +75,15 @@ export function FlightCheck({
   return (
     <section>
       <div className="pageIntro">
-        <p className="eyebrow">THE LAST STOP BEFORE THE CLOUD</p>
-        <h1>
-          Flight Check<span className="titleDot">.</span>
-        </h1>
+        <div>
+          <p className="eyebrow">02 / Review the departure</p>
+          <h1>
+            Flight Check<span className="titleDot">.</span>
+          </h1>
+        </div>
         <p>
-          Your original is on the left. Read the text on the right carefully —
-          that is what you approve for analysis.
+          Your original stays here. Only the text in the outbound preview can
+          leave, and only after your approval. Read it carefully.
         </p>
       </div>
       {state.patternOnly && (
@@ -89,6 +98,20 @@ export function FlightCheck({
           Local AI could not scan every passage. Review all text carefully.
         </p>
       )}
+      <div className={styles.boundary} aria-label="Privacy boundary">
+        <span>
+          <LockKeyhole size={14} /> On this device
+        </span>
+        <strong>
+          {reviewed
+            ? 'Reviewed · ready for your decision'
+            : 'Awaiting your review'}{' '}
+          <ArrowRight size={14} />
+        </strong>
+        <span>
+          <Cloud size={14} /> Cloud only after approval
+        </span>
+      </div>
       <div className={styles.reviewPanes}>
         <section className={styles.paperPane}>
           <div className={styles.paneHead}>
@@ -107,25 +130,28 @@ export function FlightCheck({
             {fragments}
             {state.raw.slice(cursor)}
           </pre>
-          <button
-            className="secondary"
-            onClick={() => {
-              const selected = window.getSelection();
-              if (
-                selected &&
-                rawRef.current?.contains(selected.anchorNode) &&
-                rawRef.current.contains(selected.focusNode)
-              )
-                add(selected.toString());
-              else
-                setMessage(
-                  'Select text inside your original first, or use the field below.',
-                );
-            }}
-          >
-            <Scissors size={16} />
-            Redact selection
-          </button>
+          <div className={styles.paneFoot}>
+            <button
+              className="secondary"
+              disabled={busy}
+              onClick={() => {
+                const selected = window.getSelection();
+                if (
+                  selected &&
+                  rawRef.current?.contains(selected.anchorNode) &&
+                  rawRef.current.contains(selected.focusNode)
+                )
+                  add(selected.toString());
+                else
+                  setMessage(
+                    'Select text inside your original first, or use the field below.',
+                  );
+              }}
+            >
+              <Scissors size={16} />
+              Redact selection
+            </button>
+          </div>
         </section>
         <section className={`${styles.paperPane} ${styles.outbound}`}>
           <div className={styles.paneHead}>
@@ -144,12 +170,17 @@ export function FlightCheck({
             data-testid="outbound"
             className={styles.document}
           >
-            {doc.text}
+            <DocumentText
+              text={doc.text}
+              placeholders={doc.map.byPlaceholder}
+            />
           </pre>
-          <p className="small">
-            Static analysis instructions accompany this text. Your identity map
-            does not.
-          </p>
+          <div className={styles.paneFoot}>
+            <p>
+              Static analysis instructions accompany this text. Your identity
+              map does not.
+            </p>
+          </div>
         </section>
       </div>
       <section className={styles.detectionSection}>
@@ -209,7 +240,11 @@ export function FlightCheck({
               onChange={(e) => setManual(e.target.value)}
               placeholder="A name, clinic, employer, or other detail"
             />
-            <button className="secondary" onClick={() => add(manual)}>
+            <button
+              className="secondary"
+              disabled={busy || !manual.trim()}
+              onClick={() => add(manual)}
+            >
               Add redaction
             </button>
           </div>

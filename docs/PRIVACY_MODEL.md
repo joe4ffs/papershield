@@ -39,3 +39,6 @@ US healthcare billing/denials and rental notices. No diagnosis, treatment recomm
 ## Security verification status
 
 Deterministic privacy/unit tests and fixture-backed browser workflows have passed. Real cloud SDK behavior, development App Check enforcement, Remote Config retrieval, local and networking-disabled probes, and the sample approval-to-results workflow are recorded in TESTING.md. Hosted production attestation and combined local-to-cloud workflow verification remain pending. Do not convert fixture results into real-model privacy or quality claims.
+
+## Appearance preference
+The requested light/dark preference is stored under papershield-theme in localStorage. Its only saved values are light or dark; choosing system appearance removes it. This preference is independent of document state. Original text, maps, responses and approvals remain in memory. Browser tests cover reload, system changes and denied storage.

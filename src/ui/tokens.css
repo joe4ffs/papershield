@@ -1,39 +1,93 @@
 :root {
-  font-family: 'Inter Variable', sans-serif;
-  color: var(--ink);
-  background: var(--bg);
+  --font-ui: 'Manrope Variable', sans-serif;
+  --font-editorial: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --bg: #f3efe6;
+  --surface: #fffdfa;
+  --surface-raised: #fffefa;
+  --surface-muted: #ebe6dc;
+  --ink: #202522;
+  --muted: #64685e;
+  --line: #d8cbb8;
+  --line-strong: #aaa18f;
+  --primary: #792f43;
+  --primary-ink: #fffdfa;
+  --accent-soft: #f0e3e4;
+  --sage: #a5aea0;
+  --cloud: #67503c;
+  --local: #385944;
+  --warn: #84500c;
+  --warn-bg: #faf0d8;
+  --danger: #a12d28;
+  --danger-bg: #fbe9e4;
+  --ok: #2d6347;
+  --ok-bg: #e8eee4;
+  --highlight: #f3deb4;
+  --shadow: 0 4px 20px #352b1710;
+  --radius: 5px;
+  font-family: var(--font-ui);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
-  --bg: #f7f5f0;
-  --surface: #fff;
-  --ink: #1b2826;
-  --muted: #596761;
-  --line: #dedfd7;
-  --primary: #0f6b5c;
-  --primary-ink: #fff;
-  --cloud: #3b3bb3;
-  --warn: #85400a;
-  --warn-bg: #fff2d8;
-  --danger: #a62920;
-  --danger-bg: #fff0ed;
-  --ok-bg: #e8f2ed;
-  --highlight: #ffdfaf;
-  --shadow: 0 14px 40px #1a3c2b0a;
+  color: var(--ink);
+  background: var(--bg);
+  color-scheme: light;
 }
 :root[data-theme='dark'] {
-  --bg: #101815;
-  --surface: #18241e;
-  --ink: #ecf1ec;
-  --muted: #b3c1b7;
-  --line: #35483c;
-  --primary: #6ed7b9;
-  --primary-ink: #0a2b21;
-  --cloud: #c3bcff;
-  --warn: #ffcf80;
-  --warn-bg: #362b16;
-  --danger: #ffb7a9;
-  --danger-bg: #3a201a;
-  --ok-bg: #1e382d;
-  --highlight: #604522;
+  --bg: #171917;
+  --surface: #222622;
+  --surface-raised: #292e2a;
+  --surface-muted: #2d322d;
+  --ink: #eeeae0;
+  --muted: #b7bead;
+  --line: #454d43;
+  --line-strong: #70796a;
+  --primary: #c68c60;
+  --primary-ink: #171917;
+  --accent-soft: #392f27;
+  --sage: #c8cdb8;
+  --cloud: #d9b292;
+  --local: #b4c5a7;
+  --warn: #e5bf7b;
+  --warn-bg: #362e20;
+  --danger: #f2aba2;
+  --danger-bg: #3c2725;
+  --ok: #acd0b2;
+  --ok-bg: #283b2e;
+  --highlight: #54442b;
+  --shadow: 0 4px 20px #0002;
   color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+a {
+  color: var(--primary);
+  text-underline-offset: 4px;
+}
+::selection {
+  background: var(--accent-soft);
+  color: var(--ink);
 }

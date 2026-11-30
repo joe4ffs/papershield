@@ -1,0 +1,29 @@
+{
+  "at": "2026-11-30T02:23:38.975Z",
+  "origin": "https://papershield-hybrid-2026.web.app",
+  "hostingVersion": "72957e7756a6aa93",
+  "htmlMatchesTestedBuild": true,
+  "indexSha256": "7f5276ac26d5d1f416704514b6b5f1db462956a5e004cb1527ba7b58002e4591",
+  "httpStatus": 200,
+  "cacheControl": "max-age=3600",
+  "assetChecks": [
+    {
+      "path": "/appearance.js",
+      "status": 200
+    },
+    {
+      "path": "/favicon.svg",
+      "status": 200
+    },
+    {
+      "path": "/licenses/Manrope-OFL.txt",
+      "status": 200
+    }
+  ],
+  "lightPalette": {
+    "background": "#f3efe6",
+    "accent": "#792f43"
+  },
+  "darkPreferenceSurvivedReload": true,
+  "appCheckOrInferenceRetested": false
+}

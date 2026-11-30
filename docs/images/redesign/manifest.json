@@ -1,0 +1,90 @@
+{
+  "at": "2026-11-29T18:45:09.836Z",
+  "fixtureProvider": false,
+  "sample": "insurance-denial",
+  "captureOrigin": "Local development app with real Firebase provider and privately registered development App Check",
+  "manualRedactions": 2,
+  "requestsBeforeApproval": 0,
+  "aiRequests": 1,
+  "syntheticIdentifiersInRequests": 0,
+  "assets": [
+    "workspace-light.png",
+    "workspace-dark.png",
+    "workspace-full-light.png",
+    "flight-check-light.png",
+    "flight-check-dark.png",
+    "flight-check-full-light.png",
+    "flight-check-mobile-light.png",
+    "flight-check-mobile-dark.png",
+    "cloud-disclosure.png",
+    "intelligence-brief-light.png",
+    "intelligence-brief-dark.png",
+    "action-plan-light.png",
+    "action-plan-dark.png",
+    "letter-editor-light.png",
+    "letter-editor-dark.png",
+    "intelligence-brief-mobile-light.png",
+    "intelligence-brief-mobile-dark.png",
+    "privacy-receipt-light.png",
+    "inference-ledger-light.png",
+    "approved-payload-light.png",
+    "privacy-check-light.png",
+    "privacy-receipt-dark.png",
+    "inference-ledger-dark.png",
+    "approved-payload-dark.png",
+    "privacy-check-dark.png"
+  ],
+  "audit": [
+    {
+      "stage": "model_setup",
+      "requestedMode": "ONLY_ON_DEVICE",
+      "actualSource": "ON_DEVICE",
+      "durationMs": 23148.59999999404,
+      "inputChars": 22,
+      "ok": true,
+      "id": "807efa2e-4a51-48cc-b28e-32d9c5b2e8ea",
+      "ts": 1795977860872
+    },
+    {
+      "stage": "classify",
+      "requestedMode": "ONLY_ON_DEVICE",
+      "actualSource": "ON_DEVICE",
+      "durationMs": 10723.300000011921,
+      "inputChars": 1772,
+      "ok": true,
+      "id": "4fd61070-63da-4cf6-85db-7622664ed2ef",
+      "ts": 1795977873721
+    },
+    {
+      "stage": "detect",
+      "requestedMode": "ONLY_ON_DEVICE",
+      "actualSource": "ON_DEVICE",
+      "durationMs": 12915.09999999404,
+      "inputChars": 2045,
+      "ok": true,
+      "id": "9fe5a049-ad3a-4934-a0d7-60c0d95ff3e4",
+      "ts": 1795977886642
+    },
+    {
+      "stage": "detect",
+      "requestedMode": "ONLY_ON_DEVICE",
+      "actualSource": "ON_DEVICE",
+      "durationMs": 8317.700000017881,
+      "inputChars": 1211,
+      "ok": true,
+      "id": "8adfd0be-2dc5-44c1-8a32-1ebc13b16f80",
+      "ts": 1795977894964
+    },
+    {
+      "stage": "cloud_analysis",
+      "requestedMode": "prefer_in_cloud",
+      "actualSource": "IN_CLOUD",
+      "durationMs": 3895.5,
+      "inputChars": 2053,
+      "ok": true,
+      "payloadSha256": "7ce54f5a76ecb201a5f825cfaa63c224b706483afcb71505261c434ff3385d9d",
+      "id": "470d1813-d987-4710-b31f-b844e9bb1c66",
+      "ts": 1795977903962
+    }
+  ]
+}

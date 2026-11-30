@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, useId, type ReactNode } from 'react';
 import { X } from 'lucide-react';
 export function Modal({
   title,
@@ -12,6 +12,7 @@ export function Modal({
   wide?: boolean;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
   useEffect(() => {
     const prior = document.activeElement;
     ref.current?.showModal();
@@ -22,6 +23,7 @@ export function Modal({
   return (
     <dialog
       ref={ref}
+      aria-labelledby={titleId}
       className={wide ? 'wide' : ''}
       onCancel={(e) => {
         e.preventDefault();
@@ -29,7 +31,7 @@ export function Modal({
       }}
     >
       <div className="dialogHead">
-        <h2>{title}</h2>
+        <h2 id={titleId}>{title}</h2>
         <button
           className="iconButton"
           aria-label="Close dialog"
