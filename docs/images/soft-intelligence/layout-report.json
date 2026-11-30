@@ -1,0 +1,810 @@
+[
+ {
+  "w": 1920,
+  "t": "light",
+  "id": "overview",
+  "overflow": false,
+  "scrollWidth": 1920,
+  "clipped": []
+ },
+ {
+  "w": 1920,
+  "t": "light",
+  "id": "new",
+  "overflow": false,
+  "scrollWidth": 1920,
+  "clipped": []
+ },
+ {
+  "w": 1920,
+  "t": "light",
+  "id": "sessions",
+  "overflow": false,
+  "scrollWidth": 1920,
+  "clipped": []
+ },
+ {
+  "w": 1920,
+  "t": "light",
+  "id": "flight",
+  "overflow": false,
+  "scrollWidth": 1920,
+  "clipped": []
+ },
+ {
+  "w": 1920,
+  "t": "light",
+  "id": "intelligence",
+  "overflow": false,
+  "scrollWidth": 1920,
+  "clipped": []
+ },
+ {
+  "w": 1920,
+  "t": "light",
+  "id": "actions",
+  "overflow": false,
+  "scrollWidth": 1920,
+  "clipped": []
+ },
+ {
+  "w": 1920,
+  "t": "light",
+  "id": "letter",
+  "overflow": false,
+  "scrollWidth": 1920,
+  "clipped": []
+ },
+ {
+  "w": 1920,
+  "t": "light",
+  "id": "ledger",
+  "overflow": false,
+  "scrollWidth": 1920,
+  "clipped": []
+ },
+ {
+  "w": 1920,
+  "t": "light",
+  "id": "lab",
+  "overflow": false,
+  "scrollWidth": 1920,
+  "clipped": []
+ },
+ {
+  "w": 1920,
+  "t": "light",
+  "id": "settings",
+  "overflow": false,
+  "scrollWidth": 1920,
+  "clipped": []
+ },
+ {
+  "w": 1920,
+  "t": "dark",
+  "id": "overview",
+  "overflow": false,
+  "scrollWidth": 1920,
+  "clipped": []
+ },
+ {
+  "w": 1920,
+  "t": "dark",
+  "id": "new",
+  "overflow": false,
+  "scrollWidth": 1920,
+  "clipped": []
+ },
+ {
+  "w": 1920,
+  "t": "dark",
+  "id": "sessions",
+  "overflow": false,
+  "scrollWidth": 1920,
+  "clipped": []
+ },
+ {
+  "w": 1920,
+  "t": "dark",
+  "id": "flight",
+  "overflow": false,
+  "scrollWidth": 1920,
+  "clipped": []
+ },
+ {
+  "w": 1920,
+  "t": "dark",
+  "id": "intelligence",
+  "overflow": false,
+  "scrollWidth": 1920,
+  "clipped": []
+ },
+ {
+  "w": 1920,
+  "t": "dark",
+  "id": "actions",
+  "overflow": false,
+  "scrollWidth": 1920,
+  "clipped": []
+ },
+ {
+  "w": 1920,
+  "t": "dark",
+  "id": "letter",
+  "overflow": false,
+  "scrollWidth": 1920,
+  "clipped": []
+ },
+ {
+  "w": 1920,
+  "t": "dark",
+  "id": "ledger",
+  "overflow": false,
+  "scrollWidth": 1920,
+  "clipped": []
+ },
+ {
+  "w": 1920,
+  "t": "dark",
+  "id": "lab",
+  "overflow": false,
+  "scrollWidth": 1920,
+  "clipped": []
+ },
+ {
+  "w": 1920,
+  "t": "dark",
+  "id": "settings",
+  "overflow": false,
+  "scrollWidth": 1920,
+  "clipped": []
+ },
+ {
+  "w": 1440,
+  "t": "light",
+  "id": "overview",
+  "overflow": false,
+  "scrollWidth": 1440,
+  "clipped": []
+ },
+ {
+  "w": 1440,
+  "t": "light",
+  "id": "new",
+  "overflow": false,
+  "scrollWidth": 1440,
+  "clipped": []
+ },
+ {
+  "w": 1440,
+  "t": "light",
+  "id": "sessions",
+  "overflow": false,
+  "scrollWidth": 1440,
+  "clipped": []
+ },
+ {
+  "w": 1440,
+  "t": "light",
+  "id": "flight",
+  "overflow": false,
+  "scrollWidth": 1440,
+  "clipped": []
+ },
+ {
+  "w": 1440,
+  "t": "light",
+  "id": "intelligence",
+  "overflow": false,
+  "scrollWidth": 1440,
+  "clipped": []
+ },
+ {
+  "w": 1440,
+  "t": "light",
+  "id": "actions",
+  "overflow": false,
+  "scrollWidth": 1440,
+  "clipped": []
+ },
+ {
+  "w": 1440,
+  "t": "light",
+  "id": "letter",
+  "overflow": false,
+  "scrollWidth": 1440,
+  "clipped": []
+ },
+ {
+  "w": 1440,
+  "t": "light",
+  "id": "ledger",
+  "overflow": false,
+  "scrollWidth": 1440,
+  "clipped": []
+ },
+ {
+  "w": 1440,
+  "t": "light",
+  "id": "lab",
+  "overflow": false,
+  "scrollWidth": 1440,
+  "clipped": []
+ },
+ {
+  "w": 1440,
+  "t": "light",
+  "id": "settings",
+  "overflow": false,
+  "scrollWidth": 1440,
+  "clipped": []
+ },
+ {
+  "w": 1440,
+  "t": "dark",
+  "id": "overview",
+  "overflow": false,
+  "scrollWidth": 1440,
+  "clipped": []
+ },
+ {
+  "w": 1440,
+  "t": "dark",
+  "id": "new",
+  "overflow": false,
+  "scrollWidth": 1440,
+  "clipped": []
+ },
+ {
+  "w": 1440,
+  "t": "dark",
+  "id": "sessions",
+  "overflow": false,
+  "scrollWidth": 1440,
+  "clipped": []
+ },
+ {
+  "w": 1440,
+  "t": "dark",
+  "id": "flight",
+  "overflow": false,
+  "scrollWidth": 1440,
+  "clipped": []
+ },
+ {
+  "w": 1440,
+  "t": "dark",
+  "id": "intelligence",
+  "overflow": false,
+  "scrollWidth": 1440,
+  "clipped": []
+ },
+ {
+  "w": 1440,
+  "t": "dark",
+  "id": "actions",
+  "overflow": false,
+  "scrollWidth": 1440,
+  "clipped": []
+ },
+ {
+  "w": 1440,
+  "t": "dark",
+  "id": "letter",
+  "overflow": false,
+  "scrollWidth": 1440,
+  "clipped": []
+ },
+ {
+  "w": 1440,
+  "t": "dark",
+  "id": "ledger",
+  "overflow": false,
+  "scrollWidth": 1440,
+  "clipped": []
+ },
+ {
+  "w": 1440,
+  "t": "dark",
+  "id": "lab",
+  "overflow": false,
+  "scrollWidth": 1440,
+  "clipped": []
+ },
+ {
+  "w": 1440,
+  "t": "dark",
+  "id": "settings",
+  "overflow": false,
+  "scrollWidth": 1440,
+  "clipped": []
+ },
+ {
+  "w": 1280,
+  "t": "light",
+  "id": "overview",
+  "overflow": false,
+  "scrollWidth": 1280,
+  "clipped": []
+ },
+ {
+  "w": 1280,
+  "t": "light",
+  "id": "new",
+  "overflow": false,
+  "scrollWidth": 1280,
+  "clipped": []
+ },
+ {
+  "w": 1280,
+  "t": "light",
+  "id": "sessions",
+  "overflow": false,
+  "scrollWidth": 1280,
+  "clipped": []
+ },
+ {
+  "w": 1280,
+  "t": "light",
+  "id": "flight",
+  "overflow": false,
+  "scrollWidth": 1280,
+  "clipped": []
+ },
+ {
+  "w": 1280,
+  "t": "light",
+  "id": "intelligence",
+  "overflow": false,
+  "scrollWidth": 1280,
+  "clipped": []
+ },
+ {
+  "w": 1280,
+  "t": "light",
+  "id": "actions",
+  "overflow": false,
+  "scrollWidth": 1280,
+  "clipped": []
+ },
+ {
+  "w": 1280,
+  "t": "light",
+  "id": "letter",
+  "overflow": false,
+  "scrollWidth": 1280,
+  "clipped": []
+ },
+ {
+  "w": 1280,
+  "t": "light",
+  "id": "ledger",
+  "overflow": false,
+  "scrollWidth": 1280,
+  "clipped": []
+ },
+ {
+  "w": 1280,
+  "t": "light",
+  "id": "lab",
+  "overflow": false,
+  "scrollWidth": 1280,
+  "clipped": []
+ },
+ {
+  "w": 1280,
+  "t": "light",
+  "id": "settings",
+  "overflow": false,
+  "scrollWidth": 1280,
+  "clipped": []
+ },
+ {
+  "w": 1280,
+  "t": "dark",
+  "id": "overview",
+  "overflow": false,
+  "scrollWidth": 1280,
+  "clipped": []
+ },
+ {
+  "w": 1280,
+  "t": "dark",
+  "id": "new",
+  "overflow": false,
+  "scrollWidth": 1280,
+  "clipped": []
+ },
+ {
+  "w": 1280,
+  "t": "dark",
+  "id": "sessions",
+  "overflow": false,
+  "scrollWidth": 1280,
+  "clipped": []
+ },
+ {
+  "w": 1280,
+  "t": "dark",
+  "id": "flight",
+  "overflow": false,
+  "scrollWidth": 1280,
+  "clipped": []
+ },
+ {
+  "w": 1280,
+  "t": "dark",
+  "id": "intelligence",
+  "overflow": false,
+  "scrollWidth": 1280,
+  "clipped": []
+ },
+ {
+  "w": 1280,
+  "t": "dark",
+  "id": "actions",
+  "overflow": false,
+  "scrollWidth": 1280,
+  "clipped": []
+ },
+ {
+  "w": 1280,
+  "t": "dark",
+  "id": "letter",
+  "overflow": false,
+  "scrollWidth": 1280,
+  "clipped": []
+ },
+ {
+  "w": 1280,
+  "t": "dark",
+  "id": "ledger",
+  "overflow": false,
+  "scrollWidth": 1280,
+  "clipped": []
+ },
+ {
+  "w": 1280,
+  "t": "dark",
+  "id": "lab",
+  "overflow": false,
+  "scrollWidth": 1280,
+  "clipped": []
+ },
+ {
+  "w": 1280,
+  "t": "dark",
+  "id": "settings",
+  "overflow": false,
+  "scrollWidth": 1280,
+  "clipped": []
+ },
+ {
+  "w": 768,
+  "t": "light",
+  "id": "overview",
+  "overflow": false,
+  "scrollWidth": 768,
+  "clipped": []
+ },
+ {
+  "w": 768,
+  "t": "light",
+  "id": "new",
+  "overflow": false,
+  "scrollWidth": 768,
+  "clipped": []
+ },
+ {
+  "w": 768,
+  "t": "light",
+  "id": "sessions",
+  "overflow": false,
+  "scrollWidth": 768,
+  "clipped": []
+ },
+ {
+  "w": 768,
+  "t": "light",
+  "id": "flight",
+  "overflow": false,
+  "scrollWidth": 768,
+  "clipped": []
+ },
+ {
+  "w": 768,
+  "t": "light",
+  "id": "intelligence",
+  "overflow": false,
+  "scrollWidth": 768,
+  "clipped": []
+ },
+ {
+  "w": 768,
+  "t": "light",
+  "id": "actions",
+  "overflow": false,
+  "scrollWidth": 768,
+  "clipped": []
+ },
+ {
+  "w": 768,
+  "t": "light",
+  "id": "letter",
+  "overflow": false,
+  "scrollWidth": 768,
+  "clipped": []
+ },
+ {
+  "w": 768,
+  "t": "light",
+  "id": "ledger",
+  "overflow": false,
+  "scrollWidth": 768,
+  "clipped": []
+ },
+ {
+  "w": 768,
+  "t": "light",
+  "id": "lab",
+  "overflow": false,
+  "scrollWidth": 768,
+  "clipped": []
+ },
+ {
+  "w": 768,
+  "t": "light",
+  "id": "settings",
+  "overflow": false,
+  "scrollWidth": 768,
+  "clipped": []
+ },
+ {
+  "w": 768,
+  "t": "dark",
+  "id": "overview",
+  "overflow": false,
+  "scrollWidth": 768,
+  "clipped": []
+ },
+ {
+  "w": 768,
+  "t": "dark",
+  "id": "new",
+  "overflow": false,
+  "scrollWidth": 768,
+  "clipped": []
+ },
+ {
+  "w": 768,
+  "t": "dark",
+  "id": "sessions",
+  "overflow": false,
+  "scrollWidth": 768,
+  "clipped": []
+ },
+ {
+  "w": 768,
+  "t": "dark",
+  "id": "flight",
+  "overflow": false,
+  "scrollWidth": 768,
+  "clipped": []
+ },
+ {
+  "w": 768,
+  "t": "dark",
+  "id": "intelligence",
+  "overflow": false,
+  "scrollWidth": 768,
+  "clipped": []
+ },
+ {
+  "w": 768,
+  "t": "dark",
+  "id": "actions",
+  "overflow": false,
+  "scrollWidth": 768,
+  "clipped": []
+ },
+ {
+  "w": 768,
+  "t": "dark",
+  "id": "letter",
+  "overflow": false,
+  "scrollWidth": 768,
+  "clipped": []
+ },
+ {
+  "w": 768,
+  "t": "dark",
+  "id": "ledger",
+  "overflow": false,
+  "scrollWidth": 768,
+  "clipped": []
+ },
+ {
+  "w": 768,
+  "t": "dark",
+  "id": "lab",
+  "overflow": false,
+  "scrollWidth": 768,
+  "clipped": []
+ },
+ {
+  "w": 768,
+  "t": "dark",
+  "id": "settings",
+  "overflow": false,
+  "scrollWidth": 768,
+  "clipped": []
+ },
+ {
+  "w": 390,
+  "t": "light",
+  "id": "overview",
+  "overflow": false,
+  "scrollWidth": 390,
+  "clipped": [
+   "SPAN.srOnly"
+  ]
+ },
+ {
+  "w": 390,
+  "t": "light",
+  "id": "new",
+  "overflow": false,
+  "scrollWidth": 390,
+  "clipped": []
+ },
+ {
+  "w": 390,
+  "t": "light",
+  "id": "sessions",
+  "overflow": false,
+  "scrollWidth": 390,
+  "clipped": [
+   "SPAN.srOnly"
+  ]
+ },
+ {
+  "w": 390,
+  "t": "light",
+  "id": "flight",
+  "overflow": false,
+  "scrollWidth": 390,
+  "clipped": []
+ },
+ {
+  "w": 390,
+  "t": "light",
+  "id": "intelligence",
+  "overflow": false,
+  "scrollWidth": 390,
+  "clipped": []
+ },
+ {
+  "w": 390,
+  "t": "light",
+  "id": "actions",
+  "overflow": false,
+  "scrollWidth": 390,
+  "clipped": []
+ },
+ {
+  "w": 390,
+  "t": "light",
+  "id": "letter",
+  "overflow": false,
+  "scrollWidth": 390,
+  "clipped": []
+ },
+ {
+  "w": 390,
+  "t": "light",
+  "id": "ledger",
+  "overflow": false,
+  "scrollWidth": 390,
+  "clipped": []
+ },
+ {
+  "w": 390,
+  "t": "light",
+  "id": "lab",
+  "overflow": false,
+  "scrollWidth": 390,
+  "clipped": []
+ },
+ {
+  "w": 390,
+  "t": "light",
+  "id": "settings",
+  "overflow": false,
+  "scrollWidth": 390,
+  "clipped": []
+ },
+ {
+  "w": 390,
+  "t": "dark",
+  "id": "overview",
+  "overflow": false,
+  "scrollWidth": 390,
+  "clipped": [
+   "SPAN.srOnly"
+  ]
+ },
+ {
+  "w": 390,
+  "t": "dark",
+  "id": "new",
+  "overflow": false,
+  "scrollWidth": 390,
+  "clipped": []
+ },
+ {
+  "w": 390,
+  "t": "dark",
+  "id": "sessions",
+  "overflow": false,
+  "scrollWidth": 390,
+  "clipped": [
+   "SPAN.srOnly"
+  ]
+ },
+ {
+  "w": 390,
+  "t": "dark",
+  "id": "flight",
+  "overflow": false,
+  "scrollWidth": 390,
+  "clipped": []
+ },
+ {
+  "w": 390,
+  "t": "dark",
+  "id": "intelligence",
+  "overflow": false,
+  "scrollWidth": 390,
+  "clipped": []
+ },
+ {
+  "w": 390,
+  "t": "dark",
+  "id": "actions",
+  "overflow": false,
+  "scrollWidth": 390,
+  "clipped": []
+ },
+ {
+  "w": 390,
+  "t": "dark",
+  "id": "letter",
+  "overflow": false,
+  "scrollWidth": 390,
+  "clipped": []
+ },
+ {
+  "w": 390,
+  "t": "dark",
+  "id": "ledger",
+  "overflow": false,
+  "scrollWidth": 390,
+  "clipped": []
+ },
+ {
+  "w": 390,
+  "t": "dark",
+  "id": "lab",
+  "overflow": false,
+  "scrollWidth": 390,
+  "clipped": []
+ },
+ {
+  "w": 390,
+  "t": "dark",
+  "id": "settings",
+  "overflow": false,
+  "scrollWidth": 390,
+  "clipped": []
+ }
+]

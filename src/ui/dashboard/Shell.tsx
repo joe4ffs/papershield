@@ -1,4 +1,10 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
 import {
   LayoutDashboard,
   FilePlus2,
@@ -18,10 +24,16 @@ import {
   LockKeyhole,
   Menu,
   X,
+  ChevronRight,
 } from 'lucide-react';
 import { BrandMark } from '../components/BrandMark';
 import { pages, type Page } from './navigation';
-const groups: { title: string; items: Page[] }[] = [
+import { useStore } from '../../state/store';
+import { audit } from '../../privacy/audit';
+import { useAudit } from '../useAudit';
+import { localReady } from '../../ai/localRaw';
+import { configured } from '../../firebase/init';
+export const groups: { title: string; items: Page[] }[] = [
   { title: 'Workspace', items: ['overview', 'new', 'sessions'] },
   {
     title: 'Intelligence',
@@ -58,10 +70,30 @@ export function Shell({
   clear: () => void;
   children: ReactNode;
 }) {
+  const { state } = useStore();
+  useAudit();
   const [collapsed, setCollapsed] = useState(false);
   const [mobile, setMobile] = useState(false);
   const sidebarRef = useRef<HTMLElement>(null);
+  const navRef = useRef<HTMLElement>(null);
   const menuRef = useRef<HTMLButtonElement>(null);
+  const [indicator, setIndicator] = useState<{ top: number; height: number }>();
+  useLayoutEffect(() => {
+    const measure = () => {
+      const active = navRef.current?.querySelector<HTMLElement>(
+        '[aria-current="page"]',
+      );
+      setIndicator(
+        active
+          ? { top: active.offsetTop, height: active.offsetHeight }
+          : undefined,
+      );
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    if (navRef.current) observer.observe(navRef.current);
+    return () => observer.disconnect();
+  }, [page, collapsed, mobile]);
   useEffect(() => {
     if (!mobile) return;
     sidebarRef.current?.querySelector<HTMLButtonElement>('button')?.focus();
@@ -94,6 +126,11 @@ export function Shell({
     document.addEventListener('keydown', key);
     return () => document.removeEventListener('keydown', key);
   }, [mobile]);
+  const group = groups.find((g) => g.items.includes(page))?.title;
+  const cloudVerified = audit.some(
+    (e) => e.ok && e.actualSource === 'IN_CLOUD',
+  );
+  const local = localReady();
   return (
     <div className={`dashboard ${collapsed ? 'sidebarCollapsed' : ''}`}>
       <a
@@ -117,38 +154,52 @@ export function Shell({
         ref={sidebarRef}
         className={`sidebar ${mobile ? 'sidebarOpen' : ''}`}
       >
-        <button
-          className="sidebarBrand"
-          onClick={() => {
-            navigate('overview');
-            setMobile(false);
-          }}
-          disabled={busy}
-          aria-label="PaperShield Confidential intelligence overview"
-        >
-          <BrandMark />
-          <span>
-            PaperShield <small>Confidential intelligence</small>
-          </span>
-        </button>
-        <button
-          className="mobileClose iconButton"
-          aria-label="Close navigation"
-          onClick={() => setMobile(false)}
-        >
-          <X size={20} />
-        </button>
-        <nav aria-label="Workspace navigation">
-          {groups.map((group) => (
-            <div className="navGroup" key={group.title}>
-              <p>{group.title}</p>
-              {group.items.map((id) => {
+        <div className="sidebarTop">
+          <button
+            className="sidebarBrand"
+            onClick={() => {
+              navigate('overview');
+              setMobile(false);
+            }}
+            disabled={busy}
+            aria-label="PaperShield privacy intelligence overview"
+          >
+            <span className="brandTile">
+              <BrandMark />
+            </span>
+            <span className="brandWord">
+              PaperShield <small>Privacy intelligence</small>
+            </span>
+          </button>
+          <button
+            className="mobileClose iconButton"
+            aria-label="Close navigation"
+            onClick={() => setMobile(false)}
+          >
+            <X size={18} />
+          </button>
+        </div>
+        <nav aria-label="Workspace navigation" ref={navRef}>
+          {indicator && (
+            <span
+              className="navIndicator"
+              aria-hidden="true"
+              style={{
+                transform: `translateY(${indicator.top}px)`,
+                height: indicator.height,
+              }}
+            />
+          )}
+          {groups.map((g) => (
+            <div className="navGroup" key={g.title}>
+              <p>{g.title}</p>
+              {g.items.map((id) => {
                 const Icon = icons[id];
                 return (
                   <button
                     key={id}
                     className="navItem"
-                    title={pages[id]}
+                    data-tip={collapsed ? pages[id] : undefined}
                     aria-label={pages[id]}
                     aria-current={page === id ? 'page' : undefined}
                     disabled={busy}
@@ -157,8 +208,10 @@ export function Shell({
                       setMobile(false);
                     }}
                   >
-                    <Icon size={18} />
-                    <span>{pages[id]}</span>
+                    <span className="navIcon">
+                      <Icon size={17} strokeWidth={1.9} />
+                    </span>
+                    <span className="navLabel">{pages[id]}</span>
                   </button>
                 );
               })}
@@ -166,23 +219,26 @@ export function Shell({
           ))}
         </nav>
         <div className="sidebarBottom">
-          <span>
-            <LockKeyhole size={16} />
-            <span>
-              Held in this tab.
-              <br />
-              <small>Cleared when you leave.</small>
+          <div className="sessionCard">
+            <span className="iconChip eucalyptus">
+              <LockKeyhole size={15} />
             </span>
-          </span>
+            <span className="sessionCardText">
+              <strong>Held in this tab</strong>
+              <small>
+                {state.raw ? 'Document in memory' : 'No document loaded'}
+              </small>
+            </span>
+          </div>
           <button
             className="iconButton collapseControl"
             aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             onClick={() => setCollapsed(!collapsed)}
           >
             {collapsed ? (
-              <PanelLeftOpen size={18} />
+              <PanelLeftOpen size={17} />
             ) : (
-              <PanelLeftClose size={18} />
+              <PanelLeftClose size={17} />
             )}
           </button>
         </div>
@@ -196,20 +252,54 @@ export function Shell({
               aria-label="Open navigation"
               onClick={() => setMobile(true)}
             >
-              <Menu size={20} />
+              <Menu size={19} />
             </button>
-            <span>Private workspace</span>
-            <span aria-hidden="true">/</span>
+            <span className="crumbGroup">{group}</span>
+            <ChevronRight className="crumbSep" size={14} aria-hidden="true" />
             <strong>{pages[page]}</strong>
           </div>
           <div className="headerActions">
+            <div
+              className="connection"
+              role="group"
+              aria-label="Connection status"
+            >
+              <span
+                className={`pill ${local ? 'eucalyptus' : ''}`}
+                data-tip={
+                  local
+                    ? 'On-device model initialized in this tab'
+                    : 'Pattern detection only until private mode is enabled'
+                }
+              >
+                <i className={`dot ${local ? 'live' : ''}`} />
+                {local ? 'Local AI ready' : 'Patterns only'}
+              </span>
+              <span
+                className={`pill ${cloudVerified ? 'lavender' : ''}`}
+                data-tip={
+                  cloudVerified
+                    ? 'A cloud response was verified this session'
+                    : configured
+                      ? 'Firebase configured; no cloud response yet'
+                      : 'Firebase is not configured'
+                }
+              >
+                <i className="dot" />
+                {cloudVerified
+                  ? 'Cloud verified'
+                  : configured
+                    ? 'Cloud standby'
+                    : 'Cloud offline'}
+              </span>
+            </div>
             <button
-              className="proofButton"
+              className="secondary proofButton"
               aria-label="Proof of Privacy"
               onClick={() => navigate('ledger')}
               disabled={busy}
             >
-              <ShieldCheck size={17} />
+              <ShieldCheck size={16} />
               <span>Proof of Privacy</span>
             </button>
             <button
@@ -217,7 +307,7 @@ export function Shell({
               onClick={toggleTheme}
               aria-label={dark ? 'Use light theme' : 'Use dark theme'}
             >
-              {dark ? <Sun size={18} /> : <Moon size={18} />}
+              {dark ? <Sun size={17} /> : <Moon size={17} />}
             </button>
             <button
               className="iconButton"
@@ -225,7 +315,7 @@ export function Shell({
               onClick={clear}
               disabled={busy}
             >
-              <RotateCcw size={17} />
+              <RotateCcw size={16} />
             </button>
           </div>
         </header>
@@ -234,7 +324,7 @@ export function Shell({
           <span>
             <LockKeyhole size={13} /> No document storage · no tracking
           </span>
-          <span>Firebase AI Logic / Apache-2.0</span>
+          <span>Firebase AI Logic · Apache-2.0</span>
         </footer>
       </div>
     </div>

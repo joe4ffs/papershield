@@ -1,79 +1,192 @@
+/*
+ * Soft Intelligence design tokens.
+ * Thematic pastels (lavender = intelligence, eucalyptus = privacy,
+ * peach = findings/actions) are deliberately separate from semantic
+ * feedback colors (ok / warn / danger).
+ */
 :root {
-  --font-ui: 'Manrope Variable', sans-serif;
-  --font-editorial: 'Instrument Serif', Georgia, serif;
-  --font-mono: 'IBM Plex Mono', monospace;
-  --bg: #f3efe6;
-  --surface: #fffdfa;
-  --surface-raised: #fffefa;
-  --surface-muted: #ebe6dc;
-  --ink: #202522;
-  --muted: #64685e;
-  --line: #d8cbb8;
-  --line-strong: #aaa18f;
-  --primary: #792f43;
-  --primary-ink: #fffdfa;
-  --accent-soft: #f0e3e4;
-  --sage: #a5aea0;
-  --cloud: #67503c;
-  --local: #385944;
-  --warn: #84500c;
-  --warn-bg: #faf0d8;
-  --danger: #a12d28;
-  --danger-bg: #fbe9e4;
-  --ok: #2d6347;
-  --ok-bg: #e8eee4;
-  --highlight: #f3deb4;
-  --shadow: 0 4px 20px #352b1710;
-  --radius: 5px;
+  /* Type */
+  --font-ui: 'Manrope Variable', system-ui, sans-serif;
+  --font-heading: 'Plus Jakarta Sans Variable', 'Manrope Variable', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Spacing scale: 4 / 8 / 12 / 16 / 24 / 32 */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+
+  /* Geometry */
+  --r-panel: 22px;
+  --r-card: 18px;
+  --r-std: 16px;
+  --r-btn: 11px;
+  --r-input: 11px;
+  --r-pop: 14px;
+  --r-icon: 12px;
+  --r-pill: 999px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --d-fast: 150ms;
+  --d: 200ms;
+  --d-slow: 250ms;
+
+  /* Light — Lilac & Eucalyptus */
+  --bg: #f6f5f9;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-sunken: #f2f0f7;
+  --surface-hover: #f7f6fb;
+  --sidebar: #ffffff;
+  --ink: #303345;
+  --ink-soft: #4a4d61;
+  --muted: #747587;
+  --muted-strong: #5f6174;
+  --mark-bg: #f3d8cc;
+  --line: #e8e5ef;
+  --line-strong: #d3cee0;
+  --primary: #7062a6;
+  --primary-hover: #63559a;
+  --primary-ink: #ffffff;
+  --focus: #7062a6;
+
+  --lavender: #dcd5f2;
+  --eucalyptus: #c5dfd5;
+  --peach: #f3d8cc;
+  --tint-lavender: #f1eefb;
+  --tint-eucalyptus: #ecf5f1;
+  --tint-peach: #fcf1ec;
+  --lavender-ink: #54488a;
+  --eucalyptus-ink: #2f6352;
+  --peach-ink: #8a4a34;
+
+  /* Data visualization */
+  --viz-lavender: #9a8dd3;
+  --viz-eucalyptus: #7fb8a3;
+  --viz-peach: #e3a58c;
+  --viz-track: #efedf5;
+
+  /* Semantic feedback */
+  --ok: #26684f;
+  --ok-bg: #e6f3ec;
+  --warn: #7f531a;
+  --warn-bg: #fdf3e0;
+  --danger: #a3334e;
+  --danger-bg: #fdeef2;
+
+  /* Elevation */
+  --shadow-1: 0 1px 2px #2b2d4208, 0 2px 8px #2b2d4206;
+  --shadow-2: 0 2px 4px #2b2d4208, 0 10px 28px #2b2d420d;
+  --shadow-3: 0 6px 12px #2b2d420a, 0 24px 56px #2b2d4218;
+  --scrim: #262838a6;
+  --glass: #f6f5f9d1;
+
+  /* Legacy aliases kept for older class names */
+  --surface-muted: var(--surface-sunken);
+  --accent-soft: var(--tint-lavender);
+  --local: var(--eucalyptus-ink);
+  --cloud: var(--lavender-ink);
+  --radius: var(--r-btn);
+
   font-family: var(--font-ui);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   color: var(--ink);
   background: var(--bg);
   color-scheme: light;
 }
+
 :root[data-theme='dark'] {
-  --bg: #171917;
-  --surface: #222622;
-  --surface-raised: #292e2a;
-  --surface-muted: #2d322d;
-  --ink: #eeeae0;
-  --muted: #b7bead;
-  --line: #454d43;
-  --line-strong: #70796a;
-  --primary: #c68c60;
-  --primary-ink: #171917;
-  --accent-soft: #392f27;
-  --sage: #c8cdb8;
-  --cloud: #d9b292;
-  --local: #b4c5a7;
-  --warn: #e5bf7b;
-  --warn-bg: #362e20;
-  --danger: #f2aba2;
-  --danger-bg: #3c2725;
-  --ok: #acd0b2;
-  --ok-bg: #283b2e;
-  --highlight: #54442b;
-  --shadow: 0 4px 20px #0002;
+  /* Dark — Midnight Pastel */
+  --bg: #191b24;
+  --surface: #242733;
+  --surface-raised: #2e3140;
+  --surface-sunken: #1f212c;
+  --surface-hover: #2a2d3a;
+  --sidebar: #20222d;
+  --ink: #f0edf6;
+  --ink-soft: #d6d3e2;
+  --muted: #a9a9bb;
+  --muted-strong: #bdbdcd;
+  --mark-bg: #5a3f3d;
+  --line: #383b4a;
+  --line-strong: #4a4d5f;
+  --primary: #beb3e7;
+  --primary-hover: #cdc4ee;
+  --primary-ink: #211e33;
+  --focus: #beb3e7;
+
+  --lavender: #beb3e7;
+  --eucalyptus: #a8d4c2;
+  --peach: #e4b7a7;
+  --tint-lavender: #2c2a3f;
+  --tint-eucalyptus: #233431;
+  --tint-peach: #352b30;
+  --lavender-ink: #cfc6f0;
+  --eucalyptus-ink: #b5dccc;
+  --peach-ink: #ecc4b5;
+
+  --viz-lavender: #b0a4e2;
+  --viz-eucalyptus: #96c9b5;
+  --viz-peach: #dfaa97;
+  --viz-track: #323545;
+
+  --ok: #a8d4c2;
+  --ok-bg: #233a33;
+  --warn: #f0cf93;
+  --warn-bg: #3a3226;
+  --danger: #f6b1c2;
+  --danger-bg: #412b36;
+
+  --shadow-1: 0 1px 2px #0000002e;
+  --shadow-2: 0 2px 6px #00000030, 0 12px 28px #0000002b;
+  --shadow-3: 0 8px 16px #00000038, 0 28px 64px #00000052;
+  --scrim: #0b0c12b8;
+  --glass: #191b24d6;
   color-scheme: dark;
 }
+
 * {
   box-sizing: border-box;
 }
+html {
+  background: var(--bg);
+}
 body {
   margin: 0;
+  min-width: 320px;
+  background: var(--bg);
+  color: var(--ink);
+}
+html.themeSwitching *,
+html.themeSwitching *::before,
+html.themeSwitching *::after {
+  transition:
+    background-color var(--d-slow) var(--ease),
+    border-color var(--d-slow) var(--ease),
+    color var(--d-slow) var(--ease),
+    fill var(--d-slow) var(--ease),
+    stroke var(--d-slow) var(--ease) !important;
 }
 button,
 input,
 select,
 textarea {
   font: inherit;
+  color: inherit;
 }
 button,
 a,
 input,
 select,
-textarea {
+textarea,
+summary {
   -webkit-tap-highlight-color: transparent;
 }
 button {
@@ -81,13 +194,13 @@ button {
 }
 button:disabled {
   cursor: not-allowed;
-  opacity: 0.48;
+  opacity: 0.5;
 }
 a {
   color: var(--primary);
-  text-underline-offset: 4px;
+  text-underline-offset: 3px;
 }
 ::selection {
-  background: var(--accent-soft);
-  color: var(--ink);
+  background: var(--lavender);
+  color: #303345;
 }

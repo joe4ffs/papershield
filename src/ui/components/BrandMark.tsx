@@ -2,22 +2,24 @@ export function BrandMark() {
   return (
     <svg
       width="32"
-      height="38"
-      viewBox="0 0 32 38"
+      height="36"
+      viewBox="0 0 40 44"
       fill="none"
       aria-hidden="true"
     >
       <path
-        d="M5 2h15l7 7v17c0 5-7 8-11 10C12 34 5 31 5 26V2Z"
+        d="M20 3C14 7 9 8 5 9v13c0 10 8 16 15 19 7-3 15-9 15-19V9c-4-1-9-2-15-6Z"
+        fill="currentColor"
+        fillOpacity=".13"
         stroke="currentColor"
-        strokeWidth="1.5"
+        strokeWidth="2.2"
       />
       <path
-        d="M20 2v8h7M10 16h12M10 21h8M10 26h12"
+        d="M13 17h14M13 23h8M13 29h11"
         stroke="currentColor"
-        strokeWidth="1.5"
+        strokeWidth="3.2"
+        strokeLinecap="round"
       />
-      <path d="M1 8v18" stroke="currentColor" strokeWidth="1.5" />
     </svg>
   );
 }

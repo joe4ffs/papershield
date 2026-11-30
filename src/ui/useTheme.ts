@@ -25,9 +25,12 @@ export function useTheme() {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', dark ? '#171917' : '#f3efe6');
+      ?.setAttribute('content', dark ? '#191b24' : '#f6f5f9');
   }, [dark]);
   function choose(next: Preference) {
+    const root = document.documentElement;
+    root.classList.add('themeSwitching');
+    window.setTimeout(() => root.classList.remove('themeSwitching'), 320);
     setPreference(next);
     try {
       if (next === 'system') localStorage.removeItem('papershield-theme');
@@ -41,5 +44,6 @@ export function useTheme() {
     preference,
     toggle: () => choose(dark ? 'light' : 'dark'),
     useSystem: () => choose('system'),
+    choose,
   };
 }

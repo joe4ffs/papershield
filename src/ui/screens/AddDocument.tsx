@@ -1,17 +1,43 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  FileText,
   Upload,
   LockKeyhole,
   ShieldCheck,
   ScanLine,
-  ArrowUpRight,
+  ArrowRight,
+  Plus,
+  Stethoscope,
+  Receipt,
+  Home,
 } from 'lucide-react';
 import { useStore } from '../../state/store';
 import { MAX_DOCUMENT_CHARS, MAX_FILE_BYTES } from '../../config/app';
 import { SystemCheck } from './SystemCheck';
 import { clearAudit, recordWorkflow } from '../../privacy/audit';
 import styles from './Desk.module.css';
+const samples = [
+  {
+    id: 'insurance-denial',
+    title: 'Insurance denial',
+    detail: '$1,240 denied · prior authorization',
+    icon: Stethoscope,
+    tone: 'lavender',
+  },
+  {
+    id: 'medical-bill',
+    title: 'Medical bill',
+    detail: 'Duplicate-looking charges',
+    icon: Receipt,
+    tone: 'peach',
+  },
+  {
+    id: 'rental-notice',
+    title: 'Rental notice',
+    detail: 'Unexplained fees & a stated date',
+    icon: Home,
+    tone: 'eucalyptus',
+  },
+];
 export function AddDocument({
   onScan,
   busy,
@@ -22,6 +48,7 @@ export function AddDocument({
   const { state, dispatch } = useStore();
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [dragging, setDragging] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const mounted = useRef(true);
   useEffect(() => {
@@ -95,202 +122,194 @@ export function AddDocument({
       setLoading(false);
     }
   }
+  const usage = Math.min(100, (state.raw.length / MAX_DOCUMENT_CHARS) * 100);
   return (
     <>
-      <section className={styles.intro}>
+      <header className="pageHeader">
         <div>
-          <p className="eyebrow">01 / Private intake</p>
+          <p className="eyebrow">Step 1 · Private intake</p>
           <h1>New document.</h1>
-        </div>
-        <div>
-          <p className={styles.lead}>
+          <p>
             A bill, a denial, a notice. Find your next step without handing over
-            your original document. You review what leaves this workspace.
+            your original. You review what leaves this workspace.
           </p>
-          <div className={styles.promises}>
-            <span>
-              <LockKeyhole size={16} /> Original stays here
-            </span>
-            <span>
-              <ScanLine size={16} /> Review before sending
-            </span>
-            <span>
-              <ShieldCheck size={16} /> Inspect the proof
-            </span>
-          </div>
         </div>
-      </section>
-      <div className={styles.desk}>
-        <section className={styles.input}>
-          <div className="sectionHeading">
-            <div>
-              <p className="eyebrow">Document workspace</p>
-              <h2>Your document starts here.</h2>
-            </div>
-            <FileText className="quietIcon" size={28} />
+        <ul className={styles.promises} aria-label="Privacy promises">
+          <li>
+            <LockKeyhole size={14} /> Original stays here
+          </li>
+          <li>
+            <ScanLine size={14} /> Review before sending
+          </li>
+          <li>
+            <ShieldCheck size={14} /> Inspect the proof
+          </li>
+        </ul>
+      </header>
+      <div className={styles.intake}>
+        <section className={`card panel ${styles.editor}`}>
+          <div className={styles.editorHead}>
+            <label htmlFor="document-text">Paste your document text</label>
+            <span className="pill eucalyptus">
+              <LockKeyhole size={12} /> Local to this tab
+            </span>
           </div>
-          <div className={styles.inputBody}>
-            <div className={styles.textLabel}>
-              <label htmlFor="document-text">Paste your document text</label>
-              <span>
-                <LockKeyhole size={12} /> Local to this tab
-              </span>
-            </div>
-            <textarea
-              id="document-text"
-              disabled={busy || loading}
-              className={styles.textarea}
-              value={state.raw}
-              maxLength={MAX_DOCUMENT_CHARS}
-              onChange={(e) => setText(e.target.value)}
-              placeholder="Paste a medical bill, insurance denial, or rental notice…"
-            />
-            <div className={styles.inputMeta}>
-              <span>
-                {state.raw.length.toLocaleString()} / 20,000 characters
-              </span>
-              <span>Original / not sent</span>
-            </div>
-            <div
-              className={styles.upload}
-              onDragOver={(e) => e.preventDefault()}
-              onDrop={(e) => {
-                e.preventDefault();
-                void read(e.dataTransfer.files[0]);
-              }}
-            >
-              <Upload size={19} />
-              <div>
+          <textarea
+            id="document-text"
+            disabled={busy || loading}
+            className={styles.textarea}
+            value={state.raw}
+            maxLength={MAX_DOCUMENT_CHARS}
+            onChange={(e) => setText(e.target.value)}
+            placeholder="Paste a medical bill, insurance denial, or rental notice…"
+          />
+          <div className={styles.inputMeta}>
+            <span className={styles.usage} aria-hidden="true">
+              <i style={{ width: `${usage}%` }} />
+            </span>
+            <span>{state.raw.length.toLocaleString()} / 20,000 characters</span>
+            <span>Original · not sent</span>
+          </div>
+          <div
+            className={`${styles.upload} ${dragging ? styles.dragging : ''}`}
+            onDragOver={(e) => {
+              e.preventDefault();
+              setDragging(true);
+            }}
+            onDragLeave={() => setDragging(false)}
+            onDrop={(e) => {
+              e.preventDefault();
+              setDragging(false);
+              void read(e.dataTransfer.files[0]);
+            }}
+          >
+            <span className="iconChip lavender">
+              <Upload size={17} />
+            </span>
+            <div>
+              <p>
                 <button
                   className="textButton"
                   onClick={() => fileRef.current?.click()}
                   disabled={busy || loading}
                 >
                   Choose a file
-                </button>
-                <span> or drop it here</span>
-                <p className="small">
-                  Text PDF or TXT · up to 10 MB · 20 pages
-                </p>
-              </div>
-              <input
-                ref={fileRef}
-                type="file"
-                hidden
-                accept=".pdf,.txt"
-                onChange={(e) => {
-                  void read(e.target.files?.[0]);
-                  e.target.value = '';
-                }}
-              />
+                </button>{' '}
+                or drop it here
+              </p>
+              <p className="small">Text PDF or TXT · up to 10 MB · 20 pages</p>
             </div>
-            <div className="fieldRow">
-              <label>
-                Jurisdiction
-                <select
-                  disabled={busy || loading}
-                  value={state.jurisdiction}
-                  onChange={(e) =>
-                    dispatch({
-                      type: 'patch',
-                      patch: { jurisdiction: e.target.value },
-                    })
-                  }
-                >
-                  <option>United States</option>
-                  <option>Other / not specified</option>
-                </select>
-              </label>
-              <label>
-                Document type
-                <select
-                  disabled={busy || loading}
-                  value={state.kind}
-                  onChange={(e) =>
-                    dispatch({ type: 'patch', patch: { kind: e.target.value } })
-                  }
-                >
-                  <option value="us_healthcare_billing">
-                    Medical bill / insurance denial
-                  </option>
-                  <option value="rental_notice">Rental or lease notice</option>
-                  <option value="unsupported">Something else</option>
-                </select>
-              </label>
-            </div>
-            {state.kind === 'unsupported' && (
-              <p className="warning">
-                This desk supports billing paperwork and rental notices. Lab
-                reports and medical records are not supported. Choose a
-                supported workflow only if it fits your document.
-              </p>
-            )}
-            {error && (
-              <p role="alert" className="error">
-                {error}
-              </p>
-            )}
-            <div className={styles.startRow}>
-              <p className="small">
-                No account. No saved documents.
-                <br />
-                Clear the tab to start fresh.
-              </p>
-              <button
-                className="primary"
-                disabled={
-                  busy ||
-                  loading ||
-                  !state.raw.trim() ||
-                  state.kind === 'unsupported'
+            <input
+              ref={fileRef}
+              type="file"
+              hidden
+              accept=".pdf,.txt"
+              onChange={(e) => {
+                void read(e.target.files?.[0]);
+                e.target.value = '';
+              }}
+            />
+          </div>
+          <div className="fieldRow">
+            <label>
+              Jurisdiction
+              <select
+                disabled={busy || loading}
+                value={state.jurisdiction}
+                onChange={(e) =>
+                  dispatch({
+                    type: 'patch',
+                    patch: { jurisdiction: e.target.value },
+                  })
                 }
-                onClick={onScan}
               >
-                {busy
-                  ? 'Reviewing privately…'
-                  : loading
-                    ? 'Reading locally…'
-                    : 'Start privacy review'}
-                {!busy && !loading && <ArrowUpRight size={16} />}
-              </button>
-            </div>
+                <option>United States</option>
+                <option>Other / not specified</option>
+              </select>
+            </label>
+            <label>
+              Document type
+              <select
+                disabled={busy || loading}
+                value={state.kind}
+                onChange={(e) =>
+                  dispatch({ type: 'patch', patch: { kind: e.target.value } })
+                }
+              >
+                <option value="us_healthcare_billing">
+                  Medical bill / insurance denial
+                </option>
+                <option value="rental_notice">Rental or lease notice</option>
+                <option value="unsupported">Something else</option>
+              </select>
+            </label>
+          </div>
+          {state.kind === 'unsupported' && (
+            <p className="warning">
+              This desk supports billing paperwork and rental notices. Lab
+              reports and medical records are not supported. Choose a supported
+              workflow only if it fits your document.
+            </p>
+          )}
+          {error && (
+            <p role="alert" className="error">
+              {error}
+            </p>
+          )}
+          <div className={styles.startRow}>
+            <p className="small">
+              No account. No saved documents. Clear the tab to start fresh.
+            </p>
+            <button
+              className="primary"
+              disabled={
+                busy ||
+                loading ||
+                !state.raw.trim() ||
+                state.kind === 'unsupported'
+              }
+              onClick={onScan}
+            >
+              {busy || loading ? <span className="spinner" /> : null}
+              {busy
+                ? 'Reviewing privately…'
+                : loading
+                  ? 'Reading locally…'
+                  : 'Start privacy review'}
+              {!busy && !loading && <ArrowRight size={16} />}
+            </button>
           </div>
         </section>
-        <aside>
-          <section className={styles.samples}>
-            <p className="eyebrow">The sample collection</p>
-            <h3>Try a fictional document</h3>
-            <p className="small">
-              Explore the complete workflow with fictional paperwork.
-            </p>
-            {[
-              [
-                'insurance-denial',
-                'Insurance denial',
-                '$1,240 denied · prior authorization',
-              ],
-              ['medical-bill', 'Medical bill', 'Duplicate-looking charges'],
-              [
-                'rental-notice',
-                'Rental notice',
-                'Unexplained fees & a stated date',
-              ],
-            ].map(([id, title, detail]) => (
-              <button
-                key={id}
-                data-sample={id}
-                className={styles.sample}
-                onClick={() => void sample(id!)}
-                disabled={busy || loading}
-              >
-                <FileText size={19} />
-                <span>
-                  <strong>{title}</strong>
-                  <small>{detail}</small>
-                </span>
-                <span className={styles.sampleMark}>+</span>
-              </button>
-            ))}
+        <aside className={styles.intakeSide}>
+          <section className="card">
+            <div className="cardHead">
+              <div>
+                <p className="eyebrow">Sample collection</p>
+                <h2>Try a fictional document</h2>
+              </div>
+            </div>
+            <div className={styles.sampleList}>
+              {samples.map((s) => {
+                const Icon = s.icon;
+                return (
+                  <button
+                    key={s.id}
+                    data-sample={s.id}
+                    className={styles.sample}
+                    onClick={() => void sample(s.id)}
+                    disabled={busy || loading}
+                  >
+                    <span className={`iconChip ${s.tone}`}>
+                      <Icon size={16} />
+                    </span>
+                    <span className={styles.sampleText}>
+                      <strong>{s.title}</strong> <small>{s.detail}</small>
+                    </span>
+                    <Plus className={styles.sampleMark} size={16} />
+                  </button>
+                );
+              })}
+            </div>
             <p className="small">All names and details are synthetic.</p>
           </section>
           <SystemCheck />

@@ -50,7 +50,7 @@ These are actual dashboard captures from synthetic-document sessions with genuin
 - **Resilience:** pattern-only review when local AI is unavailable; local explanation when cloud fails and a model is ready; recoverable setup errors when neither lane is available.
 - **Accessible document desk:** keyboard controls, focus management, responsive layout, reduced motion and light/dark themes. Fonts are bundled locally.
 
-The **Confidential Intelligence** visual system pairs parchment/oxblood with obsidian/copper. Instrument Serif marks editorial moments, Manrope carries the interface, and IBM Plex Mono identifies placeholders and metadata. Theme follows the system until chosen; only the appearance preference is saved. Bundled font licenses are in `public/licenses/`.
+The **Soft Intelligence** visual system uses Lilac & Eucalyptus (light) and Midnight Pastel (dark) tokens: lavender marks intelligence, eucalyptus marks privacy, and peach marks findings and actions, kept separate from success/warning/error colors. Plus Jakarta Sans carries headings, Manrope the interface, and IBM Plex Mono placeholders and inference metadata. Theme follows the system until chosen; only the appearance preference is saved. Bundled font licenses are in `public/licenses/`.
 
 ## Run locally
 

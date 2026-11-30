@@ -5,6 +5,9 @@ import {
   Scissors,
   ShieldCheck,
   ArrowRight,
+  ArrowDown,
+  Search,
+  Plus,
 } from 'lucide-react';
 import { useStore } from '../../state/store';
 import { redact } from '../../privacy/redact';
@@ -91,20 +94,28 @@ export function FlightCheck({
       </span>
     );
   });
+  const visible = state.detections.filter(
+    (d) =>
+      (category === 'all' || d.type === category) &&
+      `${d.value} ${d.placeholder}`
+        .toLowerCase()
+        .includes(search.toLowerCase()),
+  );
+  const types = [...new Set(state.detections.map((d) => d.type))];
   return (
-    <section>
-      <div className="pageIntro">
+    <section className={styles.flight}>
+      <header className="pageHeader">
         <div>
-          <p className="eyebrow">02 / Review the departure</p>
+          <p className="eyebrow">Step 2 · Review the departure</p>
           <h1>
             Flight Check<span className="titleDot">.</span>
           </h1>
+          <p>
+            Your original stays here. Only the text in the outbound preview can
+            leave, and only after your approval. Read it carefully.
+          </p>
         </div>
-        <p>
-          Your original stays here. Only the text in the outbound preview can
-          leave, and only after your approval. Read it carefully.
-        </p>
-      </div>
+      </header>
       {state.patternOnly && (
         <div className="warning" role="status">
           <strong>Pattern-only review.</strong> Local AI has not scanned this
@@ -117,32 +128,48 @@ export function FlightCheck({
           Local AI could not scan every passage. Review all text carefully.
         </p>
       )}
-      <div className={styles.boundary} aria-label="Privacy boundary">
-        <span>
+      <div
+        className={`${styles.boundary} ${reviewed ? styles.boundaryReady : ''}`}
+        role="group"
+        aria-label="Privacy boundary"
+      >
+        <span className={styles.boundaryEnd}>
           <LockKeyhole size={14} /> On this device
         </span>
+        <span className={styles.boundaryLine} aria-hidden="true" />
         <strong>
           {reviewed
             ? 'Reviewed · ready for your decision'
             : 'Awaiting your review'}{' '}
           <ArrowRight size={14} />
         </strong>
-        <span>
+        <span className={styles.boundaryLine} aria-hidden="true" />
+        <span className={`${styles.boundaryEnd} ${styles.boundaryCloud}`}>
           <Cloud size={14} /> Cloud only after approval
         </span>
       </div>
-      <div className="flightTools">
+      <div className={styles.flightTools}>
         <button
-          className="textButton"
+          className="secondary"
+          aria-label="Jump to review decision ↓"
           onClick={() =>
             document
               .getElementById('flight-approval')
               ?.scrollIntoView({ block: 'center' })
           }
         >
-          Jump to review decision ↓
+          Jump to review decision
+          <ArrowDown size={15} />
         </button>
-        <label className="check scrollControl">
+        <div className={styles.legend} aria-hidden="true">
+          <span>
+            <mark>Detected</mark> in your original
+          </span>
+          <span>
+            <span className="placeholder">[PERSON_1]</span> sent instead
+          </span>
+        </div>
+        <label className={`check ${styles.syncToggle}`}>
           <input
             type="checkbox"
             checked={sync}
@@ -152,9 +179,11 @@ export function FlightCheck({
         </label>
       </div>
       <div className={styles.reviewPanes}>
-        <section className={styles.paperPane}>
+        <section className={`${styles.paperPane} ${styles.originalPane}`}>
           <div className={styles.paneHead}>
-            <LockKeyhole size={18} />
+            <span className="iconChip eucalyptus">
+              <LockKeyhole size={15} />
+            </span>
             <div>
               <h2>Your original</h2>
               <span>Stays on this device</span>
@@ -188,14 +217,17 @@ export function FlightCheck({
                   );
               }}
             >
-              <Scissors size={16} />
+              <Scissors size={15} />
               Redact selection
             </button>
+            <span className="small">Select text above, then redact it.</span>
           </div>
         </section>
         <section className={`${styles.paperPane} ${styles.outbound}`}>
           <div className={styles.paneHead}>
-            <Cloud size={18} />
+            <span className="iconChip lavender">
+              <Cloud size={15} />
+            </span>
             <div>
               <h2>What AI will receive</h2>
               <span>
@@ -218,62 +250,84 @@ export function FlightCheck({
             />
           </pre>
           <div className={styles.paneFoot}>
-            <p>
+            <span className="small">
               Static analysis instructions accompany this text. Your identity
               map does not.
-            </p>
+            </span>
           </div>
         </section>
       </div>
-      <section className={styles.detectionSection}>
-        <div className="sectionHeading">
-          <h2>
-            {Object.keys(doc.map.byPlaceholder).length} identifiers replaced
-          </h2>
-          <span className="small">Uncheck only what you intend to share</span>
-        </div>
-        <div className="identifierFilters">
-          <label>
-            Search identifiers
-            <input
-              type="search"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search a detail or placeholder"
-            />
-          </label>
-          <label>
-            Identifier category
-            <select
-              value={category}
-              onChange={(e) => setCategory(e.target.value)}
-            >
-              <option value="all">All categories</option>
-              {[...new Set(state.detections.map((d) => d.type))].map((type) => (
-                <option key={type} value={type}>
-                  {categoryNames[type] ?? type}
-                </option>
+      <div className={styles.flightLower}>
+        <section className={`card ${styles.detectionSection}`}>
+          <div className="cardHead">
+            <div>
+              <p className="eyebrow">Uncheck only what you intend to share</p>
+              <h2>
+                {Object.keys(doc.map.byPlaceholder).length} identifiers replaced
+              </h2>
+            </div>
+            <span className="pill eucalyptus">
+              {state.detections.length - disabled} of {state.detections.length}{' '}
+              selected
+            </span>
+          </div>
+          <div className={styles.filters}>
+            <label className={styles.searchField}>
+              <Search size={15} aria-hidden="true" />
+              <span className="srOnly">Search identifiers</span>
+              <input
+                type="search"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search a detail or placeholder"
+              />
+            </label>
+            <label className={styles.categoryField}>
+              <span className="srOnly">Identifier category</span>
+              <select
+                value={category}
+                onChange={(e) => setCategory(e.target.value)}
+              >
+                <option value="all">All categories</option>
+                {types.map((type) => (
+                  <option key={type} value={type}>
+                    {categoryNames[type] ?? type}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+          {types.length > 1 && (
+            <div className={styles.chips} aria-hidden="true">
+              {['all', ...types].map((type) => (
+                <button
+                  key={type}
+                  tabIndex={-1}
+                  data-active={category === type}
+                  onClick={() => setCategory(type)}
+                >
+                  {type === 'all' ? 'All' : (categoryNames[type] ?? type)}
+                  <span>
+                    {type === 'all'
+                      ? state.detections.length
+                      : state.detections.filter((d) => d.type === type).length}
+                  </span>
+                </button>
               ))}
-            </select>
-          </label>
-        </div>
-        {state.detections.length === 0 && (
-          <p>
-            No patterns found. This does not mean the document contains no
-            identifying details.
-          </p>
-        )}
-        <div className={styles.detectionGrid}>
-          {state.detections
-            .filter(
-              (d) =>
-                (category === 'all' || d.type === category) &&
-                `${d.value} ${d.placeholder}`
-                  .toLowerCase()
-                  .includes(search.toLowerCase()),
-            )
-            .map((d) => (
-              <label className={styles.detection} key={d.id}>
+            </div>
+          )}
+          {state.detections.length === 0 && (
+            <p>
+              No patterns found. This does not mean the document contains no
+              identifying details.
+            </p>
+          )}
+          <div className={styles.detectionGrid}>
+            {visible.map((d) => (
+              <label
+                className={`${styles.detection} ${d.enabled ? '' : styles.detectionOff}`}
+                key={d.id}
+              >
                 <input
                   type="checkbox"
                   disabled={busy}
@@ -290,7 +344,7 @@ export function FlightCheck({
                 <span>
                   <strong>{d.value}</strong>
                   <small>
-                    {d.placeholder} ·{' '}
+                    <span className="mono">{d.placeholder}</span> ·{' '}
                     {d.source === 'local_ai'
                       ? 'Local AI'
                       : d.source === 'user'
@@ -302,87 +356,95 @@ export function FlightCheck({
                 </span>
               </label>
             ))}
-        </div>
-        <div className={styles.manual}>
-          <label htmlFor="manual-redaction">
-            Missed something? Redact an exact phrase
-          </label>
-          <div>
-            <input
-              id="manual-redaction"
-              disabled={busy}
-              value={manual}
-              onChange={(e) => setManual(e.target.value)}
-              placeholder="A name, clinic, employer, or other detail"
-            />
-            <button
-              className="secondary"
-              disabled={busy || !manual.trim()}
-              onClick={() => add(manual)}
-            >
-              Add redaction
-            </button>
+            {state.detections.length > 0 && visible.length === 0 && (
+              <p className="small">No identifiers match this filter.</p>
+            )}
           </div>
-        </div>
-        <p aria-live="polite" className="small">
-          {message}
-        </p>
-      </section>
-      <section
-        id="flight-approval"
-        className={`${styles.approval} stickyApproval`}
-      >
-        <div>
-          <ShieldCheck size={26} />
-          <h2>You control the departure.</h2>
+          <div className={styles.manual}>
+            <label htmlFor="manual-redaction">
+              Missed something? Redact an exact phrase
+            </label>
+            <div>
+              <input
+                id="manual-redaction"
+                disabled={busy}
+                value={manual}
+                onChange={(e) => setManual(e.target.value)}
+                placeholder="A name, clinic, employer, or other detail"
+              />
+              <button
+                className="secondary"
+                disabled={busy || !manual.trim()}
+                onClick={() => add(manual)}
+              >
+                <Plus size={15} />
+                Add redaction
+              </button>
+            </div>
+          </div>
+          <p aria-live="polite" className="small">
+            {message}
+          </p>
+        </section>
+        <section
+          id="flight-approval"
+          className={`card panel ${styles.approval}`}
+          aria-labelledby="approval-title"
+        >
+          <span className="iconChip eucalyptus">
+            <ShieldCheck size={18} />
+          </span>
+          <h2 id="approval-title">You control the departure.</h2>
           <p>
             Approve &amp; send starts analysis through Google’s Gemini API using
             Firebase AI Logic. Only the reviewed text, including any details you
             leave visible, is sent. Your original and identity map stay here.
           </p>
-          <p>
+          <p className="small">
             Automatic detection can miss things. Removing identifiers does not
             guarantee anonymity; context can still identify someone.
           </p>
-          <label className="check">
-            <input
-              type="checkbox"
-              disabled={busy}
-              checked={reviewed}
-              onChange={(e) => setReviewed(e.target.checked)}
-            />
-            I reviewed the text that will be sent
-          </label>
-          {disabled > 0 && (
-            <label className="check warning">
+          <div className={styles.approvalChecks}>
+            <label className="check">
               <input
                 type="checkbox"
                 disabled={busy}
-                checked={exposed}
-                onChange={(e) => setExposed(e.target.checked)}
+                checked={reviewed}
+                onChange={(e) => setReviewed(e.target.checked)}
               />
-              I understand I am sending {disabled} detected identifier
-              {disabled === 1 ? '' : 's'} unredacted
+              I reviewed the text that will be sent
             </label>
-          )}
-        </div>
-        <div className={styles.approvalButtons}>
-          <button
-            className="primary"
-            disabled={!reviewed || (disabled > 0 && !exposed) || busy}
-            onClick={() => onApprove(false)}
-          >
-            Approve & send
-          </button>
-          <button
-            className="secondary"
-            disabled={!reviewed || busy}
-            onClick={() => onApprove(true)}
-          >
-            Keep everything on this device
-          </button>
-        </div>
-      </section>
+            {disabled > 0 && (
+              <label className="check warning">
+                <input
+                  type="checkbox"
+                  disabled={busy}
+                  checked={exposed}
+                  onChange={(e) => setExposed(e.target.checked)}
+                />
+                I understand I am sending {disabled} detected identifier
+                {disabled === 1 ? '' : 's'} unredacted
+              </label>
+            )}
+          </div>
+          <div className={styles.approvalButtons}>
+            <button
+              className="primary"
+              disabled={!reviewed || (disabled > 0 && !exposed) || busy}
+              onClick={() => onApprove(false)}
+            >
+              Approve & send
+            </button>
+            <button
+              className="secondary"
+              disabled={!reviewed || busy}
+              onClick={() => onApprove(true)}
+            >
+              Keep everything on this device
+            </button>
+          </div>
+        </section>
+      </div>
     </section>
   );
 }

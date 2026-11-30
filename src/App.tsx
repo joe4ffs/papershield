@@ -18,7 +18,15 @@ import { useTheme } from './ui/useTheme';
 import { Shell } from './ui/dashboard/Shell';
 import { useNavigation } from './ui/dashboard/navigation';
 import { Overview, Sessions, EmptyWorkspace } from './ui/dashboard/Workspace';
-import { Pipeline } from './ui/dashboard/Pipeline';
+import { Pipeline, MiniPipeline } from './ui/dashboard/Pipeline';
+import {
+  AlertTriangle,
+  Globe2,
+  LockKeyhole,
+  Monitor,
+  Palette,
+  Trash2,
+} from 'lucide-react';
 import { SystemCheck } from './ui/screens/SystemCheck';
 import './ui/dashboard/dashboard.css';
 const Lab = lazy(() => import('./ui/screens/Lab'));
@@ -29,7 +37,13 @@ export default function App() {
   const [phase, setPhase] = useState('');
   const running = useRef(false);
   const [clear, setClear] = useState(false);
-  const { dark, toggle: toggleTheme, useSystem, preference } = useTheme();
+  const {
+    dark,
+    toggle: toggleTheme,
+    useSystem,
+    preference,
+    choose: chooseTheme,
+  } = useTheme();
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState('');
   const [error, setError] = useState('');
@@ -211,48 +225,56 @@ export default function App() {
           </p>
         )}
         {error && (
-          <div className="error operationError" role="alert">
-            <strong>Analysis needs your attention</strong>
-            <p>{error}</p>
-            <div className="buttonRow">
-              <button
-                className="secondary"
-                disabled={busy}
-                onClick={() => {
-                  setError('');
-                  navigate(state.step === 'flight' ? 'flight' : 'new');
-                }}
-              >
-                Return to review & retry
-              </button>
-              <button
-                className="textButton"
-                onClick={() => navigate('settings')}
-                disabled={busy}
-              >
-                Check connection in Settings
-              </button>
-            </div>
-            <p className="small">
-              Retry requires your approval again. No automatic resend from this
-              message.
-            </p>
-          </div>
-        )}
-        {busy && (
-          <div className="processingPanel" role="status">
-            <span className="spinner" />
-            <div>
-              <strong>{progress || 'Running a synthetic diagnostic…'}</strong>
-              <p>Keep this tab open. Raw document content stays on-device.</p>
-            </div>
-            <span className="mono">
-              {phase === 'analysis' ? 'APPROVED TEXT' : 'ON THIS DEVICE'}
+          <div className="operationError" role="alert">
+            <span className="iconChip">
+              <AlertTriangle size={18} />
             </span>
+            <div>
+              <strong>Analysis needs your attention</strong>
+              <p>{error}</p>
+              <div className="buttonRow">
+                <button
+                  className="secondary"
+                  disabled={busy}
+                  onClick={() => {
+                    setError('');
+                    navigate(state.step === 'flight' ? 'flight' : 'new');
+                  }}
+                >
+                  Return to review & retry
+                </button>
+                <button
+                  className="textButton"
+                  onClick={() => navigate('settings')}
+                  disabled={busy}
+                >
+                  Check connection in Settings
+                </button>
+              </div>
+              <p className="small">
+                Retry requires your approval again. No automatic resend from
+                this message.
+              </p>
+            </div>
           </div>
         )}
         {busy && phase !== 'diagnostic' && (
-          <Pipeline phase={phase} error={error} />
+          <div className="processingPanel" role="status">
+            <div className="processingHead">
+              <span className="spinner" />
+              <div>
+                <strong>{progress || 'Working…'}</strong>
+                <p>Keep this tab open. Raw document content stays on-device.</p>
+              </div>
+              <span
+                className={`pill ${phase === 'analysis' ? 'lavender' : 'eucalyptus'}`}
+              >
+                {phase === 'analysis' ? 'Approved text' : 'On this device'}
+              </span>
+            </div>
+            <MiniPipeline phase={phase} error={error} />
+            <span className="processingBar" aria-hidden="true" />
+          </div>
         )}
         <div className="pageContent" key={page}>
           {page === 'overview' && (
@@ -292,14 +314,23 @@ export default function App() {
               />
             ))}
           {page === 'ledger' && (
-            <>
-              <ProofOfPrivacy embedded />
-              <Pipeline phase={phase} error={error} />
-            </>
+            <ProofOfPrivacy embedded phase={phase} error={error} />
           )}
           {page === 'lab' && (
             <>
-              <Suspense fallback={<p role="status">Loading Hybrid AI Lab…</p>}>
+              <Suspense
+                fallback={
+                  <div className="labSkeleton" role="status">
+                    <span className="srOnly">Loading Hybrid AI Lab…</span>
+                    <span
+                      className="skeleton"
+                      style={{ height: 28, width: '40%' }}
+                    />
+                    <span className="skeleton" style={{ height: 140 }} />
+                    <span className="skeleton" style={{ height: 220 }} />
+                  </div>
+                }
+              >
                 <Lab
                   onBusyChange={(value) => {
                     running.current = value;
@@ -312,76 +343,134 @@ export default function App() {
             </>
           )}
           {page === 'settings' && (
-            <section>
-              <div className="pageIntro">
+            <section className="settings">
+              <header className="pageHeader">
                 <div>
                   <p className="eyebrow">Privacy & system</p>
                   <h1>A workspace on your terms.</h1>
-                </div>
-              </div>
-              <div className="settingsGrid">
-                <section>
-                  <h2>Appearance</h2>
                   <p>
-                    Current preference: {preference}. Only this preference is
-                    saved on this device.
+                    Appearance, jurisdiction and session retention. Only the
+                    theme preference is ever saved on this device.
                   </p>
-                  <div className="buttonRow">
-                    <button className="secondary" onClick={toggleTheme}>
-                      {dark
-                        ? 'Switch to Confidential Editorial'
-                        : 'Switch to Obsidian Vault'}
-                    </button>
+                </div>
+              </header>
+              <div className="settingsGrid">
+                <div className="settingsStack">
+                  <section className="card" aria-labelledby="appearance-title">
+                    <div className="cardHead">
+                      <div>
+                        <p className="eyebrow">
+                          Current preference: {preference}
+                        </p>
+                        <h2 id="appearance-title">Appearance</h2>
+                      </div>
+                      <span className="iconChip lavender">
+                        <Palette size={16} />
+                      </span>
+                    </div>
+                    <div className="themeTiles">
+                      {(
+                        [
+                          ['light', 'Lilac & Eucalyptus', 'Light'],
+                          ['dark', 'Midnight Pastel', 'Dark'],
+                        ] as const
+                      ).map(([id, name, kind]) => (
+                        <button
+                          key={id}
+                          className={`themeTile theme-${id}`}
+                          aria-pressed={
+                            preference !== 'system' && dark === (id === 'dark')
+                          }
+                          onClick={() => chooseTheme(id)}
+                        >
+                          <span className="themeSwatch" aria-hidden="true">
+                            <i />
+                            <i />
+                            <i />
+                          </span>
+                          <strong>{name}</strong>
+                          <small>{kind} theme</small>
+                        </button>
+                      ))}
+                    </div>
                     <button
                       className="secondary"
                       onClick={useSystem}
                       disabled={preference === 'system'}
                     >
+                      <Monitor size={15} />
                       Use system appearance
                     </button>
-                  </div>
-                  <hr />
-                  <h2>Jurisdiction</h2>
-                  <label>
-                    Document jurisdiction
-                    <select
-                      value={state.jurisdiction}
-                      disabled={busy}
-                      onChange={(e) =>
-                        dispatch({
-                          type: 'patch',
-                          patch: { jurisdiction: e.target.value },
-                        })
-                      }
-                    >
-                      <option>United States</option>
-                      <option>Other / not specified</option>
-                    </select>
-                  </label>
-                  <p className="small">
-                    For other locations, explanations and neutral administrative
-                    steps only. Local legal processes are outside scope.
-                  </p>
-                  <hr />
-                  <h2>Session retention</h2>
-                  <p>
-                    Documents, identifiers, letters, and audit events live only
-                    in this tab. Starting another document clears its content.
-                    Clearing this workspace also removes coarse session history.
-                  </p>
-                  <button
-                    className="secondary"
-                    onClick={() => setClear(true)}
-                    disabled={busy}
+                  </section>
+                  <section
+                    className="card"
+                    aria-labelledby="jurisdiction-title"
                   >
-                    Clear all session data
-                  </button>
-                  <p className="small">
-                    Downloaded copies and previously transmitted approved text
-                    cannot be recalled. App Check and Remote Config exchange
-                    service metadata, never your original document.
-                  </p>
-                </section>
+                    <div className="cardHead">
+                      <div>
+                        <p className="eyebrow">Scope of explanations</p>
+                        <h2 id="jurisdiction-title">Jurisdiction</h2>
+                      </div>
+                      <span className="iconChip peach">
+                        <Globe2 size={16} />
+                      </span>
+                    </div>
+                    <label className="field">
+                      Document jurisdiction
+                      <select
+                        value={state.jurisdiction}
+                        disabled={busy}
+                        onChange={(e) =>
+                          dispatch({
+                            type: 'patch',
+                            patch: { jurisdiction: e.target.value },
+                          })
+                        }
+                      >
+                        <option>United States</option>
+                        <option>Other / not specified</option>
+                      </select>
+                    </label>
+                    <p className="small">
+                      For other locations, explanations and neutral
+                      administrative steps only. Local legal processes are
+                      outside scope.
+                    </p>
+                  </section>
+                  <section
+                    className="card tint-eucalyptus"
+                    aria-labelledby="retention-title"
+                  >
+                    <div className="cardHead">
+                      <div>
+                        <p className="eyebrow">In memory only</p>
+                        <h2 id="retention-title">Session retention</h2>
+                      </div>
+                      <span className="iconChip eucalyptus">
+                        <LockKeyhole size={16} />
+                      </span>
+                    </div>
+                    <p>
+                      Documents, identifiers, letters, and audit events live
+                      only in this tab. Starting another document clears its
+                      content. Clearing this workspace also removes coarse
+                      session history.
+                    </p>
+                    <button
+                      className="secondary"
+                      onClick={() => setClear(true)}
+                      disabled={busy}
+                    >
+                      <Trash2 size={15} />
+                      Clear all session data
+                    </button>
+                    <p className="small">
+                      Downloaded copies and previously transmitted approved text
+                      cannot be recalled. App Check and Remote Config exchange
+                      service metadata, never your original document.
+                    </p>
+                  </section>
+                </div>
                 <SystemCheck />
               </div>
             </section>

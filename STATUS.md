@@ -1,6 +1,13 @@
 # PaperShield progress — November 30, 2026 (Dhaka)
 
-## Current release
+## Latest: Soft Intelligence redesign (local commit — NOT yet deployed)
+- Full visual/compositional redesign per the entrant's Soft Intelligence brief: Lilac & Eucalyptus / Midnight Pastel tokens, radius scale, Plus Jakarta Sans + Manrope + IBM Plex Mono, floating collapsible sidebar with sliding indicator, glass topbar with breadcrumbs and live local/cloud indicators, bento Overview, split-pane Flight Check with sticky approval rail, separate Intelligence / Action Center / Letter Studio compositions, Ledger with interactive zoned pipeline, Lab mode cards with measured latency bars, theme tiles in Settings. Native SVG/CSS charts with entrance animation and tooltips; reduced motion respected.
+- Functionality, inference, App Check, Remote Config, redaction, approval and restoration logic unchanged.
+- Verified: typecheck, lint, 120 unit tests, secret scan, production build; all 15 Playwright scenarios (axe serious/critical = 0, no overflow, all screens × both themes × 3 viewports). Fixture-build screenshots at 1920/1440/1280/768/390 in both themes: zero page overflow. Evidence: docs/images/soft-intelligence (labeled AUTOMATED TEST BUILD fixtures, not real inference).
+- Not yet done: Firebase Hosting redeploy, GitHub push, real-provider screenshots and walkthrough video with the new UI — awaiting entrant go-ahead.
+- Run npm scripts from PowerShell / uppercase D:\ path; Git Bash lowercase d: breaks Vitest.
+
+## Previous release
 The requested Complete Functional Dashboard Transformation is implemented and deployed. Live app: https://papershield-hybrid-2026.web.app. Source: https://github.com/joe4ffs/papershield. Firebase Hosting version **109fa84404333bb0**. Hosted HTML matches the verified build; root now returns `Cache-Control: no-cache`. No Vercel deployment is configured here.
 
 **Devpost submission and public video upload remain ON HOLD until the entrant approves.** Personal eligibility/registration remains unconfirmed. Repository and Hosting publication were explicitly authorized earlier; no further ordinary implementation approval is needed.
