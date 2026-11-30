@@ -1,6 +1,6 @@
 # PaperShield — draft submission text
 
-**Publication status:** not submitted. [Live app](https://papershield-hybrid-2026.web.app) and [public source](https://github.com/joe4ffs/papershield) are published. Public YouTube video and final checks remain pending.
+**Links:** [Live app](https://papershield-hybrid-2026.web.app) · [Source (Apache-2.0)](https://github.com/joe4ffs/papershield). Submission is the entrant's action.
 
 ## Inspiration / problem
 
@@ -21,15 +21,15 @@ PaperShield is a document-grounded paperwork action desk. Users add a bill or no
 | Offline/failed-cloud explanation | ONLY_ON_DEVICE | Approved redacted text; local resilience |
 | Development routing probes | PREFER_ON_DEVICE / ONLY_IN_CLOUD | Approved synthetic text; inspect actual source |
 
-All inference calls use `firebase/ai`. Runtime entry points are `src/ai/localRaw.ts` and `src/ai/cloudBoundary.ts`; `lanes.ts` constructs the SDK models. Actual response source is recorded independently of requested mode. Genuine `IN_CLOUD` and `ON_DEVICE` execution is recorded, including a networking-disabled local probe. Combined workflow and active model revision verification remain final gates.
+All inference calls use `firebase/ai`. Runtime entry points are `src/ai/localRaw.ts` and `src/ai/cloudBoundary.ts`; `lanes.ts` constructs the SDK models. Actual response source is recorded independently of requested mode. Genuine `IN_CLOUD` and `ON_DEVICE` execution is recorded in a single workflow, including a networking-disabled on-device explanation, as shown in the demo video.
 
 ## Other Firebase products
 
-App Check protects the AI service. Remote Config provides bounded settings and a cloud kill switch. Firebase Hosting is the prepared deployment target. Firestore and Auth are deliberately absent: there is no document account or database to compromise.
+App Check protects the AI service. Remote Config provides bounded settings and a cloud kill switch. Firebase Hosting serves the live app. Firestore and Auth are deliberately absent: there is no document account or database to compromise.
 
 ## How we built it
 
-React, TypeScript, Vite and CSS Modules form a quiet document workspace. PDF.js extracts text locally. Patterns and optional Nano detection create stable placeholders; local state retains the identity map. Zod validates structured responses. The original project began during the competition; Codex assisted implementation and testing under the entrant's specification. See the build disclosure in the repository.
+React, TypeScript, Vite and CSS Modules form a ten-screen privacy intelligence workspace with native SVG/CSS charts built from real session data. PDF.js extracts text locally. Patterns and optional Nano detection create stable placeholders; local state retains the identity map. Zod validates structured responses. The project began during the competition (November 27, 2026) with no pre-existing application code. AI coding assistants were used under the entrant's specification: OpenAI Codex for most implementation and testing, and Anthropic Claude Code for the final Soft Intelligence interface redesign, verification and demo-video production. See the build disclosure in the repository.
 
 ## Privacy engineering
 
@@ -39,11 +39,11 @@ Privacy is enforced at multiple points: the raw-only inference lane, human appro
 
 The deterministic pattern layer removed 27 of 34 labeled identifiers in three synthetic samples. On November 29, genuine on-device detection improved the combined result to 32/34: organizations 3/4 and people 9/10, with all 12 structured identifiers and eight addresses removed. Hardware: Windows, Intel i5-13420H, 16 GB RAM, RTX 3050 6 GB, Chrome 158. This small corpus is not a real-world accuracy or precision estimate. Two identifiers remained, reinforcing the need for human review; the capture omitted the incomplete-scan counter.
 
-The November 29 verification passed 110 unit tests and the production build; all eight browser scenarios passed with labeled fixtures. A genuine cloud workflow produced a letter and 14 verified quote links, with one approved request and no labeled synthetic identifiers in its URL, headers or body. App Check and Remote Config were verified at runtime. No real-world accuracy, Nano quality, user savings or outcome claims are made.
+The final November 30 verification passed 120 unit tests, the secret scan and the production build; all 15 browser scenarios passed with labeled fixtures, including accessibility (axe) and overflow checks across all screens, both themes and three viewports. A genuine cloud workflow produced a letter and 14 verified quote links, with one approved request and no labeled synthetic identifiers in its URL, headers or body. App Check and Remote Config were verified at runtime. No real-world accuracy, Nano quality, user savings or outcome claims are made.
 
 ## Challenges and limitations
 
-Current SDK details differ from older examples: response-source enum values are lowercase, and model/version configuration must be checked against installed types. Enabling APIs alone did not initialize the AI Logic backend configuration; runtime testing exposed and resolved that gap. Chrome automation defaults initially blocked model setup. An isolated D: profile and a real cold-start warm-up enabled successful local execution. Active model generation must still be reconciled with the rules before final submission; we do not infer “Nano 4” from an ON_DEVICE source alone.
+Current SDK details differ from older examples: response-source enum values are lowercase, and model/version configuration must be checked against installed types. Enabling APIs alone did not initialize the AI Logic backend configuration; runtime testing exposed and resolved that gap. Chrome automation defaults initially blocked model setup. An isolated D: profile and a real cold-start warm-up enabled successful local execution. On our test machine Chrome reported on-device model component version 4; we report the SDK's ON_DEVICE source and do not claim more than the browser exposes.
 
 The app supports administrative billing/denial and rental paperwork. It does not diagnose, establish legal rights, calculate legal deadlines or promise successful appeals. The network audit covers application fetch traffic, not a compromised browser or OS. Image/scanned-PDF ingestion and conversational follow-up are not currently part of the verified release.
 

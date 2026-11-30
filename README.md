@@ -6,7 +6,7 @@ PaperShield is a private document desk for people trying to understand a US medi
 
 [**Open PaperShield**](https://papershield-hybrid-2026.web.app) · [Source on GitHub](https://github.com/joe4ffs/papershield)
 
-**Development status:** genuine Firebase AI Logic local-to-cloud workflows and a complete networking-disabled local analysis have succeeded on the synthetic corpus. The entrant confirmed hosted App Check and a Cloud result in normal Chrome. The November 30 interface uses the Confidential Editorial and Obsidian Vault themes, with preserved approval and privacy controls. Model observations and evaluation limitations are recorded in [testing evidence](docs/TESTING.md). Public video and Devpost submission remain on hold at the entrant's request. See [STATUS.md](STATUS.md) and [submission checklist](docs/SUBMISSION_CHECKLIST.md).
+**Status:** genuine Firebase AI Logic hybrid workflows run end to end on the fictional sample corpus: on-device identity detection, approved cloud reasoning, and a networking-disabled on-device fallback. The November 30 release uses the Soft Intelligence interface (Lilac & Eucalyptus / Midnight Pastel). Verification: 120 unit tests, 15 browser scenarios with accessibility checks, secret scan and production build. Demo video: see the Devpost submission. Model observations and limitations are in [testing evidence](docs/TESTING.md); see also [STATUS.md](STATUS.md).
 
 ## Why hybrid
 
