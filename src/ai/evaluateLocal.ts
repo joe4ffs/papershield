@@ -36,8 +36,10 @@ export async function evaluateLocal(
     const text = await documentResponse.text();
     const truth = truthSchema.parse(await truthResponse.json());
     const patterns = detectPatterns(text);
-    const local = await detectLocal(text, (message) =>
-      onProgress(`${id}: ${message}`),
+    const local = await detectLocal(
+      text,
+      (message) => onProgress(`${id}: ${message}`),
+      'diagnostic',
     );
     if (local.incomplete) result.incompleteSamples++;
     const patternText = redact(

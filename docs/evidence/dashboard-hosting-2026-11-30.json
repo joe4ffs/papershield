@@ -1,0 +1,41 @@
+{
+  "at": "2026-11-30T03:25:22.300Z",
+  "origin": "https://papershield-hybrid-2026.web.app",
+  "httpStatus": 200,
+  "cacheControl": "no-cache",
+  "htmlMatchesVerifiedBuild": true,
+  "indexSha256": "0f9e51fffe662b73873bf72b66229c240a3f4095d138e61a7fc82281f6289c1d",
+  "assets": [
+    {
+      "path": "/assets/index-EYyZLsfn.js",
+      "status": 200
+    },
+    {
+      "path": "/assets/index-FzCIVIuY.css",
+      "status": 200
+    },
+    {
+      "path": "/appearance.js",
+      "status": 200
+    },
+    {
+      "path": "/favicon.svg",
+      "status": 200
+    },
+    {
+      "path": "/licenses/Manrope-OFL.txt",
+      "status": 200
+    }
+  ],
+  "navigationScreens": 10,
+  "lightPalette": {
+    "background": "#f3efe6",
+    "accent": "#792f43"
+  },
+  "darkPreferenceSurvivedReload": true,
+  "productionLabButtons": 4,
+  "directRouteApprovalGuard": true,
+  "hostedSampleAndPatternReview": true,
+  "appCheckOrCloudInferenceRetested": false,
+  "hostingVersion": "109fa84404333bb0"
+}

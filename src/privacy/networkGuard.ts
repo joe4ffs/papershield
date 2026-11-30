@@ -1,7 +1,13 @@
 import { isAIEndpoint } from '../config/endpoints';
-import { ledger } from './audit';
+import { ledger, notifyAudit } from './audit';
 import { assertApproved, type ApprovedPayload } from './leakCheck';
-let active: { payload: ApprovedPayload; prompt: string } | undefined;
+let active:
+  | {
+      payload: ApprovedPayload;
+      prompt: string;
+      scope: 'document' | 'diagnostic';
+    }
+  | undefined;
 let installed = false;
 export function installNetworkGuard() {
   if (installed) return;
@@ -21,10 +27,12 @@ export function installNetworkGuard() {
       path: ai ? url.pathname : '[metadata request]',
       method: init?.method ?? request?.method ?? 'GET',
       aiEndpoint: ai,
+      scope: active?.scope,
       approvedHash: ai ? active?.payload.sha256 : undefined,
       blocked,
     };
     ledger.push(entry);
+    notifyAudit();
     if (blocked) throw new Error('PrivacyTripwireError');
     if (ai && active) {
       const body =
@@ -76,12 +84,13 @@ export async function withApprovedNetwork<T>(
   payload: ApprovedPayload,
   prompt: string,
   run: () => Promise<T>,
+  scope: 'document' | 'diagnostic' = 'document',
 ) {
   assertApproved(payload);
   if (active) throw new Error('Inference already running');
   if (!prompt.includes(payload.text))
     throw new Error('Approved document missing from prompt');
-  active = { payload, prompt };
+  active = { payload, prompt, scope };
   try {
     return await run();
   } finally {

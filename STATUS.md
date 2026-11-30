@@ -1,31 +1,38 @@
 # PaperShield progress — November 30, 2026 (Dhaka)
 
-## Current request
-Entrant requested the Confidential Intelligence / Private Document Atelier UI transformation after pausing submission. Implementation resumed for this redesign; **do not submit to Devpost or upload a public video until the entrant approves**. Eligibility/registration remains unconfirmed. Existing repository and Hosting publication were explicitly approved.
+## Current release
+The requested Complete Functional Dashboard Transformation is implemented and deployed. Live app: https://papershield-hybrid-2026.web.app. Source: https://github.com/joe4ffs/papershield. Firebase Hosting version **109fa84404333bb0**. Hosted HTML matches the verified build; root now returns `Cache-Control: no-cache`. No Vercel deployment is configured here.
 
-## Working product
-- Text/text-PDF intake, three synthetic samples, deterministic patterns plus real local detection, Flight Check with manual review/disclosure gates, immutable approved payloads, exact request guard, evidence-linked cloud results, editable locally restored letter, offline local analysis and Proof of Privacy.
-- All inference uses firebase/ai. No document database, account, analytics, raw-cloud fallback or production mocks. Optional image/scanned-PDF, follow-up, sender tagging and residual hints were cut per the build plan.
-- Firebase AI Logic Gemini Developer API, enforced App Check, Enterprise production provider and Remote Config configured. Root .env.local ignored. Billing disabled at last verification.
-- Public app: https://papershield-hybrid-2026.web.app; public source: https://github.com/joe4ffs/papershield. Entrant reported production App Check Verified and a Cloud result. Automated production profile is rejected; no attestation bypass used.
+**Devpost submission and public video upload remain ON HOLD until the entrant approves.** Personal eligibility/registration remains unconfirmed. Repository and Hosting publication were explicitly authorized earlier; no further ordinary implementation approval is needed.
 
-## Redesign and verification
-- Safe baseline commit 10f8fa2, tag ui-baseline-2026-11-30, created after full verification and secret scan.
-- New semantic palettes, original SVG identity, locally bundled Instrument Serif/Manrope/IBM Plex Mono and included font licenses. System-aware, persisted appearance only; documents remain in memory.
-- Document-centered intake; annotated original/outbound Flight Check with visible approval boundary; editorial analysis and correspondence editor; session receipt, actual source timeline and exact payload views.
-- Latest verify passed 110 unit tests, TypeScript, lint, secret scan and production build. All 10 browser tests passed, including theme/storage and existing privacy regressions.
-- 24 layout/accessibility combinations: four major screens, two themes, desktop/tablet/mobile. No serious/critical axe findings remained; page overflow checks passed. Actual rendered screenshots were reviewed. UI fixture screenshots remain labeled and separate from real-model presentation images.
-- Before redesign, Chrome's Gemma 4/v4 flag downloaded gemma4_component 2026.11.3.1140. All three real hybrid workflows passed; the bill was fully offline with zero AI requests. See docs/evidence/hybrid-v4-workflow-2026-11-30.json. Earlier v3 evidence is preserved separately. Do not infer model generation solely from ON_DEVICE.
-- New-backend evaluation captured 31/34 combined versus 27/34 patterns; incomplete-scan metadata omitted. Earlier v3 evaluation was 32/34. Neither is representative accuracy or precision.
-- Genuine post-redesign capture passed: local classification/detection ON_DEVICE, cloud analysis IN_CLOUD (3,896 ms), two manual redactions, no request before approval, one approved AI request, zero labeled identifiers in tested request URL/headers/body, and Proof PASS. 25 actual synthetic screenshots and a sanitized manifest are in docs/images/redesign. Main screenshots visually inspected; fixture review images remain separate.
+## Implemented
+- Ten working screens: Overview, New Document, Document Sessions, Flight Check, Document Intelligence, Action Center, Letter Studio, Privacy Ledger, Hybrid AI Lab and Settings.
+- Collapsible desktop sidebar, mobile navigation, breadcrumbs, Confidential Editorial / Obsidian Vault tokens and self-hosted Instrument Serif / Manrope / IBM Plex Mono.
+- Direct one-click approval after inline provider disclosure and explicit review/disclosure acknowledgements. Persistent processing/error feedback and review-before-retry. The earlier reported backend failure was not reproduced; real inference worked through the old redundant second dialog.
+- In-memory document, task completion, letter edits/review and coarse session metadata. Raw/redaction edits invalidate stale results. Starting a new document removes its content; Clear also removes history. Only theme preference persists.
+- Compact TXT/text-PDF intake; searchable/category-filtered Flight Check, coordinated scrolling and review-decision shortcut; actual-data charts, quoted-amount table and task progress; editable/exportable correspondence.
+- Genuine scoped diagnostic and document audit events, approval snapshots, privacy self-check, and event-driven hybrid pipeline. Existing exact-prompt request guard, local-only raw lane, App Check and Remote Config remain in place. No production mocks or document backend.
 
-## Remaining
-- Tested redesign is live on Firebase Hosting version 72957e7756a6aa93. Public HTML matched the tested dist exactly; both palettes, persisted dark preference and font/license assets passed hosted checks. See docs/evidence/ui-hosting-2026-11-30.json. Root HTML has a one-hour cache policy; existing tabs may need Ctrl+Shift+R. No Vercel deployment is configured in this project.
-- Final model-name attribution, full evaluation metadata and final submission documents still need review. Video has not been recorded/uploaded. .local/record-demo.cjs is prepared, FFmpeg installed and checksum verified under .local.
-- Devpost and public video remain held. Internal target November 30 18:00 Dhaka; hard deadline December 1 04:00 Dhaka. Keep Hosting live through December 16.
+## Verification and evidence
+- Latest verify: **120 unit tests across nine files**, typecheck, lint, secret scan and production build passed.
+- All **15 browser scenarios** passed across the final full run and a focused rerun correcting one test selector. The matrix covers all ten screens × two themes × three viewports: **60 combinations**, no serious/critical axe issues or page-wide overflow remaining. Search/filter, coordinated scroll, approval gates, state persistence, export, errors, offline fixtures and clear/load races are covered.
+- Three genuine dashboard workflows passed: insurance denial, medical bill and rental notice. Each used actual ON_DEVICE classification/detection and one IN_CLOUD reasoning request. Zero AI requests before approval, zero labeled synthetic identifiers in captured request URL/headers/body, and privacy self-check PASS. Manual review corrected omissions; automatic detection is not complete.
+- Rental notice reasoning also passed with browser networking disabled: ON_DEVICE, zero additional cloud requests. All four real Lab modes succeeded with recorded actual sources; document self-check passed afterward with diagnostics separated.
+- Runtime evidence: docs/evidence/dashboard-runtime-2026-11-30.json. Thirty-three real-provider synthetic screenshots: docs/images/dashboard/manifest.json. Fixture layout evidence is separately identified in docs/evidence/dashboard-testing-2026-11-30.json.
+- Hosted verification: docs/evidence/dashboard-hosting-2026-11-30.json. HTTP/assets, build digest, all ten navigation screens, persisted theme, four genuine Lab controls, sample intake and approval guards passed. Current instrumented real AI tests used development App Check; earlier hosted App Check and Cloud results were confirmed by the entrant in normal Chrome. Automated production profiles can be rejected.
+- Production App Check reconfirmed ENFORCED with the existing Enterprise domain registration and 0.5 threshold. Billing reconfirmed disabled. CSP remains report-only.
+- Exact walkthrough: USER_TESTING_GUIDE.md. Technical evidence/caveats: docs/TESTING.md. AI assistance disclosure: docs/HACKATHON_BUILD_SUMMARY.md.
+
+## Remaining submission work / limits
+- No public video recorded/uploaded or Devpost submission made. Entrant must review final statements and confirm eligibility before submission resumes.
+- Preserve qualified model attribution: Chrome showed Gemma 4/v4 component 2026.11.3.1140; SDK ON_DEVICE alone does not prove a particular marketing generation. Earlier v3 evidence is archived separately.
+- Real invalid-output recovery and sustained free-tier quota behavior are not exhaustively tested. Detection and AI interpretation can be wrong. No anonymity, financial outcome, accuracy, latency benchmark or award guarantee is made.
+- Optional scanned-PDF/image ingestion, chat follow-ups, sender tagging, residual hints, PWA and Chrome extension remain cut; none is advertised as functioning.
+- Internal submission target: November 30 18:00 Dhaka; hard deadline December 1 04:00 Dhaka. Keep Hosting available through December 16.
 
 ## Resume safely
-- Main Vite dev port 5173, fixture server 5174. Serialize heavy browser/model checks on this 16 GB machine. Dedicated D: Chrome profile only; personal data untouched.
-- Firebase helpers .local/configure-firebase.cjs and .local/firebase-run.mjs; XDG_CONFIG_HOME=.local/config. Never print environments, SDK config, auth stores, debug tokens or credential logs.
-- .local, .env*, profiles and dist stay uncommitted. Run check:secrets before every commit. Development server denies .local and .env access (403 verified).
-- Read docs/PAPERSHIELD_BUILD_PLAN.md, docs/DECISIONS.md and docs/TESTING.md for retained requirements and evidence caveats.
+- Checkpoints: `dashboard-baseline-2026-11-30` at 9d2a318; earlier `ui-baseline-2026-11-30` at 10f8fa2.
+- Dedicated D: Chrome profile only; personal data untouched. Serialize heavy model/browser checks on this 16 GB machine. Model/UI timeout does not cancel underlying native Chrome execution.
+- Main dev server 5173; fixture server 5174; clean real-provider verification server 5175. After HMR, instrument the actual timestamped audit module or use a clean server; unversioned dynamic imports can create a separate audit instance.
+- Firebase helpers in .local; XDG_CONFIG_HOME=.local/config. Never print environment values, credential stores or debug tokens. .local/.env*/profiles/dist remain ignored; dev server denies .local and .env reads.
+- Latest real runner: .local/verify-dashboard.cjs; hosted runner: .local/verify-dashboard-hosting.mjs. Run secret scanning before every commit.

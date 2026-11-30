@@ -17,7 +17,7 @@ Hybrid inference is the privacy architecture, not just a speed setting.
 | Local classification and identity detection | `ONLY_ON_DEVICE` | Original text | No cloud fallback for raw content |
 | Main analysis | `PREFER_IN_CLOUD` | Explicitly approved redacted text | Structured reasoning; SDK source is recorded |
 | Offline/failed-cloud explanation | `ONLY_ON_DEVICE` | Approved redacted text | Honest local fallback when a model is ready |
-| Local-first/cloud-only Lab probes | `PREFER_ON_DEVICE` / `ONLY_IN_CLOUD` | Approved synthetic text | Inspect routing during development |
+| Local-first/cloud-only Lab probes | `PREFER_ON_DEVICE` / `ONLY_IN_CLOUD` | Approved synthetic text | Inspect routing in Hybrid AI Lab |
 
 ```mermaid
 flowchart LR
@@ -36,9 +36,11 @@ The placeholder map exists only in JavaScript memory. There is no document backe
 
 ## Product experience
 
-[Flight Check — light](docs/images/redesign/flight-check-light.png) · [Obsidian Vault](docs/images/redesign/flight-check-dark.png) · [Intelligence brief](docs/images/redesign/intelligence-brief-light.png) · [Privacy receipt](docs/images/redesign/privacy-receipt-dark.png)
+The dashboard organizes ten working screens around one in-memory document session: Overview, New Document, Document Sessions, Flight Check, Document Intelligence, Action Center, Letter Studio, Privacy Ledger, Hybrid AI Lab, and Settings. Navigation preserves task completion and letter edits; changing raw text or redactions invalidates previous results. Analytics use actual detected identifiers, successful SDK-reported executions, approved character counts, and task choices. No privacy score or invented history is shown. [Complete user testing guide](USER_TESTING_GUIDE.md).
 
-These are actual application captures from a synthetic-document session with genuine Firebase local and cloud inference. [Capture manifest and runtime evidence](docs/images/redesign/manifest.json) distinguish this run from fixture-based layout tests.
+[Overview](docs/images/dashboard/overview-analytics-dark.png) · [Flight Check](docs/images/dashboard/flight-check-light.png) · [Intelligence brief](docs/images/dashboard/insurance-denial-intelligence-light.png) · [Action Center](docs/images/dashboard/action-center-dark.png) · [Letter Studio](docs/images/dashboard/letter-studio-light.png) · [Privacy Ledger](docs/images/dashboard/privacy-ledger-dark.png)
+
+These are actual dashboard captures from synthetic-document sessions with genuine Firebase local and cloud inference. [Capture manifest and runtime evidence](docs/images/dashboard/manifest.json) distinguish this run from fixture-based layout tests.
 
 [View a genuine cloud-generated action plan](docs/images/cloud-results.png) from the synthetic denial sample. [Sanitized runtime evidence](docs/evidence/cloud-workflow-2026-11-28.json) records its source, approval hash, request count and privacy checks.
 
@@ -68,7 +70,7 @@ In development, the Firebase App Check SDK generates its own debug token. Regist
 
 For local AI, follow the [Firebase hybrid setup](https://firebase.google.com/docs/ai-logic/hybrid/web/get-started) and [Chrome hardware guidance](https://developer.chrome.com/docs/ai/get-started). The documented minimum is Chrome Desktop 139; current browser flags can change. Chrome lists 22 GB free on the profile volume and either a qualifying GPU or CPU configuration. Click **Enable private mode** to invoke the Firebase SDK's model initializer from a user gesture.
 
-Open `http://127.0.0.1:5173/#lab` in development for real synthetic SDK probes. No result is prefilled. A valid hybrid demonstration requires observed `ON_DEVICE` and `IN_CLOUD` responses, not merely availability or imported dependencies.
+Open **Hybrid AI Lab** (`/#lab`) for real synthetic SDK probes. It is available in the dashboard and uses the same enforced boundaries. Diagnostic requests are explicitly separated from document approvals and analytics. No result is prefilled. A valid hybrid demonstration requires observed `ON_DEVICE` and `IN_CLOUD` responses, not merely availability or imported dependencies.
 
 ## Where Firebase AI Logic is called
 

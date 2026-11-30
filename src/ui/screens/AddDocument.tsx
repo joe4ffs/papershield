@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   FileText,
   Upload,
@@ -10,6 +10,7 @@ import {
 import { useStore } from '../../state/store';
 import { MAX_DOCUMENT_CHARS, MAX_FILE_BYTES } from '../../config/app';
 import { SystemCheck } from './SystemCheck';
+import { clearAudit, recordWorkflow } from '../../privacy/audit';
 import styles from './Desk.module.css';
 export function AddDocument({
   onScan,
@@ -22,8 +23,28 @@ export function AddDocument({
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
-  const setText = (raw: string) =>
-    dispatch({ type: 'patch', patch: { raw }, session: state.session });
+  const mounted = useRef(true);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
+  const setText = (raw: string, synthetic = false) => {
+    if (!mounted.current) return false;
+    if (raw !== state.raw) clearAudit();
+    dispatch({
+      type: 'patch',
+      patch: { raw, synthetic },
+      session: state.session,
+    });
+    if (raw)
+      recordWorkflow(
+        'Local document text',
+        `${raw.length} characters loaded or edited in this browser. ${synthetic ? 'Fictional sample.' : 'User-provided text.'} No cloud extraction.`,
+      );
+    return true;
+  };
   async function sample(id: string) {
     setError('');
     setLoading(true);
@@ -32,7 +53,7 @@ export function AddDocument({
         signal: AbortSignal.timeout(15000),
       });
       if (!r.ok) throw new Error();
-      setText(await r.text());
+      if (!setText(await r.text(), true)) return;
       dispatch({
         type: 'patch',
         session: state.session,
@@ -79,11 +100,7 @@ export function AddDocument({
       <section className={styles.intro}>
         <div>
           <p className="eyebrow">01 / Private intake</p>
-          <h1>
-            Paperwork, made clear.
-            <br />
-            <em>Personal details, kept here.</em>
-          </h1>
+          <h1>New document.</h1>
         </div>
         <div>
           <p className={styles.lead}>
@@ -169,6 +186,22 @@ export function AddDocument({
             </div>
             <div className="fieldRow">
               <label>
+                Jurisdiction
+                <select
+                  disabled={busy || loading}
+                  value={state.jurisdiction}
+                  onChange={(e) =>
+                    dispatch({
+                      type: 'patch',
+                      patch: { jurisdiction: e.target.value },
+                    })
+                  }
+                >
+                  <option>United States</option>
+                  <option>Other / not specified</option>
+                </select>
+              </label>
+              <label>
                 Document type
                 <select
                   disabled={busy || loading}
@@ -245,6 +278,7 @@ export function AddDocument({
             ].map(([id, title, detail]) => (
               <button
                 key={id}
+                data-sample={id}
                 className={styles.sample}
                 onClick={() => void sample(id!)}
                 disabled={busy || loading}

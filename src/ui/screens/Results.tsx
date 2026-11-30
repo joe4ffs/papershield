@@ -6,20 +6,36 @@ import { rehydrate } from '../../privacy/rehydrate';
 import { SourceBadge } from '../components/SourceBadge';
 import { Modal } from '../components/Modal';
 import styles from './Desk.module.css';
-export function Results() {
-  const { state } = useStore();
+export function Results({
+  view = 'intelligence',
+}: {
+  view?: 'intelligence' | 'actions' | 'letter';
+}) {
+  const { state, dispatch } = useStore();
   const outcome = state.outcome;
   const data = outcome?.data;
   const map = useMemo(
     () => redact(state.raw, state.detections).map,
     [state.raw, state.detections],
   );
-  const [restore, setRestore] = useState(true);
+  const restore = state.restoreLetter ?? true;
+  const setRestore = (value: boolean) =>
+    dispatch({
+      type: 'patch',
+      patch: { restoreLetter: value, letterReviewed: false },
+    });
   const originalLetter = data?.letter
     ? `${data.letter.subject}\n\n${data.letter.body}`
     : '';
-  const [letter, setLetter] = useState(originalLetter);
-  const [reviewed, setReviewed] = useState(false);
+  const letter = state.letterDraft ?? originalLetter;
+  const setLetter = (value: string) =>
+    dispatch({
+      type: 'patch',
+      patch: { letterDraft: value, letterReviewed: false },
+    });
+  const reviewed = state.letterReviewed ?? false;
+  const setReviewed = (value: boolean) =>
+    dispatch({ type: 'patch', patch: { letterReviewed: value } });
   const [message, setMessage] = useState('');
   const [quote, setQuote] = useState<string>();
   const rendered = restore ? rehydrate(letter, map).text : letter;
@@ -29,6 +45,15 @@ export function Results() {
     validation.unresolved.length === 0 &&
     validation.fill.length === 0;
   const display = (text: string) => rehydrate(text, map).text;
+  const amounts = (data?.findings ?? []).flatMap((f) => {
+    if (!f.evidence?.verified) return [];
+    const values = [
+      ...new Set(f.value.match(/[$€£]\s?\d[\d,]*(?:\.\d{2})?/g) ?? []),
+    ];
+    return values
+      .filter((value) => f.evidence!.quote.includes(value))
+      .map((value) => ({ label: f.label, value, evidence: f.evidence }));
+  });
   async function copy(text: string) {
     try {
       await navigator.clipboard.writeText(text);
@@ -53,11 +78,24 @@ export function Results() {
   }
   if (!outcome) return null;
   return (
-    <section>
+    <section className={`resultsWorkspace results-${view}`}>
       <div className="pageIntro">
         <div>
-          <p className="eyebrow">03 / Your intelligence brief</p>
-          <h1>Your next move.</h1>
+          <p className="eyebrow">
+            Intelligence /{' '}
+            {view === 'letter'
+              ? 'Correspondence'
+              : view === 'actions'
+                ? 'Next steps'
+                : 'Document brief'}
+          </p>
+          <h1>
+            {view === 'letter'
+              ? 'Letter Studio.'
+              : view === 'actions'
+                ? 'Action Center.'
+                : 'Your next move.'}
+          </h1>
         </div>
         <p>
           Check the facts, choose your next step, and make the draft your own.
@@ -70,9 +108,9 @@ export function Results() {
         </span>
         {data && (
           <nav aria-label="In this brief">
-            <a href="#findings">Findings</a>
-            <a href="#action-plan">Action plan</a>
-            {data.letter && <a href="#draft-letter">Draft letter</a>}
+            <a href="#intelligence">Findings</a>
+            <a href="#actions">Action plan</a>
+            {data.letter && <a href="#letter">Draft letter</a>}
           </nav>
         )}
       </div>
@@ -103,6 +141,60 @@ export function Results() {
             <p className="eyebrow">Read this first / AI interpretation</p>
             <p>{display(data.summary)}</p>
           </section>
+          {view === 'intelligence' && amounts.length > 0 && (
+            <section className="documentAmounts">
+              <p className="eyebrow">Amounts in the document</p>
+              <h2>Numbers you can trace.</h2>
+              <p className="small">
+                Each amount occurs in a verified supporting quote. Labels are AI
+                interpretations; these amounts are not estimates or added
+                together.
+              </p>
+              <div className="amountTable">
+                <table>
+                  <caption>Quoted financial figures</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Finding</th>
+                      <th scope="col">Quoted amount</th>
+                      <th scope="col">Evidence</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {amounts.map((a, i) => (
+                      <tr key={i}>
+                        <td>{display(a.label)}</td>
+                        <td className="mono">{a.value}</td>
+                        <td>{evidence(a.evidence)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )}
+          {view === 'actions' && data.actionPlan.length > 0 && (
+            <section className="actionProgress">
+              <div>
+                <p className="eyebrow">Your progress</p>
+                <h2>
+                  {state.completedActions?.length ?? 0} of{' '}
+                  {data.actionPlan.length} tasks complete
+                </h2>
+                <progress
+                  aria-label="Task completion"
+                  value={state.completedActions?.length ?? 0}
+                  max={data.actionPlan.length}
+                />
+              </div>
+              <p className="small">
+                Priorities are suggested by AI. Check document-linked evidence
+                before acting. Marking a task complete records your choice in
+                this tab.
+              </p>
+              <a href="#letter">Open Letter Studio →</a>
+            </section>
+          )}
           <div className={styles.resultsGrid}>
             <div>
               <section className="resultSection" id="findings">
@@ -136,9 +228,30 @@ export function Results() {
                     {data.actionPlan.map((a, i) => (
                       <li key={i}>
                         <label className="check">
-                          <input type="checkbox" />
+                          <input
+                            type="checkbox"
+                            checked={(state.completedActions ?? []).includes(i)}
+                            onChange={(e) =>
+                              dispatch({
+                                type: 'patch',
+                                patch: {
+                                  completedActions: e.target.checked
+                                    ? [...(state.completedActions ?? []), i]
+                                    : (state.completedActions ?? []).filter(
+                                        (n) => n !== i,
+                                      ),
+                                },
+                              })
+                            }
+                          />
                           <strong>{display(a.title)}</strong>
                         </label>
+                        <span className="taskPriority">
+                          Priority {a.priority} ·{' '}
+                          {a.evidence?.verified
+                            ? 'Document-linked'
+                            : 'Suggested'}
+                        </span>
                         <p>{display(a.detail)}</p>
                         {evidence(a.evidence)}
                       </li>
@@ -151,7 +264,7 @@ export function Results() {
                   </p>
                 )}
               </section>
-              <section className="resultSection">
+              <section className="resultSection issuesSection">
                 <h2>
                   <span className="sectionNumber" aria-hidden="true">
                     03
@@ -268,6 +381,11 @@ export function Results() {
                     complete any fill-in fields before using it.
                   </p>
                   <p className="mono">Draft / Not sent</p>
+                  <p>
+                    {state.letterDraft !== undefined
+                      ? 'Edited by you · changes held in this tab'
+                      : 'AI-generated draft · not yet edited'}
+                  </p>
                 </aside>
                 <div>
                   <label htmlFor="letter">Review and edit before using</label>
@@ -300,6 +418,14 @@ export function Results() {
                     />
                     I reviewed this letter and checked its claims
                   </label>
+                  <details className="letterPreview">
+                    <summary>Preview final correspondence</summary>
+                    <pre className="wrap">{rendered}</pre>
+                    <p className="small">
+                      Local preview only. Typed details remain in your edited
+                      draft even if automatic restoration is turned off.
+                    </p>
+                  </details>
                   <div className="buttonRow">
                     <button
                       className="primary"
@@ -334,6 +460,17 @@ export function Results() {
                 </div>
               </div>
             </section>
+          )}
+          {view === 'letter' && !data.letter && (
+            <div className="emptyWorkspace">
+              <h2>No letter in this response</h2>
+              <p>
+                This analysis did not include correspondence. On-device
+                explanations are deliberately simpler. You can use the questions
+                and next steps in Action Center.
+              </p>
+              <a href="#actions">Open Action Center</a>
+            </div>
           )}
         </>
       )}

@@ -10,8 +10,9 @@ import { useStore } from '../../state/store';
 import { redact } from '../../privacy/redact';
 import { detection } from '../../privacy/patterns';
 import { mergeDetections, selectedSpans } from '../../privacy/merge';
-import { Modal } from '../components/Modal';
 import { DocumentText } from '../components/DocumentText';
+import { recordWorkflow } from '../../privacy/audit';
+import { categoryNames } from '../dashboard/metrics';
 import styles from './Desk.module.css';
 export function FlightCheck({
   onApprove,
@@ -23,10 +24,24 @@ export function FlightCheck({
   const { state, dispatch } = useStore();
   const [reviewed, setReviewed] = useState(false);
   const [exposed, setExposed] = useState(false);
-  const [notice, setNotice] = useState(false);
   const [manual, setManual] = useState('');
   const [message, setMessage] = useState('');
+  const [search, setSearch] = useState('');
+  const [category, setCategory] = useState('all');
+  const [sync, setSync] = useState(true);
   const rawRef = useRef<HTMLPreElement>(null);
+  const outboundRef = useRef<HTMLPreElement>(null);
+  const syncing = useRef(false);
+  function syncScroll(from: HTMLPreElement, to: HTMLPreElement | null) {
+    if (!sync || !to || syncing.current) return;
+    syncing.current = true;
+    to.scrollTop =
+      (from.scrollTop / Math.max(1, from.scrollHeight - from.clientHeight)) *
+      (to.scrollHeight - to.clientHeight);
+    requestAnimationFrame(() => {
+      syncing.current = false;
+    });
+  }
   const doc = useMemo(
     () => redact(state.raw, state.detections),
     [state.raw, state.detections],
@@ -37,6 +52,10 @@ export function FlightCheck({
     setReviewed(false);
     setExposed(false);
     dispatch({ type: 'patch', patch: { detections } });
+    recordWorkflow(
+      'Redaction selection changed',
+      `${detections.filter((d) => d.enabled).length} selected identifiers. Previous results invalidated; review is required again.`,
+    );
   }
   function add(value: string) {
     if (busy) return;
@@ -112,6 +131,26 @@ export function FlightCheck({
           <Cloud size={14} /> Cloud only after approval
         </span>
       </div>
+      <div className="flightTools">
+        <button
+          className="textButton"
+          onClick={() =>
+            document
+              .getElementById('flight-approval')
+              ?.scrollIntoView({ block: 'center' })
+          }
+        >
+          Jump to review decision ↓
+        </button>
+        <label className="check scrollControl">
+          <input
+            type="checkbox"
+            checked={sync}
+            onChange={(e) => setSync(e.target.checked)}
+          />
+          Coordinate document scrolling
+        </label>
+      </div>
       <div className={styles.reviewPanes}>
         <section className={styles.paperPane}>
           <div className={styles.paneHead}>
@@ -125,6 +164,7 @@ export function FlightCheck({
             tabIndex={0}
             aria-label="Original document"
             ref={rawRef}
+            onScroll={(e) => syncScroll(e.currentTarget, outboundRef.current)}
             className={styles.document}
           >
             {fragments}
@@ -168,6 +208,8 @@ export function FlightCheck({
             tabIndex={0}
             aria-label="Approved document preview"
             data-testid="outbound"
+            ref={outboundRef}
+            onScroll={(e) => syncScroll(e.currentTarget, rawRef.current)}
             className={styles.document}
           >
             <DocumentText
@@ -190,6 +232,31 @@ export function FlightCheck({
           </h2>
           <span className="small">Uncheck only what you intend to share</span>
         </div>
+        <div className="identifierFilters">
+          <label>
+            Search identifiers
+            <input
+              type="search"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search a detail or placeholder"
+            />
+          </label>
+          <label>
+            Identifier category
+            <select
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+            >
+              <option value="all">All categories</option>
+              {[...new Set(state.detections.map((d) => d.type))].map((type) => (
+                <option key={type} value={type}>
+                  {categoryNames[type] ?? type}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
         {state.detections.length === 0 && (
           <p>
             No patterns found. This does not mean the document contains no
@@ -197,36 +264,44 @@ export function FlightCheck({
           </p>
         )}
         <div className={styles.detectionGrid}>
-          {state.detections.map((d) => (
-            <label className={styles.detection} key={d.id}>
-              <input
-                type="checkbox"
-                disabled={busy}
-                aria-label={`Redact ${d.placeholder}`}
-                checked={d.enabled}
-                onChange={() =>
-                  changed(
-                    state.detections.map((x) =>
-                      x.id === d.id ? { ...x, enabled: !x.enabled } : x,
-                    ),
-                  )
-                }
-              />
-              <span>
-                <strong>{d.value}</strong>
-                <small>
-                  {d.placeholder} ·{' '}
-                  {d.source === 'local_ai'
-                    ? 'Local AI'
-                    : d.source === 'user'
-                      ? 'You'
-                      : 'Pattern'}{' '}
-                  · {d.occurrences.length} match
-                  {d.occurrences.length === 1 ? '' : 'es'}
-                </small>
-              </span>
-            </label>
-          ))}
+          {state.detections
+            .filter(
+              (d) =>
+                (category === 'all' || d.type === category) &&
+                `${d.value} ${d.placeholder}`
+                  .toLowerCase()
+                  .includes(search.toLowerCase()),
+            )
+            .map((d) => (
+              <label className={styles.detection} key={d.id}>
+                <input
+                  type="checkbox"
+                  disabled={busy}
+                  aria-label={`Redact ${d.placeholder}`}
+                  checked={d.enabled}
+                  onChange={() =>
+                    changed(
+                      state.detections.map((x) =>
+                        x.id === d.id ? { ...x, enabled: !x.enabled } : x,
+                      ),
+                    )
+                  }
+                />
+                <span>
+                  <strong>{d.value}</strong>
+                  <small>
+                    {d.placeholder} ·{' '}
+                    {d.source === 'local_ai'
+                      ? 'Local AI'
+                      : d.source === 'user'
+                        ? 'You'
+                        : 'Pattern'}{' '}
+                    · {d.occurrences.length} match
+                    {d.occurrences.length === 1 ? '' : 'es'}
+                  </small>
+                </span>
+              </label>
+            ))}
         </div>
         <div className={styles.manual}>
           <label htmlFor="manual-redaction">
@@ -253,10 +328,18 @@ export function FlightCheck({
           {message}
         </p>
       </section>
-      <section className={styles.approval}>
+      <section
+        id="flight-approval"
+        className={`${styles.approval} stickyApproval`}
+      >
         <div>
           <ShieldCheck size={26} />
           <h2>You control the departure.</h2>
+          <p>
+            Approve &amp; send starts analysis through Google’s Gemini API using
+            Firebase AI Logic. Only the reviewed text, including any details you
+            leave visible, is sent. Your original and identity map stay here.
+          </p>
           <p>
             Automatic detection can miss things. Removing identifiers does not
             guarantee anonymity; context can still identify someone.
@@ -287,7 +370,7 @@ export function FlightCheck({
           <button
             className="primary"
             disabled={!reviewed || (disabled > 0 && !exposed) || busy}
-            onClick={() => setNotice(true)}
+            onClick={() => onApprove(false)}
           >
             Approve & send
           </button>
@@ -300,36 +383,6 @@ export function FlightCheck({
           </button>
         </div>
       </section>
-      {notice && (
-        <Modal
-          title="Approve this cloud request"
-          onClose={() => setNotice(false)}
-        >
-          <p>
-            The reviewed text will be processed by Google’s Gemini API through
-            Firebase AI Logic. Your original document and identifier map stay in
-            this tab.
-          </p>
-          <p>
-            Context and any details you left visible will be sent. You can
-            return to Flight Check before proceeding.
-          </p>
-          <div className="buttonRow">
-            <button className="secondary" onClick={() => setNotice(false)}>
-              Return to review
-            </button>
-            <button
-              className="primary"
-              onClick={() => {
-                setNotice(false);
-                onApprove(false);
-              }}
-            >
-              Send approved text
-            </button>
-          </div>
-        </Modal>
-      )}
     </section>
   );
 }

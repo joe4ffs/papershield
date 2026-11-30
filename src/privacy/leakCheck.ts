@@ -8,6 +8,7 @@ export type ApprovedPayload = Readonly<{
   createdAt: number;
 }>;
 const issued = new WeakSet<object>();
+const reviewedDetections = new WeakMap<object, Detection[]>();
 export function assertNoLeak(text: string, detections: Detection[]) {
   const normalized = normalize(text);
   const digits = text.replace(/\D/g, '');
@@ -43,7 +44,18 @@ export async function mintApprovedPayload(
     createdAt: Date.now(),
   }) as ApprovedPayload;
   issued.add(payload);
+  reviewedDetections.set(
+    payload,
+    detections.map((d) => ({
+      ...d,
+      occurrences: d.occurrences.map((o) => ({ ...o })),
+    })),
+  );
   return payload;
+}
+export function assertReviewedPayload(payload: ApprovedPayload) {
+  assertApproved(payload);
+  assertNoLeak(payload.text, reviewedDetections.get(payload) ?? []);
 }
 export function assertApproved(payload: ApprovedPayload) {
   if (!issued.has(payload)) throw new Error('Unapproved payload rejected');

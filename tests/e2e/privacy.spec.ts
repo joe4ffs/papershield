@@ -5,7 +5,7 @@ const truth = JSON.parse(
   readFileSync('public/samples/insurance-denial.truth.json', 'utf8'),
 ) as { value: string }[];
 async function start(page: Page, local = true) {
-  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await page.goto('/#new', { waitUntil: 'domcontentloaded' });
   if (local)
     await page
       .getByRole('button', { name: 'Enable private mode', exact: true })
@@ -24,9 +24,6 @@ async function approve(page: Page) {
   await page.getByLabel('I reviewed the text that will be sent').check();
   await page
     .getByRole('button', { name: 'Approve & send', exact: true })
-    .click();
-  await page
-    .getByRole('button', { name: 'Send approved text', exact: true })
     .click();
 }
 test('full flow proves outbound boundary and local restoration', async ({
@@ -62,6 +59,9 @@ test('full flow proves outbound boundary and local restoration', async ({
       'DOCUMENT TEXT (redacted):\n"""\n',
     )[1],
   ).toBe(`${outgoing}\n"""`);
+  await page
+    .getByRole('button', { name: 'Letter Studio', exact: true })
+    .click();
   await expect(page.getByLabel('Review and edit before using')).toContainText(
     'Jordan Example',
   );
@@ -77,7 +77,7 @@ test('full flow proves outbound boundary and local restoration', async ({
   await page.getByRole('button', { name: /Proof of Privacy/ }).click();
   await page.getByRole('button', { name: 'Self-check', exact: true }).click();
   await page.getByRole('button', { name: 'Run self-check' }).click();
-  await expect(page.getByRole('dialog').getByRole('status')).toContainText(
+  await expect(page.getByRole('main').getByRole('status')).toContainText(
     'PASS for recorded checks',
   );
 });
@@ -86,7 +86,7 @@ test('appearance follows the system until chosen, persists, and never persists t
   page,
 }) => {
   await page.emulateMedia({ colorScheme: 'dark' });
-  await page.goto('/');
+  await page.goto('/#new');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await page
     .getByRole('button', { name: 'Use light theme', exact: true })
@@ -96,11 +96,15 @@ test('appearance follows the system until chosen, persists, and never persists t
     .fill('SYNTHETIC private document to discard');
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  if (page.url().endsWith('#overview'))
+    await page
+      .getByRole('button', { name: 'New Document', exact: true })
+      .click();
   await expect(page.getByLabel('Paste your document text')).toHaveValue('');
   expect(await page.evaluate(() => ({ ...localStorage }))).toEqual({
     'papershield-theme': 'light',
   });
-  await page.getByRole('button', { name: 'How it works', exact: true }).click();
+  await page.getByRole('button', { name: 'Settings', exact: true }).click();
   await page
     .getByRole('button', { name: 'Use system appearance', exact: true })
     .click();
@@ -120,7 +124,7 @@ test('appearance works when local preference storage is unavailable', async ({
     }),
   );
   await page.emulateMedia({ colorScheme: 'dark' });
-  await page.goto('/');
+  await page.goto('/#new');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await page
     .getByRole('button', { name: 'Use light theme', exact: true })
@@ -193,9 +197,17 @@ test('clear session and reload remove document state', async ({ page }) => {
     .getByRole('dialog')
     .getByRole('button', { name: 'Clear session', exact: true })
     .click();
+  if (page.url().endsWith('#overview'))
+    await page
+      .getByRole('button', { name: 'New Document', exact: true })
+      .click();
   await expect(page.getByLabel('Paste your document text')).toHaveValue('');
   await page.getByRole('button', { name: /Medical bill Duplicate/ }).click();
   await page.reload();
+  if (page.url().endsWith('#overview'))
+    await page
+      .getByRole('button', { name: 'New Document', exact: true })
+      .click();
   await expect(page.getByLabel('Paste your document text')).toHaveValue('');
 });
 test('accessibility and responsive layouts across key screens', async ({
@@ -204,7 +216,7 @@ test('accessibility and responsive layouts across key screens', async ({
   await page.route('**/__test_ai', (r) =>
     r.fulfill({ status: 200, body: '{}' }),
   );
-  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await page.goto('/#new', { waitUntil: 'domcontentloaded' });
   for (const dark of [false, true]) {
     if (dark)
       await page.getByRole('button', { name: 'Use dark theme' }).click();
@@ -236,7 +248,6 @@ test('accessibility and responsive layouts across key screens', async ({
       ['serious', 'critical'].includes(v.impact ?? ''),
     ),
   ).toEqual([]);
-  await page.getByRole('button', { name: 'Close dialog' }).click();
   await page.getByRole('button', { name: 'Use light theme' }).click();
   await page.setViewportSize({ width: 360, height: 800 });
   expect(
@@ -293,7 +304,7 @@ test('clearing while a document loads cannot restore the old session', async ({
     });
     completed();
   });
-  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await page.goto('/#new', { waitUntil: 'domcontentloaded' });
   await page.getByRole('button', { name: /Insurance denial/ }).click();
   await expect(page.getByLabel('Paste your document text')).toBeDisabled();
   await page
@@ -305,7 +316,12 @@ test('clearing while a document loads cannot restore the old session', async ({
     .click();
   release();
   await delivered;
+  await page.getByRole('button', { name: 'New Document', exact: true }).click();
   await expect(page.getByLabel('Paste your document text')).toBeEnabled();
+  if (page.url().endsWith('#overview'))
+    await page
+      .getByRole('button', { name: 'New Document', exact: true })
+      .click();
   await expect(page.getByLabel('Paste your document text')).toHaveValue('');
   await page
     .getByLabel('Paste your document text')

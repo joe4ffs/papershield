@@ -8,30 +8,40 @@ import {
   FileCheck2,
 } from 'lucide-react';
 import { useStore } from '../../state/store';
-import { audit, ledger } from '../../privacy/audit';
-import { assertNoLeak, sha256 } from '../../privacy/leakCheck';
+import { audit, ledger, workflow } from '../../privacy/audit';
+import { assertReviewedPayload, sha256 } from '../../privacy/leakCheck';
+import { useAudit } from '../useAudit';
 import { redact } from '../../privacy/redact';
 import { settings, remoteStatus } from '../../firebase/remoteConfig';
 import { Modal } from '../components/Modal';
 import { SourceBadge } from '../components/SourceBadge';
 import { DocumentText } from '../components/DocumentText';
-export function ProofOfPrivacy({ onClose }: { onClose: () => void }) {
+export function ProofOfPrivacy({
+  onClose = () => {},
+  embedded = false,
+}: {
+  onClose?: () => void;
+  embedded?: boolean;
+}) {
   const { state } = useStore();
+  useAudit();
   const [tab, setTab] = useState('Overview');
   const [check, setCheck] = useState('');
   const [copyStatus, setCopyStatus] = useState('');
   const doc = redact(state.raw, state.detections);
-  const calls = ledger.filter((e) => e.aiEndpoint && !e.blocked);
+  const calls = ledger.filter(
+    (e) => e.aiEndpoint && !e.blocked && e.scope !== 'diagnostic',
+  );
   async function selfCheck() {
     if (!state.approved.length) {
       setCheck(
-        'No approved payloads yet. No AI request should have left this tab. This is not a completed end-to-end privacy test.',
+        'No document text has been approved yet. Synthetic Lab diagnostics are separate. This is not a completed document privacy test.',
       );
       return;
     }
     try {
       for (const p of state.approved) {
-        assertNoLeak(p.text, state.detections);
+        assertReviewedPayload(p);
         if ((await sha256(p.text)) !== p.sha256) throw new Error();
       }
       if (
@@ -49,8 +59,8 @@ export function ProofOfPrivacy({ onClose }: { onClose: () => void }) {
       );
     }
   }
-  return (
-    <Modal title="Proof of Privacy" onClose={onClose} wide>
+  const content = (
+    <>
       <div className="receiptIntro">
         <div>
           <p className="eyebrow">Session receipt / In memory only</p>
@@ -158,6 +168,24 @@ export function ProofOfPrivacy({ onClose }: { onClose: () => void }) {
             model {settings.cloud_model_name} · cloud kill switch{' '}
             {String(settings.kill_switch_cloud)}
           </p>
+          <h2>Document operations</h2>
+          {workflow.length ? (
+            workflow.map((e) => (
+              <article className="auditRow" key={e.id}>
+                <time>{new Date(e.ts).toLocaleTimeString()}</time>
+                <h3>{e.stage}</h3>
+                <p>{e.detail}</p>
+              </article>
+            ))
+          ) : (
+            <p>No document operations recorded yet.</p>
+          )}
+          <h2>Inference executions</h2>
+          <p className="small">
+            Synthetic diagnostics are labeled separately and excluded from
+            document request counts and the document self-check. Self-check uses
+            the identifier selections at each approval, not later edits.
+          </p>
           {audit.length === 0 ? (
             <p>
               No inference attempted. Pattern detection runs locally without an
@@ -166,6 +194,12 @@ export function ProofOfPrivacy({ onClose }: { onClose: () => void }) {
           ) : (
             audit.map((e) => (
               <article className="auditRow" key={e.id}>
+                <p>
+                  {new Date(e.ts).toLocaleTimeString()} ·{' '}
+                  {e.scope === 'diagnostic'
+                    ? 'Synthetic diagnostic'
+                    : 'Document workspace'}
+                </p>
                 <strong>{e.stage.replaceAll('_', ' ')}</strong>
                 <SourceBadge source={e.actualSource} />
                 <p>
@@ -185,7 +219,7 @@ export function ProofOfPrivacy({ onClose }: { onClose: () => void }) {
                 {e.blocked
                   ? 'Blocked'
                   : e.aiEndpoint
-                    ? 'AI endpoint'
+                    ? `AI endpoint · ${e.scope === 'diagnostic' ? 'synthetic diagnostic' : 'document'}`
                     : 'Application metadata / asset'}
               </p>
             ))}
@@ -290,6 +324,22 @@ export function ProofOfPrivacy({ onClose }: { onClose: () => void }) {
           </p>
         </>
       )}
+    </>
+  );
+  return embedded ? (
+    <section>
+      <div className="pageIntro">
+        <div>
+          <p className="eyebrow">Privacy / Session evidence</p>
+          <h1>Privacy Ledger.</h1>
+        </div>
+        <p>Proof of Privacy — inspect what happened in this tab.</p>
+      </div>
+      {content}
+    </section>
+  ) : (
+    <Modal title="Proof of Privacy" onClose={onClose} wide>
+      {content}
     </Modal>
   );
 }

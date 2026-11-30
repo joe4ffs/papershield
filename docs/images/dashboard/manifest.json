@@ -1,0 +1,618 @@
+{
+  "at": "2026-11-30T03:15:27.421Z",
+  "fixtureProvider": false,
+  "origin": "Local development app; genuine Firebase AI Logic; privately registered development App Check",
+  "assets": [
+    "overview-empty-light.png",
+    "overview-empty-dark.png",
+    "new-document-light.png",
+    "new-document-dark.png",
+    "flight-check-light.png",
+    "flight-check-dark.png",
+    "flight-check-mobile-light.png",
+    "flight-check-mobile-dark.png",
+    "flight-check-tablet-light.png",
+    "flight-check-tablet-dark.png",
+    "insurance-denial-intelligence-light.png",
+    "insurance-denial-intelligence-dark.png",
+    "action-center-light.png",
+    "action-center-dark.png",
+    "letter-studio-light.png",
+    "letter-studio-dark.png",
+    "privacy-self-check-light.png",
+    "privacy-self-check-dark.png",
+    "privacy-ledger-light.png",
+    "privacy-ledger-dark.png",
+    "approved-payload-light.png",
+    "approved-payload-dark.png",
+    "overview-analytics-light.png",
+    "overview-analytics-dark.png",
+    "hybrid-pipeline.png",
+    "medical-bill-intelligence-light.png",
+    "medical-bill-intelligence-dark.png",
+    "rental-notice-intelligence-light.png",
+    "rental-notice-intelligence-dark.png",
+    "offline-intelligence-light.png",
+    "offline-intelligence-dark.png",
+    "hybrid-ai-lab-light.png",
+    "hybrid-ai-lab-dark.png"
+  ],
+  "runs": [
+    {
+      "sample": "insurance-denial",
+      "manualRedactions": 2,
+      "requestsBeforeApproval": 0,
+      "aiRequests": 1,
+      "syntheticIdentifiersInRequests": 0,
+      "verifiedQuotes": 11,
+      "tasks": 2,
+      "letterAvailable": true,
+      "letterEditPersistedAndExported": true,
+      "proof": "PASS for recorded checks · 1 approved payload(s), 1 observed AI request(s), 0 blocked attempt(s). This checks detected values and this app’s fetch traffic; it cannot prove anonymity or observe all browser traffic.",
+      "audit": [
+        {
+          "scope": "document",
+          "stage": "classify",
+          "requestedMode": "ONLY_ON_DEVICE",
+          "actualSource": "ON_DEVICE",
+          "durationMs": 5367.0999999940395,
+          "inputChars": 1772,
+          "ok": true,
+          "id": "71ed6f05-8107-46d2-a692-6824342a3169",
+          "ts": 1796008249364
+        },
+        {
+          "scope": "document",
+          "stage": "detect",
+          "requestedMode": "ONLY_ON_DEVICE",
+          "actualSource": "ON_DEVICE",
+          "durationMs": 8518.199999988079,
+          "inputChars": 2045,
+          "ok": true,
+          "id": "afe44e93-a2a4-4ae8-a3df-db2b8aff6ca0",
+          "ts": 1796008257887
+        },
+        {
+          "scope": "document",
+          "stage": "detect",
+          "requestedMode": "ONLY_ON_DEVICE",
+          "actualSource": "ON_DEVICE",
+          "durationMs": 11912.199999988079,
+          "inputChars": 1211,
+          "ok": true,
+          "id": "78bb8fb4-a0d4-4db9-a5a5-b5da0abb3552",
+          "ts": 1796008269808
+        },
+        {
+          "scope": "document",
+          "stage": "cloud_analysis",
+          "requestedMode": "prefer_in_cloud",
+          "actualSource": "IN_CLOUD",
+          "durationMs": 3980.100000023842,
+          "inputChars": 2053,
+          "ok": true,
+          "payloadSha256": "7ce54f5a76ecb201a5f825cfaa63c224b706483afcb71505261c434ff3385d9d",
+          "id": "828b4459-921b-4af5-b40b-d250da666be4",
+          "ts": 1796008292439
+        }
+      ],
+      "workflow": [
+        {
+          "id": "c44c041e-1b19-4cce-930f-69f789c12441",
+          "ts": 1796008243244,
+          "stage": "Local document text",
+          "detail": "2178 characters loaded or edited in this browser. Fictional sample. No cloud extraction."
+        },
+        {
+          "id": "b2b80787-5f89-4440-ace3-53d4e6d9f302",
+          "ts": 1796008269817,
+          "stage": "Private scan complete",
+          "detail": "13 identifiers detected. Patterns and on-device AI. "
+        },
+        {
+          "id": "ce84c760-0043-45ce-bbd0-2901931d7050",
+          "ts": 1796008276398,
+          "stage": "Redaction selection changed",
+          "detail": "14 selected identifiers. Previous results invalidated; review is required again."
+        },
+        {
+          "id": "88bc2d7b-0306-4f37-bd39-c6fead5a6ae6",
+          "ts": 1796008278391,
+          "stage": "Redaction selection changed",
+          "detail": "15 selected identifiers. Previous results invalidated; review is required again."
+        },
+        {
+          "id": "7bea0455-450b-403a-83f3-bf5ee69329f7",
+          "ts": 1796008287981,
+          "stage": "Outbound text approved",
+          "detail": "2053 characters. SHA-256 7ce54f5a76ecb201a5f825cfaa63c224b706483afcb71505261c434ff3385d9d. Cloud analysis authorized."
+        },
+        {
+          "id": "efeaef54-e101-4d0c-9b3b-1a10d7a49a22",
+          "ts": 1796008292517,
+          "stage": "Analysis received",
+          "detail": "SDK source IN_CLOUD. Structured output; evidence quotes checked locally."
+        }
+      ],
+      "ledger": [
+        {
+          "ts": 1796008288462,
+          "host": "firebasevertexai.googleapis.com",
+          "path": "/v1beta/projects/papershield-hybrid-2026/models/gemini-3.5-flash-lite:generateContent",
+          "method": "POST",
+          "aiEndpoint": true,
+          "scope": "document",
+          "approvedHash": "7ce54f5a76ecb201a5f825cfaa63c224b706483afcb71505261c434ff3385d9d",
+          "blocked": false
+        }
+      ]
+    },
+    {
+      "sample": "medical-bill",
+      "manualRedactions": 1,
+      "requestsBeforeApproval": 0,
+      "aiRequests": 1,
+      "syntheticIdentifiersInRequests": 0,
+      "verifiedQuotes": 7,
+      "tasks": 2,
+      "letterAvailable": true,
+      "letterEditPersistedAndExported": true,
+      "proof": "PASS for recorded checks · 1 approved payload(s), 1 observed AI request(s), 0 blocked attempt(s). This checks detected values and this app’s fetch traffic; it cannot prove anonymity or observe all browser traffic.",
+      "audit": [
+        {
+          "scope": "document",
+          "stage": "classify",
+          "requestedMode": "ONLY_ON_DEVICE",
+          "actualSource": "ON_DEVICE",
+          "durationMs": 18652.100000023842,
+          "inputChars": 1569,
+          "ok": true,
+          "id": "cb2fc12d-b633-4010-8ad1-bb850b6f993a",
+          "ts": 1796008323650
+        },
+        {
+          "scope": "document",
+          "stage": "detect",
+          "requestedMode": "ONLY_ON_DEVICE",
+          "actualSource": "ON_DEVICE",
+          "durationMs": 49668.70000001788,
+          "inputChars": 1761,
+          "ok": true,
+          "id": "7737e551-cb89-4278-9772-ec4b67c86ffe",
+          "ts": 1796008373327
+        },
+        {
+          "scope": "document",
+          "stage": "cloud_analysis",
+          "requestedMode": "prefer_in_cloud",
+          "actualSource": "IN_CLOUD",
+          "durationMs": 3625.199999988079,
+          "inputChars": 1217,
+          "ok": true,
+          "payloadSha256": "5eedb542a6723f418b640f41f1e93325b3f06bc9aa9c8330fde06d8122d0c527",
+          "id": "bbe7cad2-efba-47ed-a379-06800c83963f",
+          "ts": 1796008378537
+        }
+      ],
+      "workflow": [
+        {
+          "id": "5796e5ce-c109-4472-8a27-d8c05dc97d65",
+          "ts": 1796008304837,
+          "stage": "Local document text",
+          "detail": "1297 characters loaded or edited in this browser. Fictional sample. No cloud extraction."
+        },
+        {
+          "id": "0e64a0bf-57fb-4b4a-92b8-fb3bb6e25a82",
+          "ts": 1796008373339,
+          "stage": "Private scan complete",
+          "detail": "11 identifiers detected. Patterns and on-device AI. "
+        },
+        {
+          "id": "0cd1da90-2daa-4e3f-8ad2-49e0766b6e7a",
+          "ts": 1796008373893,
+          "stage": "Redaction selection changed",
+          "detail": "12 selected identifiers. Previous results invalidated; review is required again."
+        },
+        {
+          "id": "c6ef9fdf-d6c3-4d8c-bc48-a800999bc7fd",
+          "ts": 1796008374335,
+          "stage": "Outbound text approved",
+          "detail": "1217 characters. SHA-256 5eedb542a6723f418b640f41f1e93325b3f06bc9aa9c8330fde06d8122d0c527. Cloud analysis authorized."
+        },
+        {
+          "id": "66ea0b91-d8a5-40e7-a326-8487b93710ff",
+          "ts": 1796008378559,
+          "stage": "Analysis received",
+          "detail": "SDK source IN_CLOUD. Structured output; evidence quotes checked locally."
+        }
+      ],
+      "ledger": [
+        {
+          "ts": 1796008374913,
+          "host": "firebasevertexai.googleapis.com",
+          "path": "/v1beta/projects/papershield-hybrid-2026/models/gemini-3.5-flash-lite:generateContent",
+          "method": "POST",
+          "aiEndpoint": true,
+          "scope": "document",
+          "approvedHash": "5eedb542a6723f418b640f41f1e93325b3f06bc9aa9c8330fde06d8122d0c527",
+          "blocked": false
+        }
+      ]
+    },
+    {
+      "sample": "rental-notice",
+      "manualRedactions": 1,
+      "requestsBeforeApproval": 0,
+      "aiRequests": 1,
+      "syntheticIdentifiersInRequests": 0,
+      "verifiedQuotes": 14,
+      "tasks": 2,
+      "letterAvailable": true,
+      "letterEditPersistedAndExported": true,
+      "proof": "PASS for recorded checks · 1 approved payload(s), 1 observed AI request(s), 0 blocked attempt(s). This checks detected values and this app’s fetch traffic; it cannot prove anonymity or observe all browser traffic.",
+      "audit": [
+        {
+          "scope": "document",
+          "stage": "classify",
+          "requestedMode": "ONLY_ON_DEVICE",
+          "actualSource": "ON_DEVICE",
+          "durationMs": 6190.700000017881,
+          "inputChars": 1433,
+          "ok": true,
+          "id": "0f21ce9c-355a-46c7-8120-044ac1e0df08",
+          "ts": 1796008388799
+        },
+        {
+          "scope": "document",
+          "stage": "detect",
+          "requestedMode": "ONLY_ON_DEVICE",
+          "actualSource": "ON_DEVICE",
+          "durationMs": 14673,
+          "inputChars": 1625,
+          "ok": true,
+          "id": "731a0ae2-2180-44a1-859b-9f7dea674cf5",
+          "ts": 1796008403479
+        },
+        {
+          "scope": "document",
+          "stage": "cloud_analysis",
+          "requestedMode": "prefer_in_cloud",
+          "actualSource": "IN_CLOUD",
+          "durationMs": 4578.5999999940395,
+          "inputChars": 1056,
+          "ok": true,
+          "payloadSha256": "daa5684443955534e370cad69327407592be73fbd78fb2e38082a64f34c005a8",
+          "id": "d65473d2-c027-4efe-9906-d4da4b5ebf3c",
+          "ts": 1796008418561
+        }
+      ],
+      "workflow": [
+        {
+          "id": "a3ee2fde-9a28-4a1d-a609-3a1fbadaa761",
+          "ts": 1796008382505,
+          "stage": "Local document text",
+          "detail": "1161 characters loaded or edited in this browser. Fictional sample. No cloud extraction."
+        },
+        {
+          "id": "c3fbdfc4-525f-45f5-b1bf-dc96c37d0d70",
+          "ts": 1796008403488,
+          "stage": "Private scan complete",
+          "detail": "11 identifiers detected. Patterns and on-device AI. "
+        },
+        {
+          "id": "cda31f6d-27bb-401a-a728-0a22b83b4125",
+          "ts": 1796008409926,
+          "stage": "Redaction selection changed",
+          "detail": "12 selected identifiers. Previous results invalidated; review is required again."
+        },
+        {
+          "id": "9a4c745e-4e97-4c18-a6e9-2b4be36af6a8",
+          "ts": 1796008413963,
+          "stage": "Outbound text approved",
+          "detail": "1056 characters. SHA-256 daa5684443955534e370cad69327407592be73fbd78fb2e38082a64f34c005a8. Cloud analysis authorized."
+        },
+        {
+          "id": "4ffd874a-a3d4-43a2-ac30-5dc0e96e99d3",
+          "ts": 1796008418588,
+          "stage": "Analysis received",
+          "detail": "SDK source IN_CLOUD. Structured output; evidence quotes checked locally."
+        }
+      ],
+      "ledger": [
+        {
+          "ts": 1796008413983,
+          "host": "firebasevertexai.googleapis.com",
+          "path": "/v1beta/projects/papershield-hybrid-2026/models/gemini-3.5-flash-lite:generateContent",
+          "method": "POST",
+          "aiEndpoint": true,
+          "scope": "document",
+          "approvedHash": "daa5684443955534e370cad69327407592be73fbd78fb2e38082a64f34c005a8",
+          "blocked": false
+        }
+      ]
+    },
+    {
+      "sample": "rental-notice-offline",
+      "aiRequests": 0,
+      "actualSource": "ON_DEVICE",
+      "audit": [
+        {
+          "scope": "document",
+          "stage": "classify",
+          "requestedMode": "ONLY_ON_DEVICE",
+          "actualSource": "ON_DEVICE",
+          "durationMs": 6190.700000017881,
+          "inputChars": 1433,
+          "ok": true,
+          "id": "0f21ce9c-355a-46c7-8120-044ac1e0df08",
+          "ts": 1796008388799
+        },
+        {
+          "scope": "document",
+          "stage": "detect",
+          "requestedMode": "ONLY_ON_DEVICE",
+          "actualSource": "ON_DEVICE",
+          "durationMs": 14673,
+          "inputChars": 1625,
+          "ok": true,
+          "id": "731a0ae2-2180-44a1-859b-9f7dea674cf5",
+          "ts": 1796008403479
+        },
+        {
+          "scope": "document",
+          "stage": "cloud_analysis",
+          "requestedMode": "prefer_in_cloud",
+          "actualSource": "IN_CLOUD",
+          "durationMs": 4578.5999999940395,
+          "inputChars": 1056,
+          "ok": true,
+          "payloadSha256": "daa5684443955534e370cad69327407592be73fbd78fb2e38082a64f34c005a8",
+          "id": "d65473d2-c027-4efe-9906-d4da4b5ebf3c",
+          "ts": 1796008418561
+        },
+        {
+          "scope": "document",
+          "stage": "local_lite_analysis",
+          "requestedMode": "ONLY_ON_DEVICE",
+          "actualSource": "ON_DEVICE",
+          "durationMs": 33753.80000001192,
+          "inputChars": 1439,
+          "ok": true,
+          "id": "3222914b-a533-407a-94db-873471600ef7",
+          "ts": 1796008474668
+        }
+      ],
+      "workflow": [
+        {
+          "id": "a3ee2fde-9a28-4a1d-a609-3a1fbadaa761",
+          "ts": 1796008382505,
+          "stage": "Local document text",
+          "detail": "1161 characters loaded or edited in this browser. Fictional sample. No cloud extraction."
+        },
+        {
+          "id": "c3fbdfc4-525f-45f5-b1bf-dc96c37d0d70",
+          "ts": 1796008403488,
+          "stage": "Private scan complete",
+          "detail": "11 identifiers detected. Patterns and on-device AI. "
+        },
+        {
+          "id": "cda31f6d-27bb-401a-a728-0a22b83b4125",
+          "ts": 1796008409926,
+          "stage": "Redaction selection changed",
+          "detail": "12 selected identifiers. Previous results invalidated; review is required again."
+        },
+        {
+          "id": "9a4c745e-4e97-4c18-a6e9-2b4be36af6a8",
+          "ts": 1796008413963,
+          "stage": "Outbound text approved",
+          "detail": "1056 characters. SHA-256 daa5684443955534e370cad69327407592be73fbd78fb2e38082a64f34c005a8. Cloud analysis authorized."
+        },
+        {
+          "id": "4ffd874a-a3d4-43a2-ac30-5dc0e96e99d3",
+          "ts": 1796008418588,
+          "stage": "Analysis received",
+          "detail": "SDK source IN_CLOUD. Structured output; evidence quotes checked locally."
+        },
+        {
+          "id": "8fe730c8-10e2-4a35-a13d-d556b1705397",
+          "ts": 1796008440914,
+          "stage": "Outbound text approved",
+          "detail": "1056 characters. SHA-256 daa5684443955534e370cad69327407592be73fbd78fb2e38082a64f34c005a8. Device-only requested."
+        },
+        {
+          "id": "c3dcfb73-fdfd-4831-913d-68969fa89496",
+          "ts": 1796008474674,
+          "stage": "Analysis received",
+          "detail": "SDK source ON_DEVICE. Structured output; evidence quotes checked locally."
+        }
+      ],
+      "ledger": [
+        {
+          "ts": 1796008413983,
+          "host": "firebasevertexai.googleapis.com",
+          "path": "/v1beta/projects/papershield-hybrid-2026/models/gemini-3.5-flash-lite:generateContent",
+          "method": "POST",
+          "aiEndpoint": true,
+          "scope": "document",
+          "approvedHash": "daa5684443955534e370cad69327407592be73fbd78fb2e38082a64f34c005a8",
+          "blocked": false
+        }
+      ]
+    },
+    {
+      "diagnostics": {
+        "audit": [
+          {
+            "scope": "document",
+            "stage": "classify",
+            "requestedMode": "ONLY_ON_DEVICE",
+            "actualSource": "ON_DEVICE",
+            "durationMs": 6190.700000017881,
+            "inputChars": 1433,
+            "ok": true,
+            "id": "0f21ce9c-355a-46c7-8120-044ac1e0df08",
+            "ts": 1796008388799
+          },
+          {
+            "scope": "document",
+            "stage": "detect",
+            "requestedMode": "ONLY_ON_DEVICE",
+            "actualSource": "ON_DEVICE",
+            "durationMs": 14673,
+            "inputChars": 1625,
+            "ok": true,
+            "id": "731a0ae2-2180-44a1-859b-9f7dea674cf5",
+            "ts": 1796008403479
+          },
+          {
+            "scope": "document",
+            "stage": "cloud_analysis",
+            "requestedMode": "prefer_in_cloud",
+            "actualSource": "IN_CLOUD",
+            "durationMs": 4578.5999999940395,
+            "inputChars": 1056,
+            "ok": true,
+            "payloadSha256": "daa5684443955534e370cad69327407592be73fbd78fb2e38082a64f34c005a8",
+            "id": "d65473d2-c027-4efe-9906-d4da4b5ebf3c",
+            "ts": 1796008418561
+          },
+          {
+            "scope": "document",
+            "stage": "local_lite_analysis",
+            "requestedMode": "ONLY_ON_DEVICE",
+            "actualSource": "ON_DEVICE",
+            "durationMs": 33753.80000001192,
+            "inputChars": 1439,
+            "ok": true,
+            "id": "3222914b-a533-407a-94db-873471600ef7",
+            "ts": 1796008474668
+          },
+          {
+            "scope": "diagnostic",
+            "stage": "lab",
+            "requestedMode": "ONLY_ON_DEVICE",
+            "actualSource": "ON_DEVICE",
+            "durationMs": 3908.0999999940395,
+            "inputChars": 37,
+            "ok": true,
+            "id": "3f21d754-1fb9-45f1-8b86-cfb5a6f71860",
+            "ts": 1796008483741
+          },
+          {
+            "scope": "diagnostic",
+            "stage": "cloud_analysis",
+            "requestedMode": "prefer_on_device",
+            "actualSource": "ON_DEVICE",
+            "durationMs": 22050.19999998808,
+            "inputChars": 135,
+            "ok": true,
+            "payloadSha256": "ceab561737056c51eaed2917f7fdfcbdc37955ca10482d5507441d8319244df5",
+            "id": "fb3a3c11-328d-4053-9593-0ac681b3c8cd",
+            "ts": 1796008506378
+          },
+          {
+            "scope": "diagnostic",
+            "stage": "cloud_analysis",
+            "requestedMode": "prefer_in_cloud",
+            "actualSource": "IN_CLOUD",
+            "durationMs": 2874.9000000059605,
+            "inputChars": 135,
+            "ok": true,
+            "payloadSha256": "ceab561737056c51eaed2917f7fdfcbdc37955ca10482d5507441d8319244df5",
+            "id": "f71c5529-7510-4f85-87b6-8ecc95ae1229",
+            "ts": 1796008511570
+          },
+          {
+            "scope": "diagnostic",
+            "stage": "cloud_analysis",
+            "requestedMode": "only_in_cloud",
+            "actualSource": "IN_CLOUD",
+            "durationMs": 2554.9000000059605,
+            "inputChars": 135,
+            "ok": true,
+            "payloadSha256": "ceab561737056c51eaed2917f7fdfcbdc37955ca10482d5507441d8319244df5",
+            "id": "c10ec60d-744b-439a-a5f4-9895a1034a46",
+            "ts": 1796008516275
+          }
+        ],
+        "workflow": [
+          {
+            "id": "a3ee2fde-9a28-4a1d-a609-3a1fbadaa761",
+            "ts": 1796008382505,
+            "stage": "Local document text",
+            "detail": "1161 characters loaded or edited in this browser. Fictional sample. No cloud extraction."
+          },
+          {
+            "id": "c3fbdfc4-525f-45f5-b1bf-dc96c37d0d70",
+            "ts": 1796008403488,
+            "stage": "Private scan complete",
+            "detail": "11 identifiers detected. Patterns and on-device AI. "
+          },
+          {
+            "id": "cda31f6d-27bb-401a-a728-0a22b83b4125",
+            "ts": 1796008409926,
+            "stage": "Redaction selection changed",
+            "detail": "12 selected identifiers. Previous results invalidated; review is required again."
+          },
+          {
+            "id": "9a4c745e-4e97-4c18-a6e9-2b4be36af6a8",
+            "ts": 1796008413963,
+            "stage": "Outbound text approved",
+            "detail": "1056 characters. SHA-256 daa5684443955534e370cad69327407592be73fbd78fb2e38082a64f34c005a8. Cloud analysis authorized."
+          },
+          {
+            "id": "4ffd874a-a3d4-43a2-ac30-5dc0e96e99d3",
+            "ts": 1796008418588,
+            "stage": "Analysis received",
+            "detail": "SDK source IN_CLOUD. Structured output; evidence quotes checked locally."
+          },
+          {
+            "id": "8fe730c8-10e2-4a35-a13d-d556b1705397",
+            "ts": 1796008440914,
+            "stage": "Outbound text approved",
+            "detail": "1056 characters. SHA-256 daa5684443955534e370cad69327407592be73fbd78fb2e38082a64f34c005a8. Device-only requested."
+          },
+          {
+            "id": "c3dcfb73-fdfd-4831-913d-68969fa89496",
+            "ts": 1796008474674,
+            "stage": "Analysis received",
+            "detail": "SDK source ON_DEVICE. Structured output; evidence quotes checked locally."
+          }
+        ],
+        "ledger": [
+          {
+            "ts": 1796008413983,
+            "host": "firebasevertexai.googleapis.com",
+            "path": "/v1beta/projects/papershield-hybrid-2026/models/gemini-3.5-flash-lite:generateContent",
+            "method": "POST",
+            "aiEndpoint": true,
+            "scope": "document",
+            "approvedHash": "daa5684443955534e370cad69327407592be73fbd78fb2e38082a64f34c005a8",
+            "blocked": false
+          },
+          {
+            "ts": 1796008508696,
+            "host": "firebasevertexai.googleapis.com",
+            "path": "/v1beta/projects/papershield-hybrid-2026/models/gemini-3.5-flash-lite:generateContent",
+            "method": "POST",
+            "aiEndpoint": true,
+            "scope": "diagnostic",
+            "approvedHash": "ceab561737056c51eaed2917f7fdfcbdc37955ca10482d5507441d8319244df5",
+            "blocked": false
+          },
+          {
+            "ts": 1796008513722,
+            "host": "firebasevertexai.googleapis.com",
+            "path": "/v1beta/projects/papershield-hybrid-2026/models/gemini-3.5-flash-lite:generateContent",
+            "method": "POST",
+            "aiEndpoint": true,
+            "scope": "diagnostic",
+            "approvedHash": "ceab561737056c51eaed2917f7fdfcbdc37955ca10482d5507441d8319244df5",
+            "blocked": false
+          }
+        ]
+      },
+      "documentSelfCheckAfterDiagnostics": "PASS for recorded checks · 2 approved payload(s), 1 observed AI request(s), 0 blocked attempt(s). This checks detected values and this app’s fetch traffic; it cannot prove anonymity or observe all browser traffic."
+    }
+  ]
+}

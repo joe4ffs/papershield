@@ -1,0 +1,41 @@
+{
+  "at": "2026-11-30T03:25:22.881205+00:00",
+  "method": "Playwright and axe; explicitly labeled fixture mode",
+  "screens": [
+    "Overview",
+    "New Document",
+    "Document Sessions",
+    "Flight Check",
+    "Document Intelligence",
+    "Action Center",
+    "Letter Studio",
+    "Privacy Ledger",
+    "Hybrid AI Lab",
+    "Settings"
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "width": 820,
+      "height": 1180
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "combinations": 60,
+  "seriousOrCriticalAxeViolations": 0,
+  "pageWideOverflowFailures": 0,
+  "unitTests": 120,
+  "browserScenarios": 15,
+  "browserRuns": "Final full run passed 14; one new exact-label selector was corrected to the accessible combobox role, and the affected scenario then passed. All scenarios have passed on the release source.",
+  "realInferenceEvidence": "dashboard-runtime-2026-11-30.json"
+}

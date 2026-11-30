@@ -8,6 +8,7 @@ import { checkAppCheck } from '../../firebase/init';
 import type { InferenceSource } from '../../privacy/audit';
 import { parseJSON } from '../../ai/schemas';
 import { evaluateLocal, type Evaluation } from '../../ai/evaluateLocal';
+import { settings, remoteStatus } from '../../firebase/remoteConfig';
 type Row = {
   mode: string;
   source: InferenceSource;
@@ -15,9 +16,17 @@ type Row = {
   ok: boolean;
   detail: string;
 };
-export default function Lab() {
+export default function Lab({
+  onBusyChange = () => {},
+}: {
+  onBusyChange?: (busy: boolean) => void;
+}) {
   const [rows, setRows] = useState<Row[]>([]);
-  const [busy, setBusy] = useState(false);
+  const [busy, updateBusy] = useState(false);
+  const setBusy = (value: boolean) => {
+    updateBusy(value);
+    onBusyChange(value);
+  };
   const [status, setStatus] = useState('Not checked');
   const [download, setDownload] = useState('');
   const [evaluation, setEvaluation] = useState<Evaluation>();
@@ -30,6 +39,8 @@ export default function Lab() {
         response = await runLocalRaw(
           'Return JSON only: {"status":"ready"}.',
           'lab',
+          undefined,
+          'diagnostic',
         );
       else {
         const payload = await mintApprovedPayload(
@@ -43,6 +54,8 @@ export default function Lab() {
             : mode === 'PREFER_ON_DEVICE'
               ? 'LOCAL_FIRST_REDACTED'
               : 'CLOUD_ONLY',
+          false,
+          'diagnostic',
         );
       }
       parseJSON(response.text);
@@ -74,13 +87,34 @@ export default function Lab() {
   }
   return (
     <section>
-      <p className="eyebrow">DEVELOPMENT ONLY · REAL SDK CALLS</p>
-      <h1>Hybrid Lab</h1>
+      <p className="eyebrow">HYBRID AI / SYNTHETIC DIAGNOSTICS</p>
+      <h1>Hybrid AI Lab.</h1>
       <p>
         These buttons execute genuine Firebase AI Logic requests with synthetic
         input. No successful result is prefilled.
       </p>
-      <p>{navigator.userAgent}</p>
+      <dl className="labConfiguration">
+        <div>
+          <dt>Cloud model</dt>
+          <dd>{settings.cloud_model_name}</dd>
+        </div>
+        <div>
+          <dt>Remote Config</dt>
+          <dd>{remoteStatus}</dd>
+        </div>
+        <div>
+          <dt>Cloud switch</dt>
+          <dd>
+            {settings.kill_switch_cloud
+              ? 'Disabled remotely'
+              : 'Available to request'}
+          </dd>
+        </div>
+      </dl>
+      <details>
+        <summary>Browser details</summary>
+        <p className="small break">{navigator.userAgent}</p>
+      </details>
       <div className="buttonRow">
         <button
           className="secondary"
@@ -203,8 +237,8 @@ export default function Lab() {
         </>
       )}
       <p className="small">
-        The production build excludes this Lab. A local test is a GO only when
-        the SDK reports ON_DEVICE. A cloud test is a GO only when it reports
+        These diagnostics use fictional input. A local test succeeds only when
+        the SDK reports ON_DEVICE. A cloud test succeeds only when it reports
         IN_CLOUD.
       </p>
     </section>

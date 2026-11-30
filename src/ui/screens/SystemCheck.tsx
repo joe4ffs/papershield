@@ -4,11 +4,15 @@ import { deviceStatus, type DeviceStatus } from '../../ai/deviceModel';
 import { initializeDevice, localReady } from '../../ai/localRaw';
 import { configured, checkAppCheck } from '../../firebase/init';
 import { loadRemoteConfig } from '../../firebase/remoteConfig';
+import { audit } from '../../privacy/audit';
+import { useAudit } from '../useAudit';
+let lastVerifiedAt: number | undefined;
 export function SystemCheck() {
+  useAudit();
   const [status, setStatus] = useState<DeviceStatus>('unavailable');
   const [progress, setProgress] = useState<number>();
   const [appCheck, setAppCheck] = useState(
-    configured ? 'Not checked' : 'Setup needed',
+    lastVerifiedAt ? 'Verified' : configured ? 'Not checked' : 'Setup needed',
   );
   const [localError, setLocalError] = useState('');
   const [connectionError, setConnectionError] = useState('');
@@ -34,9 +38,11 @@ export function SystemCheck() {
     setAppCheck('Checking…');
     try {
       await checkAppCheck();
+      lastVerifiedAt = Date.now();
       setAppCheck('Verified');
       await loadRemoteConfig();
     } catch {
+      lastVerifiedAt = undefined;
       setAppCheck('Verification failed');
       setConnectionError(
         import.meta.env.DEV
@@ -79,7 +85,11 @@ export function SystemCheck() {
             <Cloud size={16} /> Firebase
           </dt>
           <dd>
-            {configured ? 'Configured · inference untested' : 'Not configured'}
+            {audit.some((e) => e.ok && e.actualSource === 'IN_CLOUD')
+              ? 'Cloud response verified'
+              : configured
+                ? 'Configured · inference untested'
+                : 'Not configured'}
           </dd>
         </div>
         <div>
@@ -89,6 +99,13 @@ export function SystemCheck() {
           <dd>{appCheck}</dd>
         </div>
       </dl>
+      {lastVerifiedAt && (
+        <p className="small">
+          App Check last verified at{' '}
+          {new Date(lastVerifiedAt).toLocaleTimeString()}. Each cloud request is
+          checked again by the service.
+        </p>
+      )}
       <button
         className="secondary"
         onClick={() => void enable()}
