@@ -1,10 +1,10 @@
 # PaperShield progress — November 30, 2026 (Dhaka)
 
-## Latest: Soft Intelligence redesign (local commit — NOT yet deployed)
+## Latest: Soft Intelligence redesign — deployed (Hosting version 1ab5c3a44ba6846d, commit 04ba3fe pushed)
 - Full visual/compositional redesign per the entrant's Soft Intelligence brief: Lilac & Eucalyptus / Midnight Pastel tokens, radius scale, Plus Jakarta Sans + Manrope + IBM Plex Mono, floating collapsible sidebar with sliding indicator, glass topbar with breadcrumbs and live local/cloud indicators, bento Overview, split-pane Flight Check with sticky approval rail, separate Intelligence / Action Center / Letter Studio compositions, Ledger with interactive zoned pipeline, Lab mode cards with measured latency bars, theme tiles in Settings. Native SVG/CSS charts with entrance animation and tooltips; reduced motion respected.
 - Functionality, inference, App Check, Remote Config, redaction, approval and restoration logic unchanged.
 - Verified: typecheck, lint, 120 unit tests, secret scan, production build; all 15 Playwright scenarios (axe serious/critical = 0, no overflow, all screens × both themes × 3 viewports). Fixture-build screenshots at 1920/1440/1280/768/390 in both themes: zero page overflow. Evidence: docs/images/soft-intelligence (labeled AUTOMATED TEST BUILD fixtures, not real inference).
-- Not yet done: Firebase Hosting redeploy, GitHub push, real-provider screenshots and walkthrough video with the new UI — awaiting entrant go-ahead.
+- Deployed with entrant approval; live HTML references the same bundle as the verified build. Local 127.0.0.1 cloud calls are rejected by App Check until that browser's debug token is registered (expected). Still to do: real-provider screenshots and walkthrough video with the new UI.
 - Run npm scripts from PowerShell / uppercase D:\ path; Git Bash lowercase d: breaks Vitest.
 
 ## Previous release
